@@ -46,7 +46,30 @@ export const adminApi = {
   saveJourney: (slug, j) => request(`/journeys/${encodeURIComponent(slug)}`, { method: 'PUT', body: j }),
   deleteJourney: slug => request(`/journeys/${encodeURIComponent(slug)}`, { method: 'DELETE' }),
   images: () => request('/images'),
-  places: () => fetch('/api/places').then(r => r.json())
+  places: () => fetch('/api/places').then(r => r.json()),
+  savePlaces: rows => request('/places', { method: 'PUT', body: rows }),
+
+  content: key => request(`/content/${key}`),
+  saveContent: (key, value) => request(`/content/${key}`, { method: 'PUT', body: value }),
+
+  media: () => request('/media'),
+  uploadMedia: async (file, alt = '') => {
+    const q = new URLSearchParams({ name: file.name, alt });
+    const res = await fetch(`/api/admin/media?${q}`, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) onSignedOut();
+    if (!res.ok) throw new Error(data.error || (res.status === 413 ? 'That file is too large.' : `Upload failed (${res.status})`));
+    return data;
+  },
+  saveAlt: (src, alt, credit) => request('/media/alt', { method: 'PUT', body: { src, alt, credit } }),
+  deleteMedia: src => request(`/media?src=${encodeURIComponent(src)}`, { method: 'DELETE' }),
+
+  changePassword: (current, next) => request('/password', { method: 'POST', body: { current, next } })
 };
+
+export const fmtBytes = n => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 export const fmtDateTime = iso => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');

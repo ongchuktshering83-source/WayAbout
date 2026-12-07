@@ -1,5 +1,7 @@
 /* =========================================================
    Home page (was index.html + js/main.js)
+   Every text, photo and video comes from server/data/home.json,
+   edited in the admin area under Website → Home page.
    ========================================================= */
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -10,47 +12,36 @@ import { clamp, ease, money, plural, sdf, toInt } from '../lib/util.js';
 import { api } from '../lib/api.js';
 import SiteLink from '../components/SiteLink.jsx';
 import RailSection from '../components/RailSection.jsx';
+import Inline from '../components/Inline.jsx';
 import { SideTools } from '../components/Chrome.jsx';
 
 /* words that light up one by one as you scroll */
-function Words({ text, burn = false }) {
-  return text.split(/\s+/).filter(Boolean).map((w, i) => (
+function Words({ text, glow }) {
+  return String(text || '').split(/\s+/).filter(Boolean).map((w, i) => (
     <Fragment key={i}>
       {i > 0 && ' '}
-      <span className="w" data-burn={burn && /^(burning|bright)$/i.test(w.replace(/[^a-z]/gi, '')) ? '1' : undefined}>{w}</span>
+      <span className="w" data-burn={glow && glow.has(w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase()) ? '1' : undefined}>{w}</span>
     </Fragment>
   ));
 }
 
-const POEM = ['Tyger! Tyger! burning bright', 'In the forest of the night;', 'What immortal hand or eye', 'Could frame thy fearful symmetry?'];
-const MANIFESTO = 'True travel is not measured in checkboxes, but in deep, silent connections. We take global travellers down unseen paths into the heart of remote village life, to step away from modern chaos and work with the earth. Away from city lights, we discover that harmony is found not in accumulating more, but in nurturing a beautiful, quiet life with little desire and total happiness.';
-
-const EXPERIENCES = [
-  { img: 'snow-peak', alt: 'Snow-dusted Himalayan peak above forested ridges', label: 'villages', title: 'Unseen Paths & Remote Villages', text: 'Custom expeditions mapping untouched valleys, hidden ridge lines and centuries-old architectural enclaves far beyond the traditional circuits.' },
-  { img: 'golden-terraces', alt: 'Golden harvest terraces in a mountain valley', label: 'harvest', tall: true, title: 'Tropical & Alpine Agro-Tourism', text: 'Work side by side with farming families, harvest organic mountain produce and live authentic village life.' },
-  { img: 'temple-altar', alt: 'Buddhist statue beneath hanging silk offerings in a temple', label: 'peace', title: 'The Peace & Minimalist Luxury Sanctuary', text: 'Digital detox, private meditation in ancient monasteries, traditional hot stone baths and zero urban noise. Happiness through simplified desires.' },
-  { img: 'misty-dzong', alt: 'A dzong emerging from morning mist among forested hills', label: 'gelephu', tall: true, title: 'Gelephu MICE & Corporate Logistics', text: 'Executive-grade ground handling, high-security transfers and institutional compliance for funds and boards exploring the Gelephu Mindfulness City.' }
-];
-
-const FILTERS = [['all', 'All'], ['wellness', 'Wellness'], ['cultural', 'Cultural'], ['festival', 'Festivals'], ['adventure', 'Adventure'], ['agricultural', 'Agricultural']];
-
-const FARM_DAYS = [
-  ['The hearth & the spirit', 'Drive south as alpine pine forest plunges into warm, terraced valleys. Butter tea (suja) with your host family, then learn to brew Ara by the kitchen hearth before a farm-to-table dinner.'],
-  ['The golden threshing ritual', 'Step into shimmering rice terraces to hand-reap and thresh with the community, then share a field lunch packed in hand-woven bamboo baskets (bangchung).'],
-  ['Festival blessings & bamboo swings', 'Receive a red tika blessing from village elders during the autumn festival, ride the giant communal bamboo swings, and feast in a courtyard glowing with clay oil lamps.'],
-  ['Citrus groves & midnight smoke kilns', 'Pluck sun-ripened Tsirang oranges, walk the shaded cardamom glades at dusk, and sit with farmers by a wood-fired kiln roasting black cardamom.'],
-  ['The organic bounty', 'Pack the morning crop, browse the Damphu market for wild honey and spices, receive a khadar blessing scarf, then depart north via Paro, or south via Gelephu Mindfulness City and Bagdogra.']
-];
-
-const TIER_MAP = { farmhouse: 'Authentic upgraded farmhouses', boutique: 'Boutique 5-star properties', luxury: 'Ultra-luxury Aman / Six Senses' };
+const THEME_KEYS = ['all', 'wellness', 'cultural', 'festival', 'adventure', 'agricultural'];
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv'];
+const roman = n => ROMAN[n - 1] || String(n);
+const pad = n => String(n).padStart(2, '0');
+const arr = v => (Array.isArray(v) ? v : []);
+const firstSelected = (list, fallback = 0) => {
+  const i = arr(list).findIndex(o => o.selected);
+  return i >= 0 ? i : fallback;
+};
 
 /* ---------------- SDF calculator ---------------- */
-function SdfCalculator() {
+function SdfCalculator({ rates }) {
   const [f, setF] = useState({ nat: 'intl', nights: '6', adults: '2', kids: '0', infants: '0' });
   const set = e => setF(s => ({ ...s, [e.target.name]: e.target.value }));
   const intl = f.nat === 'intl';
   const nights = toInt(f.nights), adults = toInt(f.adults), kids = toInt(f.kids), infants = toInt(f.infants);
-  const total = sdf({ nights, adults, kids, intl });
+  const total = sdf({ nights, adults, kids, intl }, rates);
   const guests = adults + kids + infants;
   return (
     <form className="calc" id="sdfForm" onSubmit={e => e.preventDefault()}>
@@ -70,7 +61,7 @@ function SdfCalculator() {
 }
 
 /* ---------------- 5-step planner ---------------- */
-function Planner({ journeys, journey, setJourney, tier, setTier, citizenship, setCitizenship }) {
+function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship, setCitizenship }) {
   const formRef = useRef(null);
   const [cur, setCur] = useState(0);
   const [done, setDone] = useState(null);
@@ -78,6 +69,10 @@ function Planner({ journeys, journey, setJourney, tier, setTier, citizenship, se
   const [invalid, setInvalid] = useState({});
   const [sending, setSending] = useState(false);
   const last = 4;
+  const L = p.labels || {};
+  const S = p.steps || {};
+  const B = p.buttons || {};
+  const D = p.done || {};
 
   const go = i => { setCur(i); setErr(''); };
 
@@ -113,6 +108,13 @@ function Planner({ journeys, journey, setJourney, tier, setTier, citizenship, se
 
   const next = () => (cur < last ? go(cur + 1) : submit());
   const stepCls = i => `step${done == null && cur === i ? ' is-active' : ''}`;
+  const radios = (name, list) => {
+    const sel = firstSelected(list);
+    return arr(list).map((o, i) => (
+      <label key={`${o.label}-${i}`}><input type="radio" name={name} value={o.label} defaultChecked={i === sel} /><span>{o.label}</span></label>
+    ));
+  };
+  const thanks = D.thanks || 'Thank you, {name}.';
 
   return (
     <form className={`planner${cur > 0 ? ' step-gt1' : ''}${done != null ? ' is-done' : ''}`} id="planner" ref={formRef} noValidate onSubmit={e => e.preventDefault()}>
@@ -122,110 +124,91 @@ function Planner({ journeys, journey, setJourney, tier, setTier, citizenship, se
       <div className="planner__bar"><span style={{ width: `${(cur + 1) * 20}%` }} /></div>
 
       <fieldset className={stepCls(0)} data-step="1">
-        <legend>Core logistics</legend>
-        <label className="field">Desired travel date<input type="date" name="date" /></label>
-        <div className="field">Duration of stay
-          <div className="opts">
-            <label><input type="radio" name="duration" value="4-7 days" defaultChecked /><span>4–7 days</span></label>
-            <label><input type="radio" name="duration" value="8-12 days" /><span>8–12 days</span></label>
-            <label><input type="radio" name="duration" value="2 weeks+" /><span>2 weeks +</span></label>
-          </div>
+        <legend>{S.s1}</legend>
+        <label className="field">{L.date}<input type="date" name="date" /></label>
+        <div className="field">{L.duration}
+          <div className="opts">{radios('duration', p.durations)}</div>
         </div>
-        <div className="field">Travelling as
-          <div className="opts">
-            {['Solo', 'Couple', 'Family', 'Private group'].map(g => (
-              <label key={g}><input type="radio" name="group" value={g} defaultChecked={g === 'Couple'} /><span>{g}</span></label>
-            ))}
-          </div>
+        <div className="field">{L.group}
+          <div className="opts">{radios('group', p.groups)}</div>
         </div>
-        <label className="field">Entry gateway
-          <select name="gateway" defaultValue="Bangkok">
-            {['Bangkok', 'Delhi', 'Singapore', 'Kathmandu', 'Kolkata', 'Not sure yet'].map(g => <option key={g}>{g}</option>)}
+        <label className="field">{L.gateway}
+          <select name="gateway" defaultValue={arr(p.gateways)[0]}>
+            {arr(p.gateways).map((g, i) => <option key={`${g}-${i}`}>{g}</option>)}
           </select>
         </label>
-        <label className="toggle"><input type="checkbox" name="tickets" /><span />Please arrange and issue my Drukair / Bhutan Airlines tickets</label>
+        {p.tickets && <label className="toggle"><input type="checkbox" name="tickets" /><span />{p.tickets}</label>}
       </fieldset>
 
       <fieldset className={stepCls(1)} data-step="2">
-        <legend>Pace &amp; geography</legend>
-        <div className="field">Journey pace
+        <legend>{S.s2}</legend>
+        <div className="field">{L.pace}
+          <div className="opts">{radios('pace', p.paces)}</div>
+        </div>
+        <div className="field">{L.regions}
           <div className="opts">
-            {['Leisurely', 'Culturally deep', 'Physically challenging'].map(p => (
-              <label key={p}><input type="radio" name="pace" value={p} defaultChecked={p === 'Leisurely'} /><span>{p}</span></label>
+            {arr(p.regions).map((r, i) => (
+              <label key={`${r.label}-${i}`}><input type="checkbox" name="region" value={r.label} defaultChecked={r.selected} /><span>{r.label}</span></label>
             ))}
           </div>
         </div>
-        <div className="field">Regions
-          <div className="opts">
-            {['Western valleys', 'Central valleys', 'Remote eastern bush'].map(r => (
-              <label key={r}><input type="checkbox" name="region" value={r} defaultChecked={r === 'Western valleys'} /><span>{r}</span></label>
-            ))}
-          </div>
-        </div>
-        <label className="field">Journey of interest
+        <label className="field">{L.journey}
           <select name="journey" id="journeySelect" value={journey} onChange={e => setJourney(e.target.value)}>
-            <option value="">Fully bespoke</option>
+            <option value="">{L.bespoke}</option>
             {journeys.map(j => <option key={j.slug} value={j.title}>{j.title}</option>)}
           </select>
         </label>
       </fieldset>
 
       <fieldset className={stepCls(2)} data-step="3">
-        <legend>Hospitality tier</legend>
+        <legend>{S.s3}</legend>
         <div className="opts opts--stack">
-          {[
-            ['Authentic upgraded farmhouses', 'Authentic upgraded farmhouses', 'Mud-and-wood homesteads with modern comforts'],
-            ['Boutique 5-star properties', 'Boutique 5-star properties', 'Intimate lodges and design hotels'],
-            ['Ultra-luxury Aman / Six Senses', 'Ultra-luxury portfolios', 'Amankora, Six Senses and Pemako']
-          ].map(([value, label, note]) => (
-            <label key={value}>
-              <input type="radio" name="tier" value={value} checked={tier === value} onChange={() => setTier(value)} />
-              <span>{label}<small>{note}</small></span>
+          {arr(p.tiers).map((t, i) => (
+            <label key={`${t.label}-${i}`}>
+              <input type="radio" name="tier" value={t.label} checked={tier === t.label} onChange={() => setTier(t.label)} />
+              <span>{t.label}{t.note && <small>{t.note}</small>}</span>
             </label>
           ))}
         </div>
       </fieldset>
 
       <fieldset className={stepCls(3)} data-step="4">
-        <legend>Immersive add-ons</legend>
+        <legend>{S.s4}</legend>
         <div className="opts opts--grid">
-          {['Private monastic blessings', 'Private helicopter transfers', 'Traditional hot stone bathing', 'Private archery lessons', 'Specialist academic guides'].map(a => (
-            <label key={a}><input type="checkbox" name="addon" value={a} /><span>{a}</span></label>
+          {arr(p.addons).map((a, i) => (
+            <label key={`${a}-${i}`}><input type="checkbox" name="addon" value={a} /><span>{a}</span></label>
           ))}
         </div>
       </fieldset>
 
       <fieldset className={stepCls(4)} data-step="5">
-        <legend>Your details</legend>
-        <label className="field">Full name<input type="text" name="name" autoComplete="name" required className={invalid.name ? 'is-invalid' : undefined} /></label>
-        <label className="field">Email address<input type="email" name="email" autoComplete="email" required className={invalid.email ? 'is-invalid' : undefined} /></label>
-        <label className="field">Phone number<input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="+975 17 123 456" className={invalid.phone ? 'is-invalid' : undefined} /></label>
-        <label className="field">Primary citizenship
+        <legend>{S.s5}</legend>
+        <label className="field">{L.name}<input type="text" name="name" autoComplete="name" required className={invalid.name ? 'is-invalid' : undefined} /></label>
+        <label className="field">{L.email}<input type="email" name="email" autoComplete="email" required className={invalid.email ? 'is-invalid' : undefined} /></label>
+        <label className="field">{L.phone}<input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder={L.phonePlaceholder} className={invalid.phone ? 'is-invalid' : undefined} /></label>
+        <label className="field">{L.citizenship}
           <select name="citizenship" value={citizenship} onChange={e => setCitizenship(e.target.value)}>
-            <option value="intl">International passport</option>
-            <option value="in">Indian national</option>
+            <option value="intl">{L.intl}</option>
+            <option value="in">{L.india}</option>
           </select>
         </label>
-        <p className="consent">
-          We use these details only to prepare your journey proposal and reply to you. We will not add you to our newsletter.
-          See our <SiteLink to="/privacy" label="Privacy policy">Privacy policy</SiteLink>.
-        </p>
+        {p.consent && <p className="consent"><Inline text={p.consent} /></p>}
       </fieldset>
 
       <div className={`step step--done${done != null ? ' is-active' : ''}`} data-step="done">
-        <p className="eyebrow eyebrow--light">Tashi Delek</p>
-        <h3 id="doneTitle">{done ? `Thank you, ${done}.` : 'Thank you.'}</h3>
-        <p>We have received your bespoke itinerary preferences. A dedicated luxury travel designer is reviewing your pace, accommodation preferences and curated experiences. Expect your initial travel blueprint and quotation within 24 to 48 hours.</p>
-        <p className="sig">The Curators, Wayabout Bhutan</p>
+        <p className="eyebrow eyebrow--light">{D.eyebrow}</p>
+        <h3 id="doneTitle">{done ? thanks.replace('{name}', done) : thanks.replace(/,?\s*\{name\}/, '')}</h3>
+        <p>{D.text}</p>
+        <p className="sig">{D.signature}</p>
       </div>
 
       <p className="planner__error" id="plannerError" role="alert">{err}</p>
       <div className="planner__nav">
-        <button type="button" className="pill pill--ghost-light" id="prevStep" onClick={() => cur > 0 && go(cur - 1)}>Back</button>
+        <button type="button" className="pill pill--ghost-light" id="prevStep" onClick={() => cur > 0 && go(cur - 1)}>{B.back}</button>
         <button type="button" className="pill pill--solid-light" id="nextStep" onClick={next} disabled={sending}>
           {cur === last
-            ? <>{sending ? 'Sending…' : 'Send enquiry'} <span className="arrow">↗</span></>
-            : <>Next <span className="arrow">→</span></>}
+            ? <>{sending ? B.sending : B.send} <span className="arrow">↗</span></>
+            : <>{B.next} <span className="arrow">→</span></>}
         </button>
       </div>
     </form>
@@ -234,29 +217,38 @@ function Planner({ journeys, journey, setJourney, tier, setTier, citizenship, se
 
 /* ---------------- page ---------------- */
 export default function Home() {
-  usePage('page-home', 'Wayabout Bhutan | Unseen paths, remote villages, timeless serenity',
-    "Wayabout Bhutan is a boutique Destination Management Company leading discerning travellers into Bhutan's unseen valleys, remote villages and quiet luxury.");
+  const { journeys, home: h = {}, site = {} } = useData();
+  usePage('page-home', site.meta?.title, site.meta?.description);
   const { finishLoad, onLoaded, onScrollFrame, setHeaderTop, updateHeader } = useSite();
-  const { journeys } = useData();
   const { search } = useLocation();
   const rootRef = useRef(null);
   const videoRef = useRef(null);
   const expRailScroll = useRef(() => {});
+
+  const hero = h.hero || {}, poem = h.poem || {}, st = h.statement || {}, about = h.about || {};
+  const exp = h.experiences || {}, mani = h.manifesto || {}, jr = h.journeys || {}, farm = h.farmstay || {};
+  const part = h.partners || {}, guide = h.guide || {}, plan = h.plan || {};
+  const glow = useMemo(() => new Set(String(poem.glow || '').split(',').map(w => w.trim().toLowerCase()).filter(Boolean)), [poem.glow]);
+  const tiers = arr(plan.tiers);
+  const tierById = id => tiers.find(t => t.id === id);
+  const farmJourney = journeys.find(j => j.slug === farm.journey);
 
   /* filter chips */
   const [filter, setFilter] = useState('all');
 
   /* planner fields that other parts of the site can prefill */
   const [journey, setJourney] = useState('');
-  const [tier, setTier] = useState(TIER_MAP.boutique);
+  const [tier, setTier] = useState(() => (tierById('boutique') || tiers[1] || tiers[0] || {}).label || '');
   const [citizenship, setCitizenship] = useState('intl');
   // arriving from a journey page: /?journey=slug&tier=…&nat=…#plan
   useEffect(() => {
     const p = new URLSearchParams(search);
     const j = journeys.find(x => x.slug === p.get('journey'));
     if (j) setJourney(j.title);
-    if (TIER_MAP[p.get('tier')]) setTier(TIER_MAP[p.get('tier')]);
+    const t = tiers.find(x => x.id === p.get('tier'));
+    if (t) setTier(t.label);
     if (p.get('nat') === 'in' || p.get('nat') === 'intl') setCitizenship(p.get('nat'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, journeys]);
 
   /* hero video drives the loader */
@@ -264,9 +256,12 @@ export default function Home() {
     const video = videoRef.current;
     let t;
     const ready = () => { t = setTimeout(finishLoad, 400); };
-    if (video.readyState >= 3) ready(); else video.addEventListener('canplay', ready, { once: true });
+    if (!hero.video || video.readyState >= 3) ready(); else video.addEventListener('canplay', ready, { once: true });
+    // a video that fails to load must not hold the page behind the loader
+    video.addEventListener('error', ready, { once: true });
     onLoaded(() => { const p = video.play(); if (p && p.catch) p.catch(() => {}); });
-    return () => { clearTimeout(t); video.removeEventListener('canplay', ready); };
+    return () => { clearTimeout(t); video.removeEventListener('canplay', ready); video.removeEventListener('error', ready); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finishLoad, onLoaded]);
 
   useReveals(rootRef);
@@ -312,7 +307,8 @@ export default function Home() {
         const r = panel.getBoundingClientRect();
         if (r.right < -200 || r.left > W + 200) return;
         const c = clamp((r.left + r.width / 2 - W / 2) / W, -1, 1);
-        panel.querySelector('img').style.transform = `translateX(${-8 - c * 8}%)`;
+        const img = panel.querySelector('img');
+        if (img) img.style.transform = `translateX(${-8 - c * 8}%)`;
       });
     };
     expRailScroll.current = () => requestAnimationFrame(driftPanels);
@@ -405,6 +401,7 @@ export default function Home() {
     };
   }, [onScrollFrame, onLoaded, setHeaderTop, updateHeader]);
 
+  const filters = jr.filters || {};
   const journeyCards = useMemo(() => journeys.map((j, i) => {
     const show = filter === 'all' || j.theme.includes(filter);
     return (
@@ -415,15 +412,23 @@ export default function Home() {
       >
         <figure>
           <img src={j.img} alt="" loading="lazy" draggable="false" />
-          <span className="jcard__n">{String(i + 1).padStart(2, '0')}</span>
+          <span className="jcard__n">{pad(i + 1)}</span>
           <span className="jcard__view" aria-hidden="true">↗</span>
-          <span className="jcard__cta" aria-hidden="true">explore journey</span>
+          {jr.cardCta && <span className="jcard__cta" aria-hidden="true">{jr.cardCta}</span>}
         </figure>
         <h3>{j.title}</h3>
         <p className="jcard__meta">{j.themeLabel} · {j.duration}</p>
       </SiteLink>
     );
-  }), [journeys, filter]);
+  }), [journeys, filter, jr.cardCta]);
+
+  const words = hero.words || {};
+  const stat = s => {
+    const v = s.value === '{journeys}' ? String(journeys.length) : s.value;
+    // plain whole numbers count up when they scroll into view
+    return /^\d+$/.test(v) && !s.small ? <strong data-count={v}>{v}</strong> : <strong>{v}{s.small && <small>{s.small}</small>}</strong>;
+  };
+  const sdfCardNo = arr(guide.cards).length + 1;
 
   return (
     <div ref={rootRef}>
@@ -434,44 +439,42 @@ export default function Home() {
         <section className="hero" id="hero" data-theme="dark">
           <div className="hero__sticky">
             <div className="hero__words" aria-hidden="true">
-              <span className="hw hw--a">unseen</span>
-              <span className="hw hw--b">paths.</span>
-              <span className="hw hw--c">timeless</span>
-              <span className="hw hw--d">serenity.</span>
+              <span className="hw hw--a">{words.a}</span>
+              <span className="hw hw--b">{words.b}</span>
+              <span className="hw hw--c">{words.c}</span>
+              <span className="hw hw--d">{words.d}</span>
             </div>
             <div className="hero__media" id="heroMedia">
-              <video id="heroVideo" ref={videoRef} autoPlay muted loop playsInline preload="auto" poster="/assets/img/hero-poster.jpg">
-                <source src="/assets/video/hero.mp4" type="video/mp4" />
-              </video>
+              <video id="heroVideo" ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={hero.poster || undefined} src={hero.video || undefined} />
               <div className="hero__shade" />
             </div>
             <div className="hero__content" id="heroContent">
-              <h1 className="sr-only">Wayabout Bhutan</h1>
-              <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="hero__logo" />
-              <p className="hero__tag">Unseen paths, remote villages, timeless serenity.</p>
+              <h1 className="sr-only">{site.meta?.title?.split('|')[0].trim() || 'Wayabout Bhutan'}</h1>
+              {(hero.logo || site.logos?.main) && <img src={hero.logo || site.logos.main} alt="Wayabout Bhutan" className="hero__logo" />}
+              <p className="hero__tag"><Inline text={hero.tagline} /></p>
             </div>
             <div className="hero__cue" id="heroCue">
               <span className="hero__cue-line" />
-              <span>Scroll down<br />to begin the journey</span>
+              <span><Inline text={hero.cue} /></span>
             </div>
-            <p className="hero__caption" id="heroCaption">Kingdom of Bhutan &nbsp;·&nbsp; land of the thunder dragon</p>
+            <p className="hero__caption" id="heroCaption">{hero.caption}</p>
           </div>
         </section>
 
         {/* ============ 2. POEM ============ */}
         <section className="poem" id="poem">
           <div className="poem__sticky">
-            <div className="poem__ghost" aria-hidden="true"><span>Taktsang · Tiger&apos;s Nest · Taktsang · Tiger&apos;s Nest ·</span></div>
+            <div className="poem__ghost" aria-hidden="true"><span>{poem.ghost}</span></div>
             <div className="poem__body">
-              <p className="eyebrow">The Tyger</p>
+              <p className="eyebrow">{poem.eyebrow}</p>
               <blockquote className="poem__verse" id="poemVerse">
-                {POEM.map(line => <p key={line}><Words text={line} burn /></p>)}
+                {arr(poem.lines).map((line, i) => <p key={i}><Words text={line} glow={glow} /></p>)}
               </blockquote>
-              <p className="poem__cite">William Blake, 1794</p>
+              <p className="poem__cite">{poem.cite}</p>
             </div>
             <div className="poem__legend" id="poemLegend">
               <span className="poem__legend-mark">✦</span>
-              <p>Legend tells of Guru Rinpoche flying to a cliff above the Paro valley on the back of a tigress. The monastery that clings there today, Taktsang (the Tiger&apos;s Nest), is where our journeys reach their summit.</p>
+              <p><Inline text={poem.legend} /></p>
             </div>
           </div>
         </section>
@@ -479,38 +482,38 @@ export default function Home() {
         {/* ============ 3. STATEMENT — side-to-side typography ============ */}
         <section className="statement" aria-label="Brand statement">
           <div className="statement__row statement__row--1">
-            <h2 className="mega mega--ghost" data-px="-12">Look</h2>
-            <span className="statement__small" data-px="6">beyond the corridors.</span>
-            <figure className="strip strip--right" data-px="10"><img src="/assets/img/punakha-riverside.jpg" alt="Punakha Dzong rising above the trees beside the Mo Chhu river" loading="lazy" /></figure>
+            <h2 className="mega mega--ghost" data-px="-12">{st.word1}</h2>
+            <span className="statement__small" data-px="6">{st.small}</span>
+            {st.img1 && <figure className="strip strip--right" data-px="10"><img src={st.img1} alt={st.img1Alt} loading="lazy" /></figure>}
           </div>
-          <figure className="strip strip--full" data-px="-8"><img src="/assets/img/golden-terraces.jpg" alt="Golden rice terraces and farmhouses under forested mountains" loading="lazy" /></figure>
+          {st.img2 && <figure className="strip strip--full" data-px="-8"><img src={st.img2} alt={st.img2Alt} loading="lazy" /></figure>}
           <div className="statement__row statement__row--2">
-            <span className="mega mega--ghost mega--right" data-px="14">find</span>
+            <span className="mega mega--ghost mega--right" data-px="14">{st.word2}</span>
           </div>
-          <p className="mega mega--solid" data-px="-6">true stillness.</p>
+          <p className="mega mega--solid" data-px="-6">{st.word3}</p>
         </section>
 
         {/* ============ 4. ABOUT ============ */}
         <section className="about" id="about">
           <div className="about__grid">
             <div className="about__text">
-              <p className="eyebrow reveal">Executive profile</p>
-              <h2 className="title reveal">The architects of conscious luxury in the last Shangri-La</h2>
-              <p className="lead reveal">Wayabout Bhutan is a boutique Destination Management Company bridging global luxury operators and the kingdom&apos;s most serene, unexplored landscapes.</p>
-              <p className="reveal">Founded by a 30-year veteran of Bhutanese travel finance, we turn decades of regulatory, monetary and logistical expertise into a frictionless partnership. While standard operators stay anchored in crowded tourist corridors, we lead travellers into unseen valleys, sub-tropical farming communities and pristine alpine settlements, where they trade the noise of modern life for slow living, village friendships, agro-tourism and authentic inner peace.</p>
-              <p className="reveal">From private audiences in sacred monasteries to seamless helicopter valley transfers, every detail is managed with absolute precision, so Bhutan is experienced not as an onlooker, but through intimate encounters that linger long after the journey home.</p>
+              <p className="eyebrow reveal">{about.eyebrow}</p>
+              <h2 className="title reveal"><Inline text={about.title} /></h2>
+              <p className="lead reveal"><Inline text={about.lead} /></p>
+              {arr(about.paragraphs).map((t, i) => <p className="reveal" key={i}><Inline text={t} /></p>)}
             </div>
-            <figure className="about__media clip-reveal">
-              <img src="/assets/img/prayer-wheels.jpg" alt="Elders resting beside a row of prayer wheels at a temple in Thimphu" loading="lazy" data-py="-8" />
-              <figcaption>Prayer wheels, Thimphu</figcaption>
-            </figure>
+            {about.img && (
+              <figure className="about__media clip-reveal">
+                <img src={about.img} alt={about.imgAlt} loading="lazy" data-py="-8" />
+                {about.caption && <figcaption>{about.caption}</figcaption>}
+              </figure>
+            )}
           </div>
-          <ul className="stats">
-            <li className="reveal"><strong data-count="30">30</strong><span>years in Bhutanese travel finance</span></li>
-            <li className="reveal"><strong data-count={journeys.length}>{journeys.length}</strong><span>signature journeys</span></li>
-            <li className="reveal"><strong data-count="4">4</strong><span>experiential portfolios</span></li>
-            <li className="reveal"><strong>24–48<small>h</small></strong><span>to your bespoke travel blueprint</span></li>
-          </ul>
+          {arr(about.stats).length > 0 && (
+            <ul className="stats">
+              {arr(about.stats).map((s, i) => <li className="reveal" key={i}>{stat(s)}<span>{s.label}</span></li>)}
+            </ul>
+          )}
         </section>
 
         {/* ============ 5. PORTFOLIOS — sideways rail ============ */}
@@ -520,20 +523,20 @@ export default function Home() {
           onRailScroll={() => expRailScroll.current()}
           head={
             <div className="rail-head__text">
-              <p className="eyebrow">Experiences</p>
-              <h2 className="panel__title">four ways to <em>slow</em> down</h2>
-              <p>Specialised experiential portfolios, designed far beyond the traditional tourist circuit.</p>
+              <p className="eyebrow">{exp.eyebrow}</p>
+              <h2 className="panel__title"><Inline text={exp.title} /></h2>
+              <p><Inline text={exp.intro} /></p>
             </div>
           }
         >
-          {EXPERIENCES.map((x, i) => (
-            <article key={x.title} className={`panel panel--card${x.tall ? ' panel--tall' : ''}`}>
-              <figure><img src={`/assets/img/${x.img}.jpg`} alt={x.alt} loading="lazy" /></figure>
+          {arr(exp.items).map((x, i) => (
+            <article key={i} className={`panel panel--card${x.tall ? ' panel--tall' : ''}`}>
+              <figure>{x.img && <img src={x.img} alt={x.alt} loading="lazy" />}</figure>
               <span className={`panel__label${x.tall ? ' panel__label--v' : ''}`} aria-hidden="true">{x.label}</span>
               <div className="panel__copy">
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="num">{pad(i + 1)}</span>
                 <h3>{x.title}</h3>
-                <p>{x.text}</p>
+                <p><Inline text={x.text} /></p>
               </div>
             </article>
           ))}
@@ -541,8 +544,8 @@ export default function Home() {
 
         {/* ============ 6. MANIFESTO ============ */}
         <section className="manifesto" data-theme="dark">
-          <p className="eyebrow eyebrow--light">Our manifesto</p>
-          <blockquote className="manifesto__quote" id="manifesto"><Words text={MANIFESTO} /></blockquote>
+          <p className="eyebrow eyebrow--light">{mani.eyebrow}</p>
+          <blockquote className="manifesto__quote" id="manifesto"><Words text={mani.text} /></blockquote>
         </section>
 
         {/* ============ 7. JOURNEYS — sideways rail ============ */}
@@ -552,11 +555,11 @@ export default function Home() {
           resetKey={filter}
           head={
             <div className="rail-head__text">
-              <p className="eyebrow">Signature journeys</p>
-              <h2 className="journeys__title">the itinerary library</h2>
+              <p className="eyebrow">{jr.eyebrow}</p>
+              <h2 className="journeys__title"><Inline text={jr.title} /></h2>
               <div className="chips" role="group" aria-label="Filter journeys by theme">
-                {FILTERS.map(([key, label]) => (
-                  <button key={key} type="button" className={`chip${filter === key ? ' is-active' : ''}`} onClick={() => setFilter(key)}>{label}</button>
+                {THEME_KEYS.filter(k => filters[k]).map(key => (
+                  <button key={key} type="button" className={`chip${filter === key ? ' is-active' : ''}`} onClick={() => setFilter(key)}>{filters[key]}</button>
                 ))}
               </div>
             </div>
@@ -569,23 +572,25 @@ export default function Home() {
         <section className="farmstay" id="farmstay">
           <div className="farmstay__media">
             <div className="farmstay__sticky">
-              <img src="/assets/img/golden-terraces.jpg" alt="Golden rice terraces in a Bhutanese valley at harvest" loading="lazy" data-py="-6" />
-              <span className="farmstay__badge">5 days<br /><em>Tsirang</em></span>
+              {farm.img && <img src={farm.img} alt={farm.imgAlt} loading="lazy" data-py="-6" />}
+              {(farm.badgeTop || farm.badgePlace) && <span className="farmstay__badge">{farm.badgeTop}<br /><em>{farm.badgePlace}</em></span>}
             </div>
           </div>
           <div className="farmstay__content">
-            <p className="eyebrow reveal">Tsirang pure farmstay immersion</p>
-            <h2 className="title reveal">No resorts.<br />No filters.</h2>
-            <p className="lead reveal">Live, work and feast alongside local families in authentic multi-generational mud-and-wood homesteads. Raw culture, mud and golden harvest rituals. 100% organic Bhutanese farm life.</p>
+            <p className="eyebrow reveal">{farm.eyebrow}</p>
+            <h2 className="title reveal"><Inline text={farm.title} /></h2>
+            <p className="lead reveal"><Inline text={farm.lead} /></p>
             <ol className="days">
-              {FARM_DAYS.map(([t, d], i) => (
-                <li key={t} className="reveal"><span className="days__n">Day {i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+              {arr(farm.days).map((d, i) => (
+                <li key={i} className="reveal"><span className="days__n">Day {i + 1}</span><h3>{d.title}</h3><p><Inline text={d.text} /></p></li>
               ))}
             </ol>
-            <div className="farmstay__ctas reveal">
-              <SiteLink to="/tour/tsirang-pure-farmstay" label="Tsirang Pure Farmstay Immersion" className="pill pill--solid">Explore the full stay <span className="arrow">↗</span></SiteLink>
-              <SiteLink to="/#plan" className="pill pill--ghost" onClick={() => setJourney('Tsirang Pure Farmstay Immersion')}>Request this stay</SiteLink>
-            </div>
+            {farmJourney && (
+              <div className="farmstay__ctas reveal">
+                {farm.exploreLabel && <SiteLink to={`/tour/${farmJourney.slug}`} label={farmJourney.title} className="pill pill--solid">{farm.exploreLabel} <span className="arrow">↗</span></SiteLink>}
+                {farm.requestLabel && <SiteLink to="/#plan" className="pill pill--ghost" onClick={() => setJourney(farmJourney.title)}>{farm.requestLabel}</SiteLink>}
+              </div>
+            )}
           </div>
         </section>
 
@@ -593,88 +598,68 @@ export default function Home() {
         <section className="partners" id="partners">
           <div className="partners__band">
             <div className="partners__cards">
-              <article className="pcard">
-                <figure className="clip-reveal"><img src="/assets/img/palace-archery.jpg" alt="A traditional palace beside an archery ground, framed by forest" loading="lazy" /></figure>
-                <h3>Travel-finance mastery</h3>
-                <p className="caps">30 years of RMA compliance &amp; tourism taxation</p>
-              </article>
-              <article className="pcard">
-                <figure className="clip-reveal"><img src="/assets/img/dzong-dance.jpg" alt="Dancers circling a dzong courtyard during a festival" loading="lazy" /></figure>
-                <h3>True white-label integrity</h3>
-                <p className="caps">your brand, from tarmac to farewell</p>
-              </article>
+              {arr(part.cards).map((c, i) => (
+                <article className="pcard" key={i}>
+                  {c.img && <figure className="clip-reveal"><img src={c.img} alt={c.alt} loading="lazy" /></figure>}
+                  <h3>{c.title}</h3>
+                  <p className="caps">{c.caption}</p>
+                </article>
+              ))}
             </div>
             <div className="partners__intro">
-              <h2 className="script-title reveal">Trust</h2>
-              <p className="reveal">For global luxury operators, a partnership built on institutional-grade safety. A native Bhutanese founder with three decades navigating multicurrency flows means every transaction, visa and fee is handled without friction.</p>
+              <h2 className="script-title reveal">{part.title}</h2>
+              <p className="reveal"><Inline text={part.intro} /></p>
             </div>
           </div>
-          <div className="partners__more">
-            <article className="reveal">
-              <span className="num">03</span>
-              <h3>Zero-friction visa &amp; SDF</h3>
-              <p>Immediate processing of the Sustainable Development Fee and careful, prompt handling of tourist visa applications, so overseas partners never deal with Bhutanese paperwork themselves.</p>
-            </article>
-            <article className="reveal">
-              <span className="num">04</span>
-              <h3>Wholesale network trust</h3>
-              <p>High-integrity relationships with Bhutan&apos;s finest luxury resorts, historic eco-lodges and private transport providers, unlocking optimised net rates.</p>
-            </article>
-            <article className="reveal">
-              <span className="num">05</span>
-              <h3>Seamless arrivals</h3>
-              <p>Tell us your entry gateway (Bangkok, Delhi, Singapore, Kathmandu or Kolkata) and we can arrange and issue Drukair and Bhutan Airlines tickets for you.</p>
-            </article>
-          </div>
+          {arr(part.more).length > 0 && (
+            <div className="partners__more">
+              {arr(part.more).map((m, i) => (
+                <article className="reveal" key={i}>
+                  <span className="num">{pad(arr(part.cards).length + i + 1)}</span>
+                  <h3>{m.title}</h3>
+                  <p><Inline text={m.text} /></p>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* ============ 10. GUIDE ============ */}
         <section className="guide" id="guide">
           <div className="guide__head">
-            <h2 className="mega mega--ghost" data-px="-10">traveller&apos;s</h2>
-            <h2 className="mega mega--solid mega--hub" data-px="8">hub.</h2>
+            <h2 className="mega mega--ghost" data-px="-10">{guide.word1}</h2>
+            <h2 className="mega mega--solid mega--hub" data-px="8">{guide.word2}</h2>
           </div>
           <div className="guide__grid">
-            <article className="gcard reveal">
-              <span className="num">i</span>
-              <h3>Dress for the Dzongs</h3>
-              <p>Fortresses and temples ask for modest dress: long sleeves, long trousers or skirts, and no hats inside. Your guide will wear the traditional gho or kira and can help you choose an appropriate outfit.</p>
-            </article>
-            <article className="gcard reveal">
-              <span className="num">ii</span>
-              <h3>High-altitude advice</h3>
-              <p>Mountain passes and treks often exceed 3,000 metres. Take the first days slowly, hydrate well, and carry travel insurance that covers emergency medical evacuation at altitude.</p>
-            </article>
-            <article className="gcard reveal">
-              <span className="num">iii</span>
-              <h3>The farmstay packing list</h3>
-              <ul className="ticks">
-                <li>Three sets of old clothes for mud, smoke and citrus sap</li>
-                <li>Warm socks or slippers for wooden farmhouse floors</li>
-                <li>Trail runners or rubber boots for wet terraces</li>
-                <li>A headlamp for dark village paths and midnight kilns</li>
-              </ul>
-            </article>
+            {arr(guide.cards).map((c, i) => (
+              <article className="gcard reveal" key={i}>
+                <span className="num">{roman(i + 1)}</span>
+                <h3>{c.title}</h3>
+                {c.text && <p><Inline text={c.text} /></p>}
+                {arr(c.bullets).length > 0 && <ul className="ticks">{c.bullets.map((b, n) => <li key={n}>{b}</li>)}</ul>}
+              </article>
+            ))}
             <article className="gcard gcard--calc reveal" id="sdf">
-              <span className="num">iv</span>
-              <h3>Sustainable Development Fee</h3>
-              <p className="small">Estimate the government fee for your party. Children 6–12 receive 50% off; children 5 and under are exempt.</p>
-              <SdfCalculator />
-              <p className="fine">USD 100 per night (international) or INR 1,200 per night (Indian nationals), per guest. Rates are set by the Department of Tourism and may be revised.</p>
+              <span className="num">{roman(sdfCardNo)}</span>
+              <h3>{guide.sdfTitle}</h3>
+              {guide.sdfNote && <p className="small"><Inline text={guide.sdfNote} /></p>}
+              <SdfCalculator rates={site.sdf} />
+              {guide.sdfFine && <p className="fine"><Inline text={guide.sdfFine} /></p>}
             </article>
           </div>
         </section>
 
         {/* ============ 11. PLAN — 5 step form ============ */}
         <section className="plan" id="plan" data-theme="dark">
-          <div className="plan__bg"><img src="/assets/img/snow-peak.jpg" alt="" loading="lazy" data-py="-10" /></div>
+          <div className="plan__bg">{plan.bg && <img src={plan.bg} alt="" loading="lazy" data-py="-10" />}</div>
           <div className="plan__inner">
             <div className="plan__intro">
-              <p className="eyebrow eyebrow--light">Custom trip planner</p>
-              <h2 className="title title--light">Craft your journey to the Thunder Dragon Kingdom</h2>
-              <p>Five short steps. A dedicated travel designer will send your bespoke blueprint and quotation within 24 to 48 hours.</p>
+              <p className="eyebrow eyebrow--light">{plan.eyebrow}</p>
+              <h2 className="title title--light"><Inline text={plan.title} /></h2>
+              <p><Inline text={plan.intro} /></p>
             </div>
             <Planner
+              p={plan}
               journeys={journeys}
               journey={journey} setJourney={setJourney}
               tier={tier} setTier={setTier}

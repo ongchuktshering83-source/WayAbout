@@ -1,0 +1,360 @@
+{
+  "hero": {
+    "video": "/assets/video/hero.mp4",
+    "poster": "/assets/img/hero-poster.jpg",
+    "logo": "/assets/img/logo.png",
+    "tagline": "Unseen paths, remote villages, timeless serenity.",
+    "words": {
+      "a": "unseen",
+      "b": "paths.",
+      "c": "timeless",
+      "d": "serenity."
+    },
+    "cue": "Scroll down\nto begin the journey",
+    "caption": "Kingdom of Bhutan  ·  land of the thunder dragon"
+  },
+  "poem": {
+    "eyebrow": "The Tyger",
+    "lines": [
+      "Tyger! Tyger! burning bright",
+      "In the forest of the night;",
+      "What immortal hand or eye",
+      "Could frame thy fearful symmetry?"
+    ],
+    "glow": "burning, bright",
+    "cite": "William Blake, 1794",
+    "ghost": "Taktsang · Tiger's Nest · Taktsang · Tiger's Nest ·",
+    "legend": "Legend tells of Guru Rinpoche flying to a cliff above the Paro valley on the back of a tigress. The monastery that clings there today, Taktsang (the Tiger's Nest), is where our journeys reach their summit."
+  },
+  "statement": {
+    "word1": "Look",
+    "small": "beyond the corridors.",
+    "img1": "/assets/img/punakha-riverside.jpg",
+    "img1Alt": "Punakha Dzong rising above the trees beside the Mo Chhu river",
+    "img2": "/assets/img/golden-terraces.jpg",
+    "img2Alt": "Golden rice terraces and farmhouses under forested mountains",
+    "word2": "find",
+    "word3": "true stillness."
+  },
+  "about": {
+    "eyebrow": "Executive profile",
+    "title": "The architects of conscious luxury in the last Shangri-La",
+    "lead": "Wayabout Bhutan is a boutique Destination Management Company bridging global luxury operators and the kingdom's most serene, unexplored landscapes.",
+    "paragraphs": [
+      "Founded by a 30-year veteran of Bhutanese travel finance, we turn decades of regulatory, monetary and logistical expertise into a frictionless partnership. While standard operators stay anchored in crowded tourist corridors, we lead travellers into unseen valleys, sub-tropical farming communities and pristine alpine settlements, where they trade the noise of modern life for slow living, village friendships, agro-tourism and authentic inner peace.",
+      "From private audiences in sacred monasteries to seamless helicopter valley transfers, every detail is managed with absolute precision, so Bhutan is experienced not as an onlooker, but through intimate encounters that linger long after the journey home."
+    ],
+    "img": "/assets/img/prayer-wheels.jpg",
+    "imgAlt": "Elders resting beside a row of prayer wheels at a temple in Thimphu",
+    "caption": "Prayer wheels, Thimphu",
+    "stats": [
+      {
+        "value": "30",
+        "small": "",
+        "label": "years in Bhutanese travel finance"
+      },
+      {
+        "value": "{journeys}",
+        "small": "",
+        "label": "signature journeys"
+      },
+      {
+        "value": "4",
+        "small": "",
+        "label": "experiential portfolios"
+      },
+      {
+        "value": "24–48",
+        "small": "h",
+        "label": "to your bespoke travel blueprint"
+      }
+    ]
+  },
+  "experiences": {
+    "eyebrow": "Experiences",
+    "title": "four ways to *slow* down",
+    "intro": "Specialised experiential portfolios, designed far beyond the traditional tourist circuit.",
+    "items": [
+      {
+        "title": "Unseen Paths & Remote Villages",
+        "text": "Custom expeditions mapping untouched valleys, hidden ridge lines and centuries-old architectural enclaves far beyond the traditional circuits.",
+        "img": "/assets/img/snow-peak.jpg",
+        "alt": "Snow-dusted Himalayan peak above forested ridges",
+        "label": "villages",
+        "tall": false
+      },
+      {
+        "title": "Tropical & Alpine Agro-Tourism",
+        "text": "Work side by side with farming families, harvest organic mountain produce and live authentic village life.",
+        "img": "/assets/img/golden-terraces.jpg",
+        "alt": "Golden harvest terraces in a mountain valley",
+        "label": "harvest",
+        "tall": true
+      },
+      {
+        "title": "The Peace & Minimalist Luxury Sanctuary",
+        "text": "Digital detox, private meditation in ancient monasteries, traditional hot stone baths and zero urban noise. Happiness through simplified desires.",
+        "img": "/assets/img/rangjung-monks-prayer.jpg",
+        "alt": "Young monks at their daily prayers in a painted temple hall",
+        "label": "peace",
+        "tall": false
+      },
+      {
+        "title": "Gelephu MICE & Corporate Logistics",
+        "text": "Executive-grade ground handling, high-security transfers and institutional compliance for funds and boards exploring the Gelephu Mindfulness City.",
+        "img": "/assets/img/misty-dzong.jpg",
+        "alt": "A dzong emerging from morning mist among forested hills",
+        "label": "gelephu",
+        "tall": true
+      }
+    ]
+  },
+  "manifesto": {
+    "eyebrow": "Our manifesto",
+    "text": "True travel is not measured in checkboxes, but in deep, silent connections. We take global travellers down unseen paths into the heart of remote village life, to step away from modern chaos and work with the earth. Away from city lights, we discover that harmony is found not in accumulating more, but in nurturing a beautiful, quiet life with little desire and total happiness."
+  },
+  "journeys": {
+    "eyebrow": "Signature journeys",
+    "title": "the itinerary library",
+    "cardCta": "explore journey",
+    "filters": {
+      "all": "All",
+      "wellness": "Wellness",
+      "cultural": "Cultural",
+      "festival": "Festivals",
+      "adventure": "Adventure",
+      "agricultural": "Agricultural"
+    }
+  },
+  "farmstay": {
+    "img": "/assets/img/golden-terraces.jpg",
+    "imgAlt": "Golden rice terraces in a Bhutanese valley at harvest",
+    "badgeTop": "5 days",
+    "badgePlace": "Tsirang",
+    "eyebrow": "Tsirang pure farmstay immersion",
+    "title": "No resorts.\nNo filters.",
+    "lead": "Live, work and feast alongside local families in authentic multi-generational mud-and-wood homesteads. Raw culture, mud and golden harvest rituals. 100% organic Bhutanese farm life.",
+    "days": [
+      {
+        "title": "The hearth & the spirit",
+        "text": "Drive south as alpine pine forest plunges into warm, terraced valleys. Butter tea (suja) with your host family, then learn to brew Ara by the kitchen hearth before a farm-to-table dinner."
+      },
+      {
+        "title": "The golden threshing ritual",
+        "text": "Step into shimmering rice terraces to hand-reap and thresh with the community, then share a field lunch packed in hand-woven bamboo baskets (bangchung)."
+      },
+      {
+        "title": "Festival blessings & bamboo swings",
+        "text": "Receive a red tika blessing from village elders during the autumn festival, ride the giant communal bamboo swings, and feast in a courtyard glowing with clay oil lamps."
+      },
+      {
+        "title": "Citrus groves & midnight smoke kilns",
+        "text": "Pluck sun-ripened Tsirang oranges, walk the shaded cardamom glades at dusk, and sit with farmers by a wood-fired kiln roasting black cardamom."
+      },
+      {
+        "title": "The organic bounty",
+        "text": "Pack the morning crop, browse the Damphu market for wild honey and spices, receive a khadar blessing scarf, then depart north via Paro, or south via Gelephu Mindfulness City and Bagdogra."
+      }
+    ],
+    "journey": "tsirang-pure-farmstay",
+    "exploreLabel": "Explore the full stay",
+    "requestLabel": "Request this stay"
+  },
+  "partners": {
+    "cards": [
+      {
+        "img": "/assets/img/palace-archery.jpg",
+        "alt": "A traditional palace beside an archery ground, framed by forest",
+        "title": "Travel-finance mastery",
+        "caption": "30 years of RMA compliance & tourism taxation"
+      },
+      {
+        "img": "/assets/img/dzong-dance.jpg",
+        "alt": "Dancers circling a dzong courtyard during a festival",
+        "title": "True white-label integrity",
+        "caption": "your brand, from tarmac to farewell"
+      }
+    ],
+    "title": "Trust",
+    "intro": "For global luxury operators, a partnership built on institutional-grade safety. A native Bhutanese founder with three decades navigating multicurrency flows means every transaction, visa and fee is handled without friction.",
+    "more": [
+      {
+        "title": "Zero-friction visa & SDF",
+        "text": "Immediate processing of the Sustainable Development Fee and careful, prompt handling of tourist visa applications, so overseas partners never deal with Bhutanese paperwork themselves."
+      },
+      {
+        "title": "Wholesale network trust",
+        "text": "High-integrity relationships with Bhutan's finest luxury resorts, historic eco-lodges and private transport providers, unlocking optimised net rates."
+      },
+      {
+        "title": "Seamless arrivals",
+        "text": "Tell us your entry gateway (Bangkok, Delhi, Singapore, Kathmandu or Kolkata) and we can arrange and issue Drukair and Bhutan Airlines tickets for you."
+      }
+    ]
+  },
+  "guide": {
+    "word1": "traveller's",
+    "word2": "hub.",
+    "cards": [
+      {
+        "title": "Dress for the Dzongs",
+        "text": "Fortresses and temples ask for modest dress: long sleeves, long trousers or skirts, and no hats inside. Your guide will wear the traditional gho or kira and can help you choose an appropriate outfit.",
+        "bullets": []
+      },
+      {
+        "title": "High-altitude advice",
+        "text": "Mountain passes and treks often exceed 3,000 metres. Take the first days slowly, hydrate well, and carry travel insurance that covers emergency medical evacuation at altitude.",
+        "bullets": []
+      },
+      {
+        "title": "The farmstay packing list",
+        "text": "",
+        "bullets": [
+          "Three sets of old clothes for mud, smoke and citrus sap",
+          "Warm socks or slippers for wooden farmhouse floors",
+          "Trail runners or rubber boots for wet terraces",
+          "A headlamp for dark village paths and midnight kilns"
+        ]
+      }
+    ],
+    "sdfTitle": "Sustainable Development Fee",
+    "sdfNote": "Estimate the government fee for your party. Children 6–12 receive 50% off; children 5 and under are exempt.",
+    "sdfFine": "USD 100 per night (international) or INR 1,200 per night (Indian nationals), per guest. Rates are set by the Department of Tourism and may be revised."
+  },
+  "plan": {
+    "bg": "/assets/img/snow-peak.jpg",
+    "eyebrow": "Custom trip planner",
+    "title": "Craft your journey to the Thunder Dragon Kingdom",
+    "intro": "Five short steps. A dedicated travel designer will send your bespoke blueprint and quotation within 24 to 48 hours.",
+    "steps": {
+      "s1": "Core logistics",
+      "s2": "Pace & geography",
+      "s3": "Hospitality tier",
+      "s4": "Immersive add-ons",
+      "s5": "Your details"
+    },
+    "labels": {
+      "date": "Desired travel date",
+      "duration": "Duration of stay",
+      "group": "Travelling as",
+      "gateway": "Entry gateway",
+      "pace": "Journey pace",
+      "regions": "Regions",
+      "journey": "Journey of interest",
+      "bespoke": "Fully bespoke",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "phonePlaceholder": "+975 17 123 456",
+      "citizenship": "Primary citizenship",
+      "intl": "International passport",
+      "india": "Indian national"
+    },
+    "durations": [
+      {
+        "label": "4–7 days",
+        "selected": true
+      },
+      {
+        "label": "8–12 days",
+        "selected": false
+      },
+      {
+        "label": "2 weeks +",
+        "selected": false
+      }
+    ],
+    "groups": [
+      {
+        "label": "Solo",
+        "selected": false
+      },
+      {
+        "label": "Couple",
+        "selected": true
+      },
+      {
+        "label": "Family",
+        "selected": false
+      },
+      {
+        "label": "Private group",
+        "selected": false
+      }
+    ],
+    "gateways": [
+      "Bangkok",
+      "Delhi",
+      "Singapore",
+      "Kathmandu",
+      "Kolkata",
+      "Not sure yet"
+    ],
+    "tickets": "Please arrange and issue my Drukair / Bhutan Airlines tickets",
+    "paces": [
+      {
+        "label": "Leisurely",
+        "selected": true
+      },
+      {
+        "label": "Culturally deep",
+        "selected": false
+      },
+      {
+        "label": "Physically challenging",
+        "selected": false
+      }
+    ],
+    "regions": [
+      {
+        "label": "Western valleys",
+        "selected": true
+      },
+      {
+        "label": "Central valleys",
+        "selected": false
+      },
+      {
+        "label": "Remote eastern bush",
+        "selected": false
+      }
+    ],
+    "tiers": [
+      {
+        "id": "farmhouse",
+        "label": "Authentic upgraded farmhouses",
+        "note": "Mud-and-wood homesteads with modern comforts"
+      },
+      {
+        "id": "boutique",
+        "label": "Boutique 5-star properties",
+        "note": "Intimate lodges and design hotels"
+      },
+      {
+        "id": "luxury",
+        "label": "Ultra-luxury portfolios",
+        "note": "Amankora, Six Senses and Pemako"
+      }
+    ],
+    "addons": [
+      "Private monastic blessings",
+      "Private helicopter transfers",
+      "Traditional hot stone bathing",
+      "Private archery lessons",
+      "Specialist academic guides"
+    ],
+    "consent": "We use these details only to prepare your journey proposal and reply to you. We will not add you to our newsletter.\nSee our [Privacy policy](/privacy).",
+    "done": {
+      "eyebrow": "Tashi Delek",
+      "thanks": "Thank you, {name}.",
+      "text": "We have received your bespoke itinerary preferences. A dedicated luxury travel designer is reviewing your pace, accommodation preferences and curated experiences. Expect your initial travel blueprint and quotation within 24 to 48 hours.",
+      "signature": "The Curators, Wayabout Bhutan"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next",
+      "send": "Send enquiry",
+      "sending": "Sending…"
+    }
+  }
+}

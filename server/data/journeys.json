@@ -14,10 +14,12 @@
     "img": "/assets/img/temple-altar.jpg",
     "gallery": [
       "/assets/img/temple-altar.jpg",
-      "/assets/img/prayer-wheels.jpg",
-      "/assets/img/punakha-riverside.jpg",
+      "/assets/img/buddha-dordenma-aerial.jpg",
+      "/assets/img/rangjung-monks-prayer.jpg",
+      "/assets/img/dochula-chortens-mist-aerial.jpg",
+      "/assets/img/river-valley.jpg",
       "/assets/img/misty-dzong.jpg",
-      "/assets/img/river-valley.jpg"
+      "/assets/img/taktsang-cliff-sunlight.jpg"
     ],
     "baseUsd": null,
     "baseInr": null,
@@ -100,9 +102,14 @@
     "gallery": [
       "/assets/img/punakha-dzong.jpg",
       "/assets/img/museum-gallery.jpg",
-      "/assets/img/palace-archery.jpg",
+      "/assets/img/buddha-dordenma-aerial.jpg",
+      "/assets/img/dochula-chortens-mist-aerial.jpg",
+      "/assets/img/hero-poster.jpg",
       "/assets/img/artisan-craft.jpg",
-      "/assets/img/hero-poster.jpg"
+      "/assets/img/golden-terraces.jpg",
+      "/assets/img/misty-dzong.jpg",
+      "/assets/img/palace-archery.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg"
     ],
     "baseUsd": null,
     "baseInr": null,
@@ -196,13 +203,14 @@
     "concept": "Ultra-premium helicopter safari combining aerial photography and remote valley touchpoints.",
     "intro": "See the kingdom as the cranes do, with private helicopter hops over alpine ridges to glacial Phobjikha and the sub-tropical gorges of Punakha.",
     "stay": "Amankora Lodges (Paro, Thimphu, Punakha, Gangtey)",
-    "img": "/assets/img/misty-dzong.jpg",
+    "img": "/assets/img/gangtey-monastery-aerial.jpg",
     "gallery": [
-      "/assets/img/misty-dzong.jpg",
-      "/assets/img/snow-peak.jpg",
+      "/assets/img/gangtey-monastery-aerial.jpg",
+      "/assets/img/buddha-dordenma-aerial.jpg",
+      "/assets/img/phobjikha-crane-feeding.jpg",
       "/assets/img/river-valley.jpg",
-      "/assets/img/golden-terraces.jpg",
-      "/assets/img/artisan-craft.jpg"
+      "/assets/img/artisan-craft.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg"
     ],
     "tiers": [
       {
@@ -278,10 +286,13 @@
     "img": "/assets/img/snow-peak.jpg",
     "gallery": [
       "/assets/img/snow-peak.jpg",
-      "/assets/img/river-valley.jpg",
+      "/assets/img/buddha-dordenma-aerial.jpg",
       "/assets/img/golden-terraces.jpg",
       "/assets/img/hero-poster.jpg",
-      "/assets/img/prayer-wheels.jpg"
+      "/assets/img/prayer-wheels.jpg",
+      "/assets/img/river-valley.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/misty-dzong.jpg"
     ],
     "tiers": [
       {
@@ -368,10 +379,13 @@
     "img": "/assets/img/tshechu-mask.jpg",
     "gallery": [
       "/assets/img/tshechu-mask.jpg",
+      "/assets/img/buddha-dordenma-aerial.jpg",
       "/assets/img/dzong-dance.jpg",
       "/assets/img/punakha-dzong.jpg",
-      "/assets/img/artisan-craft.jpg",
-      "/assets/img/flower-show.jpg"
+      "/assets/img/rangjung-monks-prayer.jpg",
+      "/assets/img/dochula-chortens-mist-aerial.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/artisan-craft.jpg"
     ],
     "tiers": [
       {
@@ -455,13 +469,20 @@
     "concept": "A deep wilderness overland safari through high-end remote glamping networks.",
     "intro": "Beyond Bhutan’s highest motorable pass to Mongar, Trashigang and the semi-nomadic Brokpa of Merak and Sakteng, then home to a hot stone bath.",
     "stay": "Six Senses Lodges, Pemako & Wayabout Mobile Glamping Camps",
-    "img": "/assets/img/mongar-cuisine.jpg",
+    "img": "/assets/img/sakteng-valley-village.jpg",
     "gallery": [
-      "/assets/img/mongar-cuisine.jpg",
-      "/assets/img/sakteng-feast.jpg",
+      "/assets/img/sakteng-valley-village.jpg",
       "/assets/img/palace-archery.jpg",
       "/assets/img/artisan-craft.jpg",
-      "/assets/img/snow-peak.jpg"
+      "/assets/img/mongar-cuisine.jpg",
+      "/assets/img/snow-peak.jpg",
+      "/assets/img/sakteng-brokpa-women.jpg",
+      "/assets/img/sakteng-food-spread.jpg",
+      "/assets/img/hero-poster.jpg",
+      "/assets/img/golden-terraces.jpg",
+      "/assets/img/prayer-wheels.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/temple-altar.jpg"
     ],
     "tiers": [
       {

@@ -20,4 +20,7 @@ const ALT = {
   'flower-show.jpg': 'A flower show display with a chorten'
 };
 
-export const altFor = src => ALT[String(src).split('/').pop()] || '';
+/* descriptions written in the admin area (Photos & videos) win */
+let saved = {};
+export const setAltText = map => { saved = map && typeof map === 'object' ? map : {}; };
+export const altFor = src => saved[src] || ALT[String(src).split('/').pop()] || '';

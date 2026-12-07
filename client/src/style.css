@@ -845,3 +845,10 @@ body.is-swapping .loader, body.is-swapping .pt { transition: none !important; }
 .lclause ul li { margin: 4px 0; }
 .footer__biz { margin-top: 8px; font-size: .85rem; opacity: .8; }
 .footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* photo credits (Department of Tourism photos) */
+.footer__credits { padding: 18px 0 20px; border-top: 1px solid rgba(255,255,255,.12); font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: rgba(247,242,235,.7); }
+.footer__credits p { margin: 0 0 6px; }
+.footer__credits-title { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: rgba(247,242,235,.85); }
+.footer__credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.footer__credits li span { text-transform: capitalize; color: rgba(247,242,235,.85); }

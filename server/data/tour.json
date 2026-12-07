@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "back": "← Back",
+    "cue": "scroll to explore"
+  },
+  "facts": {
+    "duration": "Duration",
+    "theme": "Theme",
+    "stays": "Stays",
+    "route": "Route"
+  },
+  "intro": {
+    "side": "Every Wayabout journey is private and fully tailored. Use this itinerary as a starting point. Your travel designer will shape pace, stays and experiences around you.",
+    "cta": "Estimate & request"
+  },
+  "gallery": {
+    "title": "moments along the way"
+  },
+  "itinerary": {
+    "eyebrow": "Day by day",
+    "title": "The itinerary",
+    "openAll": "Open all days",
+    "closeAll": "Close all days",
+    "day": "Day",
+    "days": "Days",
+    "routeTitle": "On the route",
+    "start": "Start"
+  },
+  "extras": {
+    "farmEyebrow": "Farmhouse specifications",
+    "farmTitle": "Where you’ll stay",
+    "dotshoOn": "Dotsho hot stone bath available",
+    "dotshoOff": "Dotsho hot stone bath unavailable",
+    "packingEyebrow": "The essential packing checklist",
+    "departEyebrow": "Day {day} · departure choices",
+    "departTitle": "Two ways home"
+  },
+  "estimate": {
+    "eyebrow": "Your journey",
+    "title": "Shape it, then send it to us",
+    "text": "Choose your hospitality tier and party. We calculate the government Sustainable Development Fee now; your travel designer confirms stays and journey pricing within 24 to 48 hours.",
+    "intl": "International passport",
+    "india": "Indian national",
+    "tier": "Hospitality tier",
+    "adults": "Adults",
+    "kids": "Children 6–12",
+    "infants": "Children ≤5",
+    "sdfLine": "Government SDF",
+    "journeyLine": "Journey, guide & private transport",
+    "onRequest": "quoted on request",
+    "feeOnly": "Government fee (SDF) only. Journey price to follow in your quotation",
+    "total": "Estimated total",
+    "fine": "SDF: USD 100 per night (international) or INR 1,200 per night (Indian nationals) per guest; children 6–12 receive 50% off and children 5 and under are exempt. Set by the Department of Tourism and subject to revision. International flights and the visa fee are not included in this estimate; your quotation lists every cost before you book.",
+    "cta": "Request this journey"
+  },
+  "next": {
+    "eyebrow": "Next journey",
+    "explore": "Explore →"
+  },
+  "missing": {
+    "eyebrow": "Signature journeys",
+    "title": "This path is still unseen.",
+    "text": "We couldn’t find that journey. Explore the full itinerary library instead.",
+    "button": "All journeys"
+  }
+}

@@ -40,4 +40,23 @@ router.get('/footer', async (req, res, next) => {
   try { res.json(await read('footer', {})); } catch (err) { next(err); }
 });
 
+/* editable website text: home page, journey page labels, site settings */
+const CONTENT = ['home', 'tour', 'site'];
+router.get('/content/:key', async (req, res, next) => {
+  try {
+    if (!CONTENT.includes(req.params.key)) return res.status(404).json({ error: 'Not found' });
+    res.json(await read(req.params.key, {}));
+  } catch (err) { next(err); }
+});
+
+/* photographer credits, keyed by file path */
+router.get('/credits', async (req, res, next) => {
+  try { res.json(await read('credits', {})); } catch (err) { next(err); }
+});
+
+/* photo descriptions (alt text), keyed by file path */
+router.get('/media', async (req, res, next) => {
+  try { res.json(await read('media', {})); } catch (err) { next(err); }
+});
+
 export default router;

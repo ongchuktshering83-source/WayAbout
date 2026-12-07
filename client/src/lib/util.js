@@ -5,10 +5,13 @@ export const reduced = typeof window !== 'undefined' && window.matchMedia('(pref
 
 /* Sustainable Development Fee (blueprint module A)
    Total SDF = nights × Σ(guest rate). Intl USD 100, Indian INR 1,200;
-   children 6–12 pay 50%, children 5 and under are exempt. */
-export const sdf = ({ nights, adults, kids, intl }) => {
-  const rate = intl ? 100 : 1200;
-  return nights * (adults * rate + kids * rate * 0.5);
+   children 6–12 pay 50%, children 5 and under are exempt.
+   Rates come from the admin area (Site title & settings). */
+export const SDF_DEFAULTS = { intlRate: 100, inRate: 1200, childPercent: 50 };
+export const sdf = ({ nights, adults, kids, intl }, rates = SDF_DEFAULTS) => {
+  const r = { ...SDF_DEFAULTS, ...rates };
+  const rate = intl ? r.intlRate : r.inRate;
+  return nights * (adults * rate + kids * rate * (r.childPercent / 100));
 };
 export const money = (n, intl) => `${intl ? 'USD' : 'INR'} ${Math.round(n).toLocaleString('en-US')}`;
 

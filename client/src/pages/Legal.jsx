@@ -6,7 +6,7 @@
    ========================================================= */
 import { Fragment, useEffect, useRef } from 'react';
 import { useSite } from '../site/SiteContext.jsx';
-import { useData } from '../site/DataContext.jsx';
+import { useData, useTitle } from '../site/DataContext.jsx';
 import { usePage, useReveals } from '../hooks/usePage.js';
 import SiteLink from '../components/SiteLink.jsx';
 import RichText from '../components/RichText.jsx';
@@ -18,7 +18,7 @@ function LegalPage({ pageKey, path }) {
   const { settings, pages } = useData();
   const page = pages?.[pageKey] || {};
   const sections = Array.isArray(page.sections) ? page.sections : [];
-  usePage('page-legal', `${page.title || 'Policies'} | Wayabout Bhutan`, page.description || '');
+  usePage('page-legal', useTitle(page.title || 'Policies'), page.description || '');
   const { finishLoad, setHeaderTop } = useSite();
   const rootRef = useRef(null);
   useEffect(() => { setHeaderTop(() => false); finishLoad(); }, [setHeaderTop, finishLoad]);

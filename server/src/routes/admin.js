@@ -223,7 +223,17 @@ async function cleanJourney(b, places) {
     days: (Array.isArray(b.days) ? b.days : []).slice(0, 40).map(d => [str(d?.[0], 200), str(d?.[1], 2000), str(d?.[2], 40)])
   };
   if (b.start) j.start = str(b.start, 40);
-  ['farmhouse', 'packing', 'departures'].forEach(k => { if (b[k] != null && b[k] !== '') j[k] = b[k]; });
+  // optional sections: tidy them, and leave them out when empty
+  const arr = v => (Array.isArray(v) ? v : []);
+  if (b.farmhouse && typeof b.farmhouse === 'object' && !Array.isArray(b.farmhouse)) {
+    j.farmhouse = { style: str(b.farmhouse.style, 2000), amenities: arr(b.farmhouse.amenities).map(a => str(a, 120)).filter(Boolean).slice(0, 30), dotsho: b.farmhouse.dotsho === true };
+  }
+  const packing = arr(b.packing).filter(Array.isArray).map(p => [str(p[0], 200), str(p[1], 400)]).filter(p => p[0] || p[1]).slice(0, 40);
+  if (packing.length) j.packing = packing;
+  const departures = arr(b.departures).filter(d => d && typeof d === 'object')
+    .map(d => ({ label: str(d.label, 200), legs: arr(d.legs).filter(Array.isArray).map(l => [str(l[0], 200), str(l[1], 80), str(l[2], 600)]).filter(l => l.some(Boolean)).slice(0, 20) }))
+    .filter(d => d.label || d.legs.length).slice(0, 6);
+  if (departures.length) j.departures = departures;
 
   if (!SLUG.test(j.slug)) errors.slug = 'Use lowercase letters, numbers and hyphens, e.g. my-new-journey';
   if (!j.title) errors.title = 'Required';
@@ -241,9 +251,9 @@ async function cleanJourney(b, places) {
   if (!j.days.length) errors.days = 'Add at least one day';
   else if (j.days.some(d => !d[0] || !d[1])) errors.days = 'Every day needs a title and a description';
   else if (j.days.some(d => d[2] && !places[d[2]])) errors.days = 'A day uses a place that is not in the places list';
-  if (j.farmhouse && (typeof j.farmhouse !== 'object' || !Array.isArray(j.farmhouse.amenities))) errors.extras = 'Farmhouse details must have style, amenities (list) and dotsho (true/false)';
-  if (j.packing && (!Array.isArray(j.packing) || j.packing.some(p => !Array.isArray(p) || p.length !== 2))) errors.extras = 'Packing list must be a list of [item, description] pairs';
-  if (j.departures && (!Array.isArray(j.departures) || j.departures.some(d => !d.label || !Array.isArray(d.legs)))) errors.extras = 'Departures must be a list of { label, legs }';
+  if (j.start && !places[j.start]) errors.start = 'That place is not in the places list';
+  if (j.packing && j.packing.some(p => !p[0])) errors.extras = 'Every packing item needs a name';
+  if (j.departures && j.departures.some(d => !d.label || !d.legs.length)) errors.extras = 'Every way home needs a title and at least one leg';
   return { j, errors };
 }
 

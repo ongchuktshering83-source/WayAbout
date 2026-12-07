@@ -4,16 +4,34 @@
    enquiries, subscribers, journeys and company settings.
    ========================================================= */
 import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { adminApi, setSignedOutHandler } from './api.js';
 import Enquiries from './Enquiries.jsx';
 import Subscribers from './Subscribers.jsx';
 import Settings from './Settings.jsx';
 import { JourneyEditor, JourneyList } from './Journeys.jsx';
 import { FooterEditor, PageEditor } from './Pages.jsx';
+import ContentEditor from './Content.jsx';
+import MediaLibrary from './Media.jsx';
+import Places from './Places.jsx';
+import Password from './Password.jsx';
 import './admin.css';
 
+const CONTENT_KEYS = ['home', 'tour', 'site'];
+function ContentRoute() {
+  const { key } = useParams();
+  return CONTENT_KEYS.includes(key) ? <ContentEditor key={key} contentKey={key} /> : <Navigate to="/admin" replace />;
+}
+
+/* the logo chosen under Site title & settings */
+function useLogo() {
+  const [logo, setLogo] = useState('/assets/img/logo.png');
+  useEffect(() => { fetch('/api/content/site').then(r => r.json()).then(s => { if (s?.logos?.main) setLogo(s.logos.main); }).catch(() => {}); }, []);
+  return logo;
+}
+
 function Login({ onDone }) {
+  const logo = useLogo();
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -28,7 +46,7 @@ function Login({ onDone }) {
   return (
     <div className="adm-login">
       <form className="adm-card adm-login__card" onSubmit={submit}>
-        <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="adm-login__logo" />
+        <img src={logo} alt="Wayabout Bhutan" className="adm-login__logo" />
         <h1>Admin sign in</h1>
         <div className="adm-field">
           <label htmlFor="admPassword">Password</label>
@@ -50,15 +68,16 @@ function Login({ onDone }) {
 /* sidebar: one group per part of the business */
 const NAV = [
   ['Inbox', [['enquiries', 'Enquiries'], ['subscribers', 'Newsletter subscribers']]],
-  ['Journeys', [['journeys', 'All journeys'], ['journeys/new', 'Add a journey', true]]],
+  ['Journeys', [['journeys', 'All journeys'], ['journeys/new', 'Add a journey', true], ['places', 'Places']]],
+  ['Website', [['content/home', 'Home page'], ['content/tour', 'Journey page text'], ['footer', 'Footer'], ['media', 'Photos & videos'], ['content/site', 'Site title & settings']]],
   ['Policy pages', [['pages/terms', 'Terms of service'], ['pages/privacy', 'Privacy policy'], ['pages/refunds', 'Refund policy']]],
-  ['Website', [['footer', 'Footer']]],
-  ['Company', [['settings', 'Company details']]]
+  ['Company', [['settings', 'Company details'], ['password', 'Admin password']]]
 ];
 
 export default function AdminApp() {
   const [state, setState] = useState('checking');   // checking | out | in
   const { pathname } = useLocation();
+  const logo = useLogo();
 
   useEffect(() => {
     // the public site's loader classes do not apply here
@@ -78,7 +97,7 @@ export default function AdminApp() {
   return (
     <div className="adm">
       <aside className="adm-side">
-        <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="adm-side__logo" />
+        <img src={logo} alt="Wayabout Bhutan" className="adm-side__logo" />
         <nav className="adm-nav" aria-label="Admin sections">
           {NAV.map(([group, items]) => (
             <div className="adm-nav__group" key={group}>
@@ -107,6 +126,10 @@ export default function AdminApp() {
           <Route path="pages/:key" element={<PageEditor />} />
           <Route path="footer" element={<FooterEditor />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="content/:key" element={<ContentRoute />} />
+          <Route path="media" element={<MediaLibrary />} />
+          <Route path="places" element={<Places />} />
+          <Route path="password" element={<Password />} />
           <Route path="*" element={<Navigate to="enquiries" replace />} />
         </Routes>
       </main>

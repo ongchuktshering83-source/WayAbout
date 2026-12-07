@@ -3,6 +3,10 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
 import SiteLink from './SiteLink.jsx';
+import { useData } from '../site/DataContext.jsx';
+
+const LOGO = '/assets/img/logo.png';
+const useLogo = () => useData().site?.logos?.main || LOGO;
 
 export function Loader() {
   const { loaderLabel } = useSite();
@@ -17,9 +21,10 @@ export function Loader() {
 
 export function PageTransition() {
   const { ptLabel } = useSite();
+  const logo = useLogo();
   return (
     <div className="pt" aria-hidden="true">
-      <img src="/assets/img/logo.png" alt="" className="pt__logo" />
+      <img src={logo} alt="" className="pt__logo" />
       <span className="pt__bar"><span /></span>
       <span className="pt__label">{ptLabel}</span>
     </div>
@@ -32,6 +37,7 @@ export function Header() {
   const { headerRef, menuOpen, setMenu, updateHeader } = useSite();
   const { pathname } = useLocation();
   const page = pageOf(pathname);
+  const logo = useLogo();
   useLayoutEffect(updateHeader, [pathname, updateHeader]);
 
   return (
@@ -44,7 +50,7 @@ export function Header() {
         <span /><span />
       </button>
       <SiteLink to={page === 'home' ? '/#top' : '/'} label="Home" className="header__logo" aria-label="Wayabout Bhutan home">
-        <img src="/assets/img/logo.png" alt="Wayabout Bhutan" />
+        <img src={logo} alt="Wayabout Bhutan" />
       </SiteLink>
       <div className="header__actions">
         {page === 'home' && <>

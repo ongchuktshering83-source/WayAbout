@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Wayabout Bhutan | Unseen paths, remote villages, timeless serenity",
+    "description": "Wayabout Bhutan is a boutique Destination Management Company leading discerning travellers into Bhutan's unseen valleys, remote villages and quiet luxury.",
+    "suffix": "| Wayabout Bhutan",
+    "icon": "/assets/img/mark.png",
+    "themeColor": "#F6F1EA"
+  },
+  "logos": {
+    "main": "/assets/img/logo.png"
+  },
+  "sdf": {
+    "intlRate": 100,
+    "inRate": 1200,
+    "childPercent": 50
+  },
+  "credits": {
+    "notice": "Selected photography courtesy of the Department of Tourism – Bhutan, Studio Khonsu and Adam Slama.",
+    "title": "Photo credits"
+  }
+}

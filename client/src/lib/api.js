@@ -20,6 +20,9 @@ export const api = {
   settings: () => request('/settings'),
   pages: () => request('/pages'),
   footer: () => request('/footer'),
+  content: key => request(`/content/${key}`),
+  media: () => request('/media'),
+  credits: () => request('/credits'),
   sendEnquiry: body => request('/enquiries', { method: 'POST', body }),
   subscribe: email => request('/subscribers', { method: 'POST', body: { email } })
 };

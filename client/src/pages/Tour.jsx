@@ -6,24 +6,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
-import { useData } from '../site/DataContext.jsx';
+import { useData, useTitle } from '../site/DataContext.jsx';
 import { usePage, useReveals } from '../hooks/usePage.js';
 import { money, plural, reduced, sdf, toInt } from '../lib/util.js';
 import SiteLink from '../components/SiteLink.jsx';
 import RailSection from '../components/RailSection.jsx';
 import { altFor } from '../lib/images.js';
+import Inline from '../components/Inline.jsx';
 
 export function MissingJourney() {
   const { finishLoad, setHeaderTop } = useSite();
-  usePage('page-tour', 'Journey not found | Wayabout Bhutan');
+  const m = useData().tour?.missing || {};
+  usePage('page-tour', useTitle('Journey not found'));
   useEffect(() => { setHeaderTop(() => false); finishLoad(); }, [setHeaderTop, finishLoad]);
   return (
     <main id="top">
       <section className="tmissing">
-        <p className="eyebrow">Signature journeys</p>
-        <h1 className="title">This path is still unseen.</h1>
-        <p>We couldn’t find that journey. Explore the full itinerary library instead.</p>
-        <SiteLink to="/#journeys" label="Signature journeys" className="pill pill--solid">All journeys <span className="arrow">↗</span></SiteLink>
+        <p className="eyebrow">{m.eyebrow}</p>
+        <h1 className="title">{m.title}</h1>
+        <p><Inline text={m.text} /></p>
+        {m.button && <SiteLink to="/#journeys" label={m.eyebrow} className="pill pill--solid">{m.button} <span className="arrow">↗</span></SiteLink>}
       </section>
     </main>
   );
@@ -46,14 +48,14 @@ function useSlideshow(count) {
   return { cur, show, paused };
 }
 
-function Estimate({ j }) {
+function Estimate({ j, e, rates }) {
   const [f, setF] = useState({ nat: 'intl', tier: (j.tiers[1] || j.tiers[0]).id, adults: '2', kids: '0', infants: '0' });
   const set = e => setF(s => ({ ...s, [e.target.name]: e.target.value }));
   const intl = f.nat === 'intl';
   const adults = Math.max(1, toInt(f.adults)), kids = toInt(f.kids), infants = toInt(f.infants);
   const nights = j.nights;
   const tier = j.tiers.find(t => t.id === f.tier) || j.tiers[0];
-  const fee = sdf({ nights, adults, kids, intl });
+  const fee = sdf({ nights, adults, kids, intl }, rates);
   // accommodation modifier = per-night delta × nights (blueprint §10B)
   const perNight = intl ? tier.usdPerNight : tier.inrPerNight;
   const acc = perNight == null ? null : perNight * nights;
@@ -65,10 +67,10 @@ function Estimate({ j }) {
   return (
     <form className="estimate" id="estimateForm" onSubmit={e => e.preventDefault()}>
       <div className="seg" role="radiogroup" aria-label="Passport">
-        <label><input type="radio" name="nat" value="intl" checked={intl} onChange={set} /><span>International passport</span></label>
-        <label><input type="radio" name="nat" value="in" checked={!intl} onChange={set} /><span>Indian national</span></label>
+        <label><input type="radio" name="nat" value="intl" checked={intl} onChange={set} /><span>{e.intl}</span></label>
+        <label><input type="radio" name="nat" value="in" checked={!intl} onChange={set} /><span>{e.india}</span></label>
       </div>
-      <div className="field">Hospitality tier
+      <div className="field">{e.tier}
         <div className="opts opts--stack">
           {j.tiers.map(t => (
             <label key={t.id}><input type="radio" name="tier" value={t.id} checked={f.tier === t.id} onChange={set} /><span>{t.label}<small>{t.note}</small></span></label>
@@ -76,26 +78,29 @@ function Estimate({ j }) {
         </div>
       </div>
       <div className="calc__grid">
-        <label>Adults<input type="number" name="adults" min="1" max="30" value={f.adults} onChange={set} /></label>
-        <label>Children 6–12<input type="number" name="kids" min="0" max="30" value={f.kids} onChange={set} /></label>
-        <label>Children ≤5<input type="number" name="infants" min="0" max="30" value={f.infants} onChange={set} /></label>
+        <label>{e.adults}<input type="number" name="adults" min="1" max="30" value={f.adults} onChange={set} /></label>
+        <label>{e.kids}<input type="number" name="kids" min="0" max="30" value={f.kids} onChange={set} /></label>
+        <label>{e.infants}<input type="number" name="infants" min="0" max="30" value={f.infants} onChange={set} /></label>
       </div>
       <div className="estimate__lines" id="estimateLines" aria-live="polite">
-        <div className="estimate__line"><span>Government SDF · {plural(guests, 'guest')} × {plural(nights, 'night')}</span><b>{money(fee, intl)}</b></div>
-        <div className="estimate__line"><span>{tier.label}</span><b>{acc == null ? 'quoted on request' : `+ ${money(acc, intl)}`}</b></div>
-        <div className="estimate__line"><span>Journey, guide &amp; private transport</span><b>{base == null ? 'quoted on request' : money(base, intl)}</b></div>
-        <div className="estimate__line estimate__line--total"><span>{acc == null || base == null ? 'Government fee (SDF) only. Journey price to follow in your quotation' : 'Estimated total'}</span><b>{money(known, intl)}</b></div>
+        <div className="estimate__line"><span>{e.sdfLine} · {plural(guests, 'guest')} × {plural(nights, 'night')}</span><b>{money(fee, intl)}</b></div>
+        <div className="estimate__line"><span>{tier.label}</span><b>{acc == null ? e.onRequest : `+ ${money(acc, intl)}`}</b></div>
+        <div className="estimate__line"><span>{e.journeyLine}</span><b>{base == null ? e.onRequest : money(base, intl)}</b></div>
+        <div className="estimate__line estimate__line--total"><span>{acc == null || base == null ? e.feeOnly : e.total}</span><b>{money(known, intl)}</b></div>
       </div>
-      <p className="fine">SDF: USD 100 per night (international) or INR 1,200 per night (Indian nationals) per guest; children 6–12 receive 50% off and children 5 and under are exempt. Set by the Department of Tourism and subject to revision. International flights and the visa fee are not included in this estimate; your quotation lists every cost before you book.</p>
-      <SiteLink to={requestTo} label="Plan your journey" className="pill pill--solid-light" id="requestBtn">Request this journey <span className="arrow">↗</span></SiteLink>
+      {e.fine && <p className="fine"><Inline text={e.fine} /></p>}
+      <SiteLink to={requestTo} label="Plan your journey" className="pill pill--solid-light" id="requestBtn">{e.cta} <span className="arrow">↗</span></SiteLink>
     </form>
   );
 }
 
 function Journey({ j, next }) {
   const { finishLoad, setHeaderTop, scrollToEl } = useSite();
-  const { places } = useData();
-  usePage('page-tour', `${j.title} | Wayabout Bhutan`, `${j.title}: ${j.concept} ${j.duration}. A Wayabout Bhutan signature journey.`);
+  const { places, tour: T = {}, site = {} } = useData();
+  const H = T.hero || {}, F = T.facts || {}, I = T.intro || {}, G = T.gallery || {}, IT = T.itinerary || {};
+  const X = T.extras || {}, E = T.estimate || {}, N = T.next || {};
+  const brand = String(site.meta?.suffix ?? '| Wayabout Bhutan').replace(/^\s*[|·–-]\s*/, '');
+  usePage('page-tour', useTitle(j.title), `${j.title}: ${j.concept} ${j.duration}.${brand ? ` A ${brand} signature journey.` : ''}`);
   const rootRef = useRef(null);
   const heroRef = useRef(null);
   const heroImgRef = useRef(null);
@@ -109,7 +114,7 @@ function Journey({ j, next }) {
   const placeName = k => (places[k] ? places[k].name : '');
   const dayImg = i => j.gallery[(i + 1) % j.gallery.length];
   const daysAt = k => j.days.map((d, i) => (d[2] === k ? i + 1 : 0)).filter(Boolean);
-  const dayText = k => { const d = daysAt(k); return d.length ? (d.length === 1 ? 'Day ' : 'Days ') + d.join(', ') : 'Start'; };
+  const dayText = k => { const d = daysAt(k); return d.length ? `${d.length === 1 ? IT.day : IT.days} ${d.join(', ')}` : IT.start; };
 
   const [open, setOpen] = useState(() => new Set([0]));
   const [allOpen, setAllOpen] = useState(false);
@@ -162,33 +167,33 @@ function Journey({ j, next }) {
       <section className="thero" data-theme="dark" ref={heroRef}>
         <div className="thero__media"><img src={j.img} alt="" id="tHeroImg" ref={heroImgRef} /></div>
         <div className="thero__content">
-          <SiteLink to="/#journeys" back label="Signature journeys" className="thero__back">← Back</SiteLink>
+          <SiteLink to="/#journeys" back label="Signature journeys" className="thero__back">{H.back}</SiteLink>
           <p className="eyebrow eyebrow--light">{j.themeLabel} · {j.duration}</p>
           <h1>{j.title}</h1>
           <p className="thero__concept">{j.concept}</p>
         </div>
-        <span className="thero__cue">scroll to explore</span>
+        <span className="thero__cue">{H.cue}</span>
       </section>
 
       <ul className="tfacts">
-        <li><span>Duration</span><strong>{j.duration}</strong></li>
-        <li><span>Theme</span><strong>{j.themeLabel}</strong></li>
-        <li><span>Stays</span><strong>{j.stay}</strong></li>
-        <li><span>Route</span><strong>{stops.map(placeName).join(' · ')}</strong></li>
+        <li><span>{F.duration}</span><strong>{j.duration}</strong></li>
+        <li><span>{F.theme}</span><strong>{j.themeLabel}</strong></li>
+        <li><span>{F.stays}</span><strong>{j.stay}</strong></li>
+        <li><span>{F.route}</span><strong>{stops.map(placeName).join(' · ')}</strong></li>
       </ul>
 
       <section className="tintro">
         <p className="lead reveal">{j.intro || j.concept}</p>
         <div className="tintro__side reveal">
-          <p>Every Wayabout journey is private and fully tailored. Use this itinerary as a starting point. Your travel designer will shape pace, stays and experiences around you.</p>
-          <SiteLink to={`/tour/${j.slug}#estimate`} className="pill pill--solid">Estimate &amp; request <span className="arrow">↗</span></SiteLink>
+          <p><Inline text={I.side} /></p>
+          {I.cta && <SiteLink to={`/tour/${j.slug}#estimate`} className="pill pill--solid">{I.cta} <span className="arrow">↗</span></SiteLink>}
         </div>
       </section>
 
       <RailSection
         id="galleryRail" className="tgallery" sectionLabel="Photo gallery"
         ariaLabel="Photos, scroll sideways" prevLabel="Previous photos" nextLabel="Next photos"
-        head={<h2>moments along the way</h2>}
+        head={<h2>{G.title}</h2>}
       >
         {j.gallery.map(src => <figure className="tshot" key={src}><img src={src} alt={altFor(src)} loading="lazy" draggable="false" /></figure>)}
       </RailSection>
@@ -196,11 +201,11 @@ function Journey({ j, next }) {
       <section className="troute" id="itinerary">
         <div className="troute__head">
           <div>
-            <p className="eyebrow">Day by day</p>
-            <h2 className="title">The itinerary</h2>
+            <p className="eyebrow">{IT.eyebrow}</p>
+            <h2 className="title">{IT.title}</h2>
           </div>
           <div className="troute__tools">
-            <button type="button" className="pill pill--ghost" id="expandAll" onClick={toggleAll}>{allOpen ? 'Close all days' : 'Open all days'}</button>
+            <button type="button" className="pill pill--ghost" id="expandAll" onClick={toggleAll}>{allOpen ? IT.closeAll : IT.openAll}</button>
           </div>
         </div>
         <div className="troute__grid">
@@ -210,7 +215,7 @@ function Journey({ j, next }) {
               return (
                 <li key={i} className={isOpen ? 'is-open' : undefined} data-place={p || ''} ref={el => { dayRefs.current[i] = el; }}>
                   <button type="button" aria-expanded={isOpen} onClick={() => openDay(i, !isOpen)}>
-                    <span className="d">Day {i + 1}</span>
+                    <span className="d">{IT.day} {i + 1}</span>
                     <span className="t">{t}{p && <small>{placeName(p)}</small>}</span>
                     <span className="pm" aria-hidden="true">+</span>
                   </button>
@@ -223,7 +228,7 @@ function Journey({ j, next }) {
             })}
           </ol>
           <aside className="tmap" id="tmap" aria-label="Photos and stops">
-            <p className="tmap__title">On the route <strong id="mapNow">{placeName(active)}</strong></p>
+            <p className="tmap__title">{IT.routeTitle} <strong id="mapNow">{placeName(active)}</strong></p>
             <div
               className="tshow" id="slideshow" aria-roledescription="carousel" aria-label="Photos from this journey"
               onMouseEnter={() => { slides.paused.current = true; }} onMouseLeave={() => { slides.paused.current = false; }}
@@ -254,32 +259,32 @@ function Journey({ j, next }) {
         <section className="textras">
           {j.farmhouse && (
             <div className="reveal">
-              <p className="eyebrow">Farmhouse specifications</p>
-              <h2 className="title">Where you’ll stay</h2>
+              <p className="eyebrow">{X.farmEyebrow}</p>
+              <h2 className="title">{X.farmTitle}</h2>
               <p>{j.farmhouse.style}</p>
               <ul className="tags">
-                {j.farmhouse.amenities.map(a => <li key={a}>{a}</li>)}
-                <li className={j.farmhouse.dotsho ? 'on' : undefined}>Dotsho hot stone bath {j.farmhouse.dotsho ? 'available' : 'unavailable'}</li>
+                {j.farmhouse.amenities.map((a, n) => <li key={n}>{a}</li>)}
+                <li className={j.farmhouse.dotsho ? 'on' : undefined}>{j.farmhouse.dotsho ? X.dotshoOn : X.dotshoOff}</li>
               </ul>
             </div>
           )}
           {j.packing && (
             <div className="reveal">
-              <p className="eyebrow">The essential packing checklist</p>
+              <p className="eyebrow">{X.packingEyebrow}</p>
               <ul className="packing">
-                {j.packing.map(([k, v]) => <li key={k}><strong>{k}</strong><span>{v}</span></li>)}
+                {j.packing.map(([k, v], n) => <li key={n}><strong>{k}</strong><span>{v}</span></li>)}
               </ul>
             </div>
           )}
           {j.departures && (
             <div className="tdepart reveal">
-              <p className="eyebrow">Day {j.days.length} · departure choices</p>
-              <h2 className="title">Two ways home</h2>
+              <p className="eyebrow">{(X.departEyebrow || '').replace('{day}', j.days.length)}</p>
+              <h2 className="title">{X.departTitle}</h2>
               <div className="tdepart__opts">
-                {j.departures.map(o => (
-                  <div className="tdepart__opt" key={o.label}>
+                {j.departures.map((o, n) => (
+                  <div className="tdepart__opt" key={n}>
                     <h3>{o.label}</h3>
-                    <ol>{o.legs.map(([a, b, c]) => <li key={a}><b>{a}</b><em>{b}</em><span>{c}</span></li>)}</ol>
+                    <ol>{o.legs.map(([a, b, c], n) => <li key={n}><b>{a}</b><em>{b}</em><span>{c}</span></li>)}</ol>
                   </div>
                 ))}
               </div>
@@ -290,19 +295,19 @@ function Journey({ j, next }) {
 
       <section className="testimate" id="estimate" data-theme="dark">
         <div className="testimate__intro">
-          <p className="eyebrow eyebrow--light">Your journey</p>
-          <h2 className="title">Shape it, then send it to us</h2>
-          <p>Choose your hospitality tier and party. We calculate the government Sustainable Development Fee now; your travel designer confirms stays and journey pricing within 24 to 48 hours.</p>
+          <p className="eyebrow eyebrow--light">{E.eyebrow}</p>
+          <h2 className="title">{E.title}</h2>
+          <p><Inline text={E.text} /></p>
         </div>
-        <Estimate j={j} />
+        <Estimate j={j} e={E} rates={site.sdf} />
       </section>
 
       <SiteLink className="tnext" to={`/tour/${next.slug}`} label={next.title}>
         <img src={next.img} alt="" loading="lazy" />
         <span className="tnext__inner">
-          <span className="eyebrow">Next journey · {next.themeLabel}</span>
+          <span className="eyebrow">{N.eyebrow} · {next.themeLabel}</span>
           <strong>{next.title}</strong>
-          <span className="go">Explore →</span>
+          <span className="go">{N.explore}</span>
         </span>
       </SiteLink>
     </main>

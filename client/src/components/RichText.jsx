@@ -39,7 +39,7 @@ function detail(key, s) {
   return <Tbc value={value} label={DETAILS[key]}>{render}</Tbc>;
 }
 
-function Link({ to, children }) {
+export function Link({ to, children }) {
   if (to.startsWith('/')) return <SiteLink to={to} label={typeof children === 'string' ? children : ''}>{children}</SiteLink>;
   if (/^(https?:|mailto:|tel:)/i.test(to)) {
     const external = /^https?:/i.test(to);

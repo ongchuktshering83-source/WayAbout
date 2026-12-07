@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { adminApi } from './api.js';
+import { UploadButton } from './Media.jsx';
 
 const THEMES = [['wellness', 'Wellness'], ['cultural', 'Cultural'], ['festival', 'Festivals'], ['adventure', 'Adventure'], ['agricultural', 'Agricultural']];
 
@@ -77,11 +78,119 @@ const EMPTY = {
 };
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
 const numOrNull = v => (v === '' ? null : Number(v));
-const EXTRAS = [
-  ['farmhouse', 'Farmhouse details', '{ "style": "…", "amenities": ["…"], "dotsho": true }'],
-  ['packing', 'Packing checklist', '[["Item", "Why you need it"]]'],
-  ['departures', 'Departure choices', '[{ "label": "Choice A: …", "legs": [["From – to", "Time", "Details"]] }]']
-];
+const swap = (list, i, d) => { const n = list.slice(); [n[i], n[i + d]] = [n[i + d], n[i]]; return n; };
+
+/* small up / down / remove buttons for a row */
+function RowTools({ list, i, onChange, canRemove = true }) {
+  return (
+    <span className="adm-list__tools">
+      <button type="button" className="adm-icon" onClick={() => onChange(swap(list, i, -1))} disabled={i === 0} aria-label="Move up">↑</button>
+      <button type="button" className="adm-icon" onClick={() => onChange(swap(list, i, 1))} disabled={i === list.length - 1} aria-label="Move down">↓</button>
+      {canRemove && <button type="button" className="adm-link adm-link--danger" onClick={() => onChange(list.filter((_, n) => n !== i))}>Remove</button>}
+    </span>
+  );
+}
+
+/* farmhouse details, packing list and departure choices (optional sections) */
+function Extras({ j, set, error }) {
+  const farm = j.farmhouse;
+  const packing = j.packing || [];
+  const departures = j.departures || [];
+  const setFarm = (k, v) => set('farmhouse', { ...farm, [k]: v });
+  const setDep = (i, v) => set('departures', departures.map((d, n) => (n === i ? v : d)));
+
+  return (
+    <section className="adm-card adm-form">
+      <h2>Extra sections <small>optional</small></h2>
+      <p className="adm-note">Shown near the end of the journey page. Leave a section switched off or empty to hide it.</p>
+      {error && <p className="adm-error">{error}</p>}
+
+      <fieldset className="adm-sub">
+        <legend>Where you’ll stay (farmhouse details)</legend>
+        <label className="adm-switch adm-field">
+          <input type="checkbox" checked={!!farm} onChange={e => set('farmhouse', e.target.checked ? { style: '', amenities: [], dotsho: false } : undefined)} />
+          <span>Show this section</span>
+        </label>
+        {farm && <>
+          <label className="adm-field">Description<textarea rows={3} value={farm.style || ''} onChange={e => setFarm('style', e.target.value)} /></label>
+          <div className="adm-field">Amenities <small>Each one shows as a tag</small>
+            <ol className="adm-list__simple">
+              {(farm.amenities || []).map((a, i) => (
+                <li className="adm-list__row" key={i}>
+                  <input value={a} onChange={e => setFarm('amenities', farm.amenities.map((x, n) => (n === i ? e.target.value : x)))} aria-label={`Amenity ${i + 1}`} />
+                  <RowTools list={farm.amenities} i={i} onChange={v => setFarm('amenities', v)} />
+                </li>
+              ))}
+            </ol>
+            <div><button type="button" className="adm-btn" onClick={() => setFarm('amenities', [...(farm.amenities || []), ''])}>Add an amenity</button></div>
+          </div>
+          <label className="adm-switch adm-field"><input type="checkbox" checked={!!farm.dotsho} onChange={e => setFarm('dotsho', e.target.checked)} /><span>Hot stone bath (dotsho) available</span></label>
+        </>}
+      </fieldset>
+
+      <fieldset className="adm-sub">
+        <legend>Packing checklist</legend>
+        <table className="adm-table adm-table--edit">
+          {packing.length > 0 && <thead><tr><th>Item</th><th>Why you need it</th><th aria-label="Tools" /></tr></thead>}
+          <tbody>
+            {packing.map(([item, why], i) => (
+              <tr key={i}>
+                <td><input value={item} onChange={e => set('packing', packing.map((p, n) => (n === i ? [e.target.value, p[1]] : p)))} aria-label="Item" /></td>
+                <td><input value={why} onChange={e => set('packing', packing.map((p, n) => (n === i ? [p[0], e.target.value] : p)))} aria-label="Why you need it" /></td>
+                <td><RowTools list={packing} i={i} onChange={v => set('packing', v)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <button type="button" className="adm-btn" onClick={() => set('packing', [...packing, ['', '']])}>Add an item</button>
+      </fieldset>
+
+      <fieldset className="adm-sub">
+        <legend>Ways home (departure choices on the last day)</legend>
+        {departures.map((d, i) => (
+          <div className="adm-depart" key={i}>
+            <div className="adm-days__head">
+              <strong>Choice {i + 1}</strong>
+              <RowTools list={departures} i={i} onChange={v => set('departures', v)} />
+            </div>
+            <label className="adm-field">Title<input value={d.label} placeholder="e.g. Choice A: North via Paro" onChange={e => setDep(i, { ...d, label: e.target.value })} /></label>
+            <table className="adm-table adm-table--edit">
+              <thead><tr><th>Leg (from – to)</th><th>Time</th><th>Details</th><th aria-label="Tools" /></tr></thead>
+              <tbody>
+                {d.legs.map((leg, n) => (
+                  <tr key={n}>
+                    {[0, 1, 2].map(c => (
+                      <td key={c}><input value={leg[c] || ''} aria-label={['Leg', 'Time', 'Details'][c]}
+                        onChange={e => setDep(i, { ...d, legs: d.legs.map((l, x) => (x === n ? l.map((v, y) => (y === c ? e.target.value : v)) : l)) })} /></td>
+                    ))}
+                    <td><RowTools list={d.legs} i={n} onChange={v => setDep(i, { ...d, legs: v })} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <button type="button" className="adm-btn" onClick={() => setDep(i, { ...d, legs: [...d.legs, ['', '', '']] })}>Add a leg</button>
+          </div>
+        ))}
+        <button type="button" className="adm-btn" onClick={() => set('departures', [...departures, { label: '', legs: [['', '', '']] }])}>Add a choice</button>
+      </fieldset>
+    </section>
+  );
+}
+
+/* drop empty rows and switched-off sections before saving */
+function tidyExtras(body) {
+  const out = { ...body };
+  if (out.farmhouse) out.farmhouse = { ...out.farmhouse, amenities: (out.farmhouse.amenities || []).map(a => a.trim()).filter(Boolean) };
+  else delete out.farmhouse;
+  const packing = (out.packing || []).filter(([a, b]) => a.trim() || b.trim());
+  if (packing.length) out.packing = packing; else delete out.packing;
+  const departures = (out.departures || [])
+    .map(d => ({ label: d.label.trim(), legs: d.legs.filter(l => l.some(c => (c || '').trim())) }))
+    .filter(d => d.label || d.legs.length);
+  if (departures.length) out.departures = departures; else delete out.departures;
+  if (!out.start) delete out.start;
+  return out;
+}
 
 function Field({ label, hint, error, children, wide, group }) {
   const Tag = group ? 'div' : 'label';
@@ -99,7 +208,6 @@ export function JourneyEditor() {
   const isNew = !slug;
   const navigate = useNavigate();
   const [j, setJ] = useState(isNew ? EMPTY : null);
-  const [extras, setExtras] = useState({});
   const [images, setImages] = useState([]);
   const [places, setPlaces] = useState({});
   const [errors, setErrors] = useState({});
@@ -109,18 +217,18 @@ export function JourneyEditor() {
   useEffect(() => {
     adminApi.images().then(setImages).catch(() => {});
     adminApi.places().then(setPlaces).catch(() => {});
-    if (isNew) { setJ(EMPTY); setExtras({}); return; }
+    if (isNew) { setJ(EMPTY); return; }
     adminApi.journeys().then(all => {
       const found = all.find(x => x.slug === slug);
       if (!found) { setMsg('Journey not found'); return; }
       setJ(found);
-      setExtras(Object.fromEntries(EXTRAS.map(([k]) => [k, found[k] ? JSON.stringify(found[k], null, 2) : ''])));
     }).catch(err => setMsg(err.message));
   }, [slug, isNew]);
 
   if (!j) return <p className="adm-empty">{msg || 'Loading…'}</p>;
 
   const set = (k, v) => setJ(x => ({ ...x, [k]: v }));
+  const addImage = m => { if (m.type === 'image') setImages(list => [m.src, ...list.filter(x => x !== m.src)]); };
   const setTier = (i, k, v) => set('tiers', j.tiers.map((t, n) => (n === i ? { ...t, [k]: v } : t)));
   const setDay = (i, n, v) => set('days', j.days.map((d, x) => (x === i ? d.map((c, y) => (y === n ? v : c)) : d)));
   const moveDay = (i, dir) => {
@@ -133,14 +241,7 @@ export function JourneyEditor() {
 
   const save = async e => {
     e.preventDefault();
-    const body = { ...j };
-    const extraErrors = {};
-    EXTRAS.forEach(([k, label]) => {
-      const text = (extras[k] || '').trim();
-      if (!text) { delete body[k]; return; }
-      try { body[k] = JSON.parse(text); } catch { extraErrors.extras = `${label} is not valid JSON`; }
-    });
-    if (extraErrors.extras) { setErrors(extraErrors); setMsg('Please fix the highlighted fields'); return; }
+    const body = tidyExtras(j);
 
     setBusy(true); setMsg(''); setErrors({});
     try {
@@ -208,7 +309,10 @@ export function JourneyEditor() {
       </section>
 
       <section className="adm-card adm-form">
-        <h2>Photos</h2>
+        <div className="adm-head--row adm-section-title">
+          <h2>Photos</h2>
+          <UploadButton type="image" label="Upload new photos" onUploaded={addImage} />
+        </div>
         <Field label="Cover photo" error={errors.img} group>
           <div className="adm-pics">
             {images.map(src => (
@@ -260,6 +364,15 @@ export function JourneyEditor() {
       <section className="adm-card adm-form">
         <h2>Day by day</h2>
         {errors.days && <p className="adm-error">{errors.days}</p>}
+        <div className="adm-grid">
+          <Field label="Starting point" hint="The first stop on the route list, before Day 1" error={errors.start}>
+            <select value={j.start || ''} onChange={e => set('start', e.target.value)}>
+              <option value="">Automatic ({j.slug === 'tsirang-pure-farmstay' ? 'Thimphu' : 'Paro'})</option>
+              {Object.entries(places).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
+            </select>
+          </Field>
+        </div>
+        <p className="adm-note">Missing a place? Add it under <Link to="/admin/places">Places</Link>.</p>
         <ol className="adm-days">
           {j.days.map((d, i) => (
             <li key={i}>
@@ -287,16 +400,7 @@ export function JourneyEditor() {
         <button type="button" className="adm-btn" onClick={() => set('days', [...j.days, ['', '', '']])}>Add a day</button>
       </section>
 
-      <section className="adm-card adm-form">
-        <h2>Farmstay extras <small>optional</small></h2>
-        <p className="adm-note">Only the farmstay uses these today. They are written in JSON; leave a box empty to hide that section.</p>
-        {errors.extras && <p className="adm-error">{errors.extras}</p>}
-        {EXTRAS.map(([k, label, example]) => (
-          <Field key={k} label={label} hint={`Format: ${example}`}>
-            <textarea className="adm-code" rows={k === 'farmhouse' ? 5 : 7} value={extras[k] || ''} onChange={e => setExtras(x => ({ ...x, [k]: e.target.value }))} spellCheck={false} />
-          </Field>
-        ))}
-      </section>
+      <Extras j={j} set={set} error={errors.extras} />
 
       <div className="adm-actions adm-sticky">
         <button className="adm-btn adm-btn--primary" type="submit" disabled={busy}>{busy ? 'Saving…' : isNew ? 'Create journey' : 'Save journey'}</button>

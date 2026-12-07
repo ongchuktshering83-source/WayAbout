@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useData } from '../site/DataContext.jsx';
 import { api } from '../lib/api.js';
 import SiteLink from './SiteLink.jsx';
@@ -33,14 +34,51 @@ function Letters({ f, s }) {
   );
 }
 
+/* Credits for the credited photos shown on the current page (Department of
+   Tourism photos must name the source and photographer). Read from the page
+   itself, so any photo, wherever it is placed, gets its credit. */
+function PhotoCredits({ credits, site }) {
+  const { pathname } = useLocation();
+  const [used, setUsed] = useState([]);
+  useEffect(() => {
+    const collect = () => {
+      const seen = new Map();
+      document.querySelectorAll('main img, main video[poster]').forEach(el => {
+        const src = el.getAttribute(el.tagName === 'VIDEO' ? 'poster' : 'src');
+        if (src && credits[src] && !seen.has(src)) seen.set(src, credits[src]);
+      });
+      const byCredit = new Map();
+      seen.forEach((credit, src) => {
+        const label = (src.split('/').pop() || '').replace(/\.[a-z]+$/i, '').replace(/-/g, ' ');
+        byCredit.set(credit, [...(byCredit.get(credit) || []), label]);
+      });
+      setUsed([...byCredit].map(([credit, photos]) => ({ credit, photos })));
+    };
+    collect();
+    const t = setTimeout(collect, 1200);   // pages finish building after the loader
+    return () => clearTimeout(t);
+  }, [pathname, credits]);
+  const c = site.credits || {};
+  if (!used.length) return null;
+  return (
+    <div className="footer__credits">
+      <p className="footer__credits-title">{c.title || 'Photo credits'}</p>
+      {c.notice && <p>{c.notice}</p>}
+      <ul>
+        {used.map(u => <li key={u.credit}><span>{u.photos.join(', ')}</span> · {u.credit}</li>)}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer() {
-  const { journeys, settings: s, footer: f = {} } = useData();
+  const { journeys, settings: s, footer: f = {}, site = {}, credits = {} } = useData();
   const columns = Array.isArray(f.columns) ? f.columns : [];
   return (
     <footer className="footer" data-theme="dark">
       <div className="footer__top">
         <div className="footer__brand">
-          <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="footer__logo" />
+          <img src={site.logos?.main || '/assets/img/logo.png'} alt="Wayabout Bhutan" className="footer__logo" />
           {f.tagline && <p className="footer__tag">{f.tagline}</p>}
         </div>
         <Letters f={f} s={s} />
@@ -70,6 +108,7 @@ export default function Footer() {
           <SiteLink to="/#plan" label="Plan your journey" className="footer__cta">{f.ctaLabel || 'Start an enquiry'} <span className="arrow">↗</span></SiteLink>
         </div>
       </div>
+      <PhotoCredits credits={credits} site={site} />
       <div className="footer__bottom">
         <span>© {new Date().getFullYear()} {f.copyright || 'Wayabout Bhutan'}</span>
         {f.greeting && <span className="footer__greet">{f.greeting}</span>}

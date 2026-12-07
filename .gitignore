@@ -9,3 +9,17 @@ server/data/subscribers.json
 
 # local Claude Code settings
 .claude/settings.local.json
+
+# admin password changed in the admin area (salted hash)
+server/data/admin.json
+
+# Department of Tourism photos: not to be shared until written permission arrives
+client/public/assets/img/taktsang-cliff-sunlight.jpg
+client/public/assets/img/gangtey-monastery-aerial.jpg
+client/public/assets/img/phobjikha-crane-feeding.jpg
+client/public/assets/img/sakteng-valley-village.jpg
+client/public/assets/img/sakteng-brokpa-women.jpg
+client/public/assets/img/sakteng-food-spread.jpg
+client/public/assets/img/rangjung-monks-prayer.jpg
+client/public/assets/img/dochula-chortens-mist-aerial.jpg
+client/public/assets/img/buddha-dordenma-aerial.jpg
