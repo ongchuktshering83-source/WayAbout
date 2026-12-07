@@ -1,0 +1,11 @@
+node_modules/
+client/dist/
+*.tmp
+.env
+
+# form submissions contain visitors' personal details
+server/data/enquiries.json
+server/data/subscribers.json
+
+# local Claude Code settings
+.claude/settings.local.json

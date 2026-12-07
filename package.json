@@ -1,0 +1,15 @@
+{
+  "name": "wayabout-bhutan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wayabout Bhutan website: React (Vite) front end + Node.js (Express) API",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

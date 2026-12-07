@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wayabout Bhutan | Unseen paths, remote villages, timeless serenity</title>
+  <meta name="description" content="Wayabout Bhutan is a boutique Destination Management Company leading discerning travellers into Bhutan's unseen valleys, remote villages and quiet luxury.">
+  <meta name="theme-color" content="#F6F1EA">
+  <link rel="icon" type="image/png" href="assets/img/mark.png">
+  <link rel="preload" href="assets/fonts/jost-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading page-home">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" class="loader__logo">
+    <span class="loader__bar"><span></span></span>
+    <span class="loader__label"></span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header at-top" id="header">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+    <a href="#top" class="header__logo" data-scrollto aria-label="Wayabout Bhutan home">
+      <img src="assets/img/logo.png" alt="Wayabout Bhutan">
+    </a>
+    <div class="header__actions">
+      <a href="#journeys" class="pill pill--ghost hide-sm" data-scrollto>Journeys</a>
+      <a href="#plan" class="pill pill--solid" data-scrollto>Plan your journey <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <!-- ============ MENU OVERLAY ============ -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu__media">
+      <img src="assets/img/punakha-riverside.jpg" alt="" data-menu-img>
+      <p class="menu__quote">“Harmony is found not in accumulating more, but in nurturing a beautiful, quiet life.”</p>
+    </div>
+    <div class="menu__inner">
+      <ol class="menu__links">
+        <li><a href="#top" data-scrollto data-img="assets/img/punakha-riverside.jpg" class="is-current"><span class="num">01</span>Home</a></li>
+        <li><a href="#about" data-scrollto data-img="assets/img/prayer-wheels.jpg"><span class="num">02</span>About us</a></li>
+        <li><a href="#experiences" data-scrollto data-img="assets/img/temple-altar.jpg"><span class="num">03</span>Experiences</a></li>
+        <li><a href="#journeys" data-scrollto data-img="assets/img/misty-dzong.jpg"><span class="num">04</span>Signature journeys</a></li>
+        <li><a href="#farmstay" data-scrollto data-img="assets/img/golden-terraces.jpg"><span class="num">05</span>Tsirang farmstay</a></li>
+        <li><a href="#partners" data-scrollto data-img="assets/img/palace-archery.jpg"><span class="num">06</span>For partners</a></li>
+        <li><a href="#guide" data-scrollto data-img="assets/img/artisan-craft.jpg"><span class="num">07</span>Traveller's guide</a></li>
+        <li><a href="#plan" data-scrollto data-img="assets/img/snow-peak.jpg"><span class="num">08</span>Plan your journey</a></li>
+      </ol>
+      <div class="menu__foot">
+        <p>Thimphu<br>Kingdom of Bhutan</p>
+        <p class="menu__greet">Kuzu Zangpo La</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- fixed side helpers (desktop) -->
+  <div class="side-tools" aria-hidden="true">
+    <a href="#plan" data-scrollto class="side-tools__mail" tabindex="-1" title="Enquire">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+    </a>
+    <span class="side-tools__down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO — video shrinks on scroll ============ -->
+    <section class="hero" id="hero" data-theme="dark">
+      <div class="hero__sticky">
+        <div class="hero__words" aria-hidden="true">
+          <span class="hw hw--a">unseen</span>
+          <span class="hw hw--b">paths.</span>
+          <span class="hw hw--c">timeless</span>
+          <span class="hw hw--d">serenity.</span>
+        </div>
+        <div class="hero__media" id="heroMedia">
+          <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+          <div class="hero__shade"></div>
+        </div>
+        <div class="hero__content" id="heroContent">
+          <h1 class="sr-only">Wayabout Bhutan</h1>
+          <img src="assets/img/logo.png" alt="Wayabout Bhutan" class="hero__logo">
+          <p class="hero__tag">Unseen paths, remote villages, timeless serenity.</p>
+        </div>
+        <div class="hero__cue" id="heroCue">
+          <span class="hero__cue-line"></span>
+          <span>Scroll down<br>to begin the journey</span>
+        </div>
+        <p class="hero__caption" id="heroCaption">Kingdom of Bhutan &nbsp;·&nbsp; land of the thunder dragon</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. POEM ============ -->
+    <section class="poem" id="poem">
+      <div class="poem__sticky">
+        <div class="poem__ghost" aria-hidden="true"><span>Taktsang · Tiger's Nest · Taktsang · Tiger's Nest ·</span></div>
+        <div class="poem__body">
+          <p class="eyebrow">The Tyger</p>
+          <blockquote class="poem__verse" id="poemVerse">
+            <p>Tyger! Tyger! burning bright</p>
+            <p>In the forest of the night;</p>
+            <p>What immortal hand or eye</p>
+            <p>Could frame thy fearful symmetry?</p>
+          </blockquote>
+          <p class="poem__cite">William Blake, 1794</p>
+        </div>
+        <div class="poem__legend" id="poemLegend">
+          <span class="poem__legend-mark">✦</span>
+          <p>Legend tells of Guru Rinpoche flying to a cliff above the Paro valley on the back of a tigress. The monastery that clings there today, Taktsang (the Tiger's Nest), is where our journeys reach their summit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. STATEMENT — side-to-side typography ============ -->
+    <section class="statement" aria-label="Brand statement">
+      <div class="statement__row statement__row--1">
+        <h2 class="mega mega--ghost" data-px="-12">Look</h2>
+        <span class="statement__small" data-px="6">beyond the corridors.</span>
+        <figure class="strip strip--right" data-px="10"><img src="assets/img/punakha-riverside.jpg" alt="Punakha Dzong rising above the trees beside the Mo Chhu river" loading="lazy"></figure>
+      </div>
+      <figure class="strip strip--full" data-px="-8"><img src="assets/img/golden-terraces.jpg" alt="Golden rice terraces and farmhouses under forested mountains" loading="lazy"></figure>
+      <div class="statement__row statement__row--2">
+        <span class="mega mega--ghost mega--right" data-px="14">find</span>
+      </div>
+      <p class="mega mega--solid" data-px="-6">true stillness.</p>
+    </section>
+
+    <!-- ============ 4. ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="eyebrow reveal">Executive profile</p>
+          <h2 class="title reveal">The architects of conscious luxury in the last Shangri-La</h2>
+          <p class="lead reveal">Wayabout Bhutan is a boutique Destination Management Company bridging global luxury operators and the kingdom's most serene, unexplored landscapes.</p>
+          <p class="reveal">Founded by a 30-year veteran of Bhutanese travel finance, we turn decades of regulatory, monetary and logistical expertise into a frictionless partnership. While standard operators stay anchored in crowded tourist corridors, we lead travellers into unseen valleys, sub-tropical farming communities and pristine alpine settlements, where they trade the noise of modern life for slow living, village friendships, agro-tourism and authentic inner peace.</p>
+          <p class="reveal">From private audiences in sacred monasteries to seamless helicopter valley transfers, every detail is managed with absolute precision, so Bhutan is experienced not as an onlooker, but through intimate encounters that linger long after the journey home.</p>
+        </div>
+        <figure class="about__media clip-reveal">
+          <img src="assets/img/prayer-wheels.jpg" alt="Elders resting beside a row of prayer wheels at a temple in Thimphu" loading="lazy" data-py="-8">
+          <figcaption>Prayer wheels, Thimphu</figcaption>
+        </figure>
+      </div>
+      <ul class="stats">
+        <li class="reveal"><strong data-count="30">30</strong><span>years in Bhutanese travel finance</span></li>
+        <li class="reveal"><strong data-count="7">7</strong><span>signature journeys</span></li>
+        <li class="reveal"><strong data-count="4">4</strong><span>experiential portfolios</span></li>
+        <li class="reveal"><strong>24–48<small>h</small></strong><span>to your bespoke travel blueprint</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ 5. PORTFOLIOS — sideways rail ============ -->
+    <section class="rail-section portfolios" id="experiences">
+      <div class="rail-head">
+        <div class="rail-head__text">
+          <p class="eyebrow">Experiences</p>
+          <h2 class="panel__title">four ways to <em>slow</em> down</h2>
+          <p>Specialised experiential portfolios, designed far beyond the traditional tourist circuit.</p>
+        </div>
+        <div class="rail-ctrl" data-rail-ctrl="experiencesRail">
+          <span class="rail-ctrl__hint">swipe or scroll sideways</span>
+          <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous experiences">←</button>
+          <button type="button" class="rail-btn" data-dir="1" aria-label="Next experiences">→</button>
+        </div>
+      </div>
+      <div class="rail" id="experiencesRail" data-rail data-lenis-prevent-horizontal tabindex="0" aria-label="Experiences, scroll sideways">
+        <div class="rail__track">
+          <article class="panel panel--card">
+            <figure><img src="assets/img/snow-peak.jpg" alt="Snow-dusted Himalayan peak above forested ridges" loading="lazy"></figure>
+            <span class="panel__label" aria-hidden="true">villages</span>
+            <div class="panel__copy">
+              <span class="num">01</span>
+              <h3>Unseen Paths &amp; Remote Villages</h3>
+              <p>Custom expeditions mapping untouched valleys, hidden ridge lines and centuries-old architectural enclaves far beyond the traditional circuits.</p>
+            </div>
+          </article>
+
+          <article class="panel panel--card panel--tall">
+            <figure><img src="assets/img/golden-terraces.jpg" alt="Golden harvest terraces in a mountain valley" loading="lazy"></figure>
+            <span class="panel__label panel__label--v" aria-hidden="true">harvest</span>
+            <div class="panel__copy">
+              <span class="num">02</span>
+              <h3>Tropical &amp; Alpine Agro-Tourism</h3>
+              <p>Work side by side with farming families, harvest organic mountain produce and live authentic village life.</p>
+            </div>
+          </article>
+
+          <article class="panel panel--card">
+            <figure><img src="assets/img/temple-altar.jpg" alt="Buddhist statue beneath hanging silk offerings in a temple" loading="lazy"></figure>
+            <span class="panel__label" aria-hidden="true">peace</span>
+            <div class="panel__copy">
+              <span class="num">03</span>
+              <h3>The Peace &amp; Minimalist Luxury Sanctuary</h3>
+              <p>Digital detox, private meditation in ancient monasteries, traditional hot stone baths and zero urban noise. Happiness through simplified desires.</p>
+            </div>
+          </article>
+
+          <article class="panel panel--card panel--tall">
+            <figure><img src="assets/img/misty-dzong.jpg" alt="A dzong emerging from morning mist among forested hills" loading="lazy"></figure>
+            <span class="panel__label panel__label--v" aria-hidden="true">gelephu</span>
+            <div class="panel__copy">
+              <span class="num">04</span>
+              <h3>Gelephu MICE &amp; Corporate Logistics</h3>
+              <p>Executive-grade ground handling, high-security transfers and institutional compliance for funds and boards exploring the Gelephu Mindfulness City.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="rail-progress" aria-hidden="true"><span data-rail-bar="experiencesRail"></span></div>
+    </section>
+
+    <!-- ============ 6. MANIFESTO ============ -->
+    <section class="manifesto" data-theme="dark">
+      <p class="eyebrow eyebrow--light">Our manifesto</p>
+      <blockquote class="manifesto__quote" id="manifesto">
+        True travel is not measured in checkboxes, but in deep, silent connections. We take global travellers down unseen paths into the heart of remote village life, to step away from modern chaos and work with the earth. Away from city lights, we discover that harmony is found not in accumulating more, but in nurturing a beautiful, quiet life with little desire and total happiness.
+      </blockquote>
+    </section>
+
+    <!-- ============ 7. JOURNEYS — sideways rail ============ -->
+    <section class="rail-section journeys" id="journeys">
+      <div class="rail-head">
+        <div class="rail-head__text">
+          <p class="eyebrow">Signature journeys</p>
+          <h2 class="journeys__title">the itinerary library</h2>
+          <div class="chips" role="group" aria-label="Filter journeys by theme">
+            <button class="chip is-active" data-filter="all">All</button>
+            <button class="chip" data-filter="wellness">Wellness</button>
+            <button class="chip" data-filter="cultural">Cultural</button>
+            <button class="chip" data-filter="festival">Festivals</button>
+            <button class="chip" data-filter="adventure">Adventure</button>
+            <button class="chip" data-filter="agricultural">Agricultural</button>
+          </div>
+        </div>
+        <div class="rail-ctrl" data-rail-ctrl="journeyRail">
+          <span class="rail-ctrl__hint">swipe or scroll sideways</span>
+          <button type="button" class="rail-btn" data-dir="-1" aria-label="Previous journeys">←</button>
+          <button type="button" class="rail-btn" data-dir="1" aria-label="Next journeys">→</button>
+        </div>
+      </div>
+      <div class="rail" id="journeyRail" data-rail data-lenis-prevent-horizontal tabindex="0" aria-label="Signature journeys, scroll sideways">
+        <div class="rail__track journeys__track" id="journeyTrack">
+          <!-- cards injected by js/main.js -->
+        </div>
+      </div>
+      <div class="rail-progress" aria-hidden="true"><span data-rail-bar="journeyRail"></span></div>
+    </section>
+
+    <!-- ============ 8. FARMSTAY ============ -->
+    <section class="farmstay" id="farmstay">
+      <div class="farmstay__media">
+        <div class="farmstay__sticky">
+          <img src="assets/img/golden-terraces.jpg" alt="Golden rice terraces in a Bhutanese valley at harvest" loading="lazy" data-py="-6">
+          <span class="farmstay__badge">5 days<br><em>Tsirang</em></span>
+        </div>
+      </div>
+      <div class="farmstay__content">
+        <p class="eyebrow reveal">Tsirang pure farmstay immersion</p>
+        <h2 class="title reveal">No resorts.<br>No filters.</h2>
+        <p class="lead reveal">Live, work and feast alongside local families in authentic multi-generational mud-and-wood homesteads. Raw culture, mud and golden harvest rituals. 100% organic Bhutanese farm life.</p>
+        <ol class="days">
+          <li class="reveal"><span class="days__n">Day 1</span><h3>The hearth &amp; the spirit</h3><p>Drive south as alpine pine forest plunges into warm, terraced valleys. Butter tea (suja) with your host family, then learn to brew Ara by the kitchen hearth before a farm-to-table dinner.</p></li>
+          <li class="reveal"><span class="days__n">Day 2</span><h3>The golden threshing ritual</h3><p>Step into shimmering rice terraces to hand-reap and thresh with the community, then share a field lunch packed in hand-woven bamboo baskets (bangchung).</p></li>
+          <li class="reveal"><span class="days__n">Day 3</span><h3>Festival blessings &amp; bamboo swings</h3><p>Receive a red tika blessing from village elders during the autumn festival, ride the giant communal bamboo swings, and feast in a courtyard glowing with clay oil lamps.</p></li>
+          <li class="reveal"><span class="days__n">Day 4</span><h3>Citrus groves &amp; midnight smoke kilns</h3><p>Pluck sun-ripened Tsirang oranges, walk the shaded cardamom glades at dusk, and sit with farmers by a wood-fired kiln roasting black cardamom.</p></li>
+          <li class="reveal"><span class="days__n">Day 5</span><h3>The organic bounty</h3><p>Pack the morning crop, browse the Damphu market for wild honey and spices, receive a khadar blessing scarf, then depart north via Paro, or south via Gelephu Mindfulness City and Bagdogra.</p></li>
+        </ol>
+        <div class="farmstay__ctas reveal">
+          <a href="tour.html?j=tsirang-pure-farmstay" class="pill pill--solid" data-page>Explore the full stay <span class="arrow">↗</span></a>
+          <a href="#plan" class="pill pill--ghost" data-scrollto data-prefill="Tsirang Pure Farmstay Immersion">Request this stay</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. PARTNERS (B2B) — coffee band ============ -->
+    <section class="partners" id="partners">
+      <div class="partners__band">
+        <div class="partners__cards">
+          <article class="pcard">
+            <figure class="clip-reveal"><img src="assets/img/palace-archery.jpg" alt="A traditional palace beside an archery ground, framed by forest" loading="lazy"></figure>
+            <h3>Travel-finance mastery</h3>
+            <p class="caps">30 years of RMA compliance &amp; tourism taxation</p>
+          </article>
+          <article class="pcard">
+            <figure class="clip-reveal"><img src="assets/img/dzong-dance.jpg" alt="Dancers circling a dzong courtyard during a festival" loading="lazy"></figure>
+            <h3>True white-label integrity</h3>
+            <p class="caps">your brand, from tarmac to farewell</p>
+          </article>
+        </div>
+        <div class="partners__intro">
+          <h2 class="script-title reveal">Trust</h2>
+          <p class="reveal">For global luxury operators, a partnership built on institutional-grade safety. A native Bhutanese founder with three decades navigating multicurrency flows means every transaction, visa and fee is handled without friction.</p>
+        </div>
+      </div>
+      <div class="partners__more">
+        <article class="reveal">
+          <span class="num">03</span>
+          <h3>Zero-friction visa &amp; SDF</h3>
+          <p>Immediate processing of the Sustainable Development Fee and rapid clearance of tourist visas, with no administrative delays for overseas partners.</p>
+        </article>
+        <article class="reveal">
+          <span class="num">04</span>
+          <h3>Wholesale network trust</h3>
+          <p>High-integrity relationships with Bhutan's finest luxury resorts, historic eco-lodges and private transport providers, unlocking optimised net rates.</p>
+        </article>
+        <article class="reveal">
+          <span class="num">05</span>
+          <h3>Seamless arrivals</h3>
+          <p>Tell us your entry gateway (Bangkok, Delhi, Singapore, Kathmandu or Kolkata) and we can arrange and issue Drukair and Bhutan Airlines tickets for you.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 10. GUIDE ============ -->
+    <section class="guide" id="guide">
+      <div class="guide__head">
+        <h2 class="mega mega--ghost" data-px="-10">traveller's</h2>
+        <h2 class="mega mega--solid mega--hub" data-px="8">hub.</h2>
+      </div>
+      <div class="guide__grid">
+        <article class="gcard reveal">
+          <span class="num">i</span>
+          <h3>Dress for the Dzongs</h3>
+          <p>Fortresses and temples ask for modest dress: long sleeves, long trousers or skirts, and no hats inside. Your guide will wear the traditional gho or kira and can help you choose an appropriate outfit.</p>
+        </article>
+        <article class="gcard reveal">
+          <span class="num">ii</span>
+          <h3>High-altitude advice</h3>
+          <p>Mountain passes and treks often exceed 3,000 metres. Take the first days slowly, hydrate well, and carry travel insurance that covers emergency medical evacuation at altitude.</p>
+        </article>
+        <article class="gcard reveal">
+          <span class="num">iii</span>
+          <h3>The farmstay packing list</h3>
+          <ul class="ticks">
+            <li>Three sets of old clothes for mud, smoke and citrus sap</li>
+            <li>Warm socks or slippers for wooden farmhouse floors</li>
+            <li>Trail runners or rubber boots for wet terraces</li>
+            <li>A headlamp for dark village paths and midnight kilns</li>
+          </ul>
+        </article>
+
+        <!-- SDF calculator -->
+        <article class="gcard gcard--calc reveal" id="sdf">
+          <span class="num">iv</span>
+          <h3>Sustainable Development Fee</h3>
+          <p class="small">Estimate the government fee for your party. Children 6–12 receive 50% off; children 5 and under are exempt.</p>
+          <form class="calc" id="sdfForm" onsubmit="return false">
+            <div class="seg" role="radiogroup" aria-label="Passport">
+              <label><input type="radio" name="nat" value="intl" checked><span>International</span></label>
+              <label><input type="radio" name="nat" value="in"><span>Indian national</span></label>
+            </div>
+            <div class="calc__grid">
+              <label>Nights<input type="number" name="nights" min="1" max="60" value="6"></label>
+              <label>Adults<input type="number" name="adults" min="0" max="30" value="2"></label>
+              <label>Children 6–12<input type="number" name="kids" min="0" max="30" value="0"></label>
+              <label>Children ≤5<input type="number" name="infants" min="0" max="30" value="0"></label>
+            </div>
+            <output class="calc__out" id="sdfOut">USD 1,200</output>
+          </form>
+          <p class="fine">USD 100 per night (international) or INR 1,200 per night (Indian nationals), per guest. Rates are set by the Department of Tourism and may be revised.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 11. PLAN — 5 step form ============ -->
+    <section class="plan" id="plan" data-theme="dark">
+      <div class="plan__bg"><img src="assets/img/snow-peak.jpg" alt="" loading="lazy" data-py="-10"></div>
+      <div class="plan__inner">
+        <div class="plan__intro">
+          <p class="eyebrow eyebrow--light">Custom trip planner</p>
+          <h2 class="title title--light">Craft your journey to the Thunder Dragon Kingdom</h2>
+          <p>Five short steps. A dedicated travel designer will send your bespoke blueprint and quotation within 24 to 48 hours.</p>
+        </div>
+
+        <form class="planner" id="planner" novalidate>
+          <div class="planner__steps" aria-hidden="true">
+            <span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          </div>
+          <div class="planner__bar"><span id="plannerBar"></span></div>
+
+          <fieldset class="step is-active" data-step="1">
+            <legend>Core logistics</legend>
+            <label class="field">Desired travel date<input type="date" name="date"></label>
+            <div class="field">Duration of stay
+              <div class="opts">
+                <label><input type="radio" name="duration" value="4-7 days" checked><span>4–7 days</span></label>
+                <label><input type="radio" name="duration" value="8-12 days"><span>8–12 days</span></label>
+                <label><input type="radio" name="duration" value="2 weeks+"><span>2 weeks +</span></label>
+              </div>
+            </div>
+            <div class="field">Travelling as
+              <div class="opts">
+                <label><input type="radio" name="group" value="Solo"><span>Solo</span></label>
+                <label><input type="radio" name="group" value="Couple" checked><span>Couple</span></label>
+                <label><input type="radio" name="group" value="Family"><span>Family</span></label>
+                <label><input type="radio" name="group" value="Private group"><span>Private group</span></label>
+              </div>
+            </div>
+            <label class="field">Entry gateway
+              <select name="gateway">
+                <option>Bangkok</option><option>Delhi</option><option>Singapore</option><option>Kathmandu</option><option>Kolkata</option><option>Not sure yet</option>
+              </select>
+            </label>
+            <label class="toggle"><input type="checkbox" name="tickets"><span></span>Please arrange and issue my Drukair / Bhutan Airlines tickets</label>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend>Pace &amp; geography</legend>
+            <div class="field">Journey pace
+              <div class="opts">
+                <label><input type="radio" name="pace" value="Leisurely" checked><span>Leisurely</span></label>
+                <label><input type="radio" name="pace" value="Culturally deep"><span>Culturally deep</span></label>
+                <label><input type="radio" name="pace" value="Physically challenging"><span>Physically challenging</span></label>
+              </div>
+            </div>
+            <div class="field">Regions
+              <div class="opts">
+                <label><input type="checkbox" name="region" value="Western valleys" checked><span>Western valleys</span></label>
+                <label><input type="checkbox" name="region" value="Central valleys"><span>Central valleys</span></label>
+                <label><input type="checkbox" name="region" value="Remote eastern bush"><span>Remote eastern bush</span></label>
+              </div>
+            </div>
+            <label class="field">Journey of interest
+              <select name="journey" id="journeySelect"><option value="">Fully bespoke</option></select>
+            </label>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend>Hospitality tier</legend>
+            <div class="opts opts--stack">
+              <label><input type="radio" name="tier" value="Authentic upgraded farmhouses"><span>Authentic upgraded farmhouses<small>Mud-and-wood homesteads with modern comforts</small></span></label>
+              <label><input type="radio" name="tier" value="Boutique 5-star properties" checked><span>Boutique 5-star properties<small>Intimate lodges and design hotels</small></span></label>
+              <label><input type="radio" name="tier" value="Ultra-luxury Aman / Six Senses"><span>Ultra-luxury portfolios<small>Amankora, Six Senses and Pemako</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="4">
+            <legend>Immersive add-ons</legend>
+            <div class="opts opts--grid">
+              <label><input type="checkbox" name="addon" value="Private monastic blessings"><span>Private monastic blessings</span></label>
+              <label><input type="checkbox" name="addon" value="Private helicopter transfers"><span>Private helicopter transfers</span></label>
+              <label><input type="checkbox" name="addon" value="Traditional hot stone bathing"><span>Traditional hot stone bathing</span></label>
+              <label><input type="checkbox" name="addon" value="Private archery lessons"><span>Private archery lessons</span></label>
+              <label><input type="checkbox" name="addon" value="Specialist academic guides"><span>Specialist academic guides</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="5">
+            <legend>Your details</legend>
+            <label class="field">Full name<input type="text" name="name" autocomplete="name" required></label>
+            <label class="field">Email address<input type="email" name="email" autocomplete="email" required></label>
+            <label class="field">Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+975 17 123 456"></label>
+            <label class="field">Primary citizenship
+              <select name="citizenship"><option value="intl">International passport</option><option value="in">Indian national</option></select>
+            </label>
+          </fieldset>
+
+          <div class="step step--done" data-step="done">
+            <p class="eyebrow eyebrow--light">Tashi Delek</p>
+            <h3 id="doneTitle">Thank you.</h3>
+            <p>We have received your bespoke itinerary preferences. A dedicated luxury travel designer is reviewing your pace, accommodation preferences and curated experiences. Expect your initial travel blueprint and quotation within 24 to 48 hours.</p>
+            <p class="sig">The Curators, Wayabout Bhutan</p>
+          </div>
+
+          <p class="planner__error" id="plannerError" role="alert"></p>
+          <div class="planner__nav">
+            <button type="button" class="pill pill--ghost-light" id="prevStep">Back</button>
+            <button type="button" class="pill pill--solid-light" id="nextStep">Next <span class="arrow">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-theme="dark">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="Wayabout Bhutan" class="footer__logo">
+        <p class="footer__tag">Unseen paths, remote villages, timeless serenity.</p>
+      </div>
+      <form class="letters" onsubmit="this.classList.add('is-sent');return false">
+        <label for="lettersEmail">Letters from the valleys</label>
+        <div class="letters__row">
+          <input type="email" id="lettersEmail" placeholder="your email" required>
+          <button class="pill pill--solid-light" type="submit">Subscribe</button>
+        </div>
+        <p class="letters__ok">Thank you. The first letter is on its way.</p>
+      </form>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h4>Explore</h4>
+        <a href="#about" data-scrollto>About us</a>
+        <a href="#experiences" data-scrollto>Experiences</a>
+        <a href="#farmstay" data-scrollto>Tsirang farmstay</a>
+        <a href="#guide" data-scrollto>Traveller's guide</a>
+      </div>
+      <div>
+        <h4>Journeys</h4>
+        <div id="footerJourneys"><!-- links injected by js/main.js --></div>
+      </div>
+      <div>
+        <h4>Partners</h4>
+        <a href="#partners" data-scrollto>B2B partnership</a>
+        <a href="#partners" data-scrollto>White-label services</a>
+        <a href="#sdf" data-scrollto>SDF &amp; visas</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Wayabout Bhutan<br>Thimphu, Kingdom of Bhutan</p>
+        <a href="#plan" data-scrollto class="footer__cta">Start an enquiry <span class="arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Wayabout Bhutan</span>
+      <span class="footer__greet">Kuzu Zangpo La</span>
+      <a href="legal.html" data-page>Terms &amp; privacy</a>
+    </div>
+    <p class="footer__mega" aria-hidden="true">wayabout</p>
+  </footer>
+
+  <!-- page-to-page transition -->
+  <div class="pt" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" class="pt__logo">
+    <span class="pt__bar"><span></span></span>
+    <span class="pt__label"></span>
+  </div>
+
+  <script src="js/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

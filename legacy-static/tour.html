@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Signature journey | Wayabout Bhutan</title>
+  <meta name="description" content="A Wayabout Bhutan signature journey: day-by-day itinerary, route map, stays and Sustainable Development Fee estimate.">
+  <meta name="theme-color" content="#211A16">
+  <link rel="icon" type="image/png" href="assets/img/mark.png">
+  <link rel="preload" href="assets/fonts/jost-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading page-tour">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" class="loader__logo">
+    <span class="loader__bar"><span></span></span>
+    <span class="loader__label"></span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header at-top" id="header">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+    <a href="index.html" class="header__logo" data-page data-label="Home" aria-label="Wayabout Bhutan home">
+      <img src="assets/img/logo.png" alt="Wayabout Bhutan">
+    </a>
+    <div class="header__actions">
+      <a href="index.html#journeys" class="pill pill--ghost hide-sm" data-back data-label="Signature journeys"><span class="arrow">←</span> Back</a>
+      <a href="#estimate" class="pill pill--solid" data-scrollto>Plan this journey <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <!-- ============ MENU OVERLAY ============ -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu__media">
+      <img src="assets/img/punakha-riverside.jpg" alt="" data-menu-img>
+      <p class="menu__quote">“Harmony is found not in accumulating more, but in nurturing a beautiful, quiet life.”</p>
+    </div>
+    <div class="menu__inner">
+      <ol class="menu__links">
+        <li><a href="index.html" data-page data-label="Home" data-img="assets/img/punakha-riverside.jpg"><span class="num">01</span>Home</a></li>
+        <li><a href="index.html#about" data-page data-label="About us" data-img="assets/img/prayer-wheels.jpg"><span class="num">02</span>About us</a></li>
+        <li><a href="index.html#experiences" data-page data-label="Experiences" data-img="assets/img/temple-altar.jpg"><span class="num">03</span>Experiences</a></li>
+        <li><a href="index.html#journeys" data-page data-label="Signature journeys" data-img="assets/img/misty-dzong.jpg"><span class="num">04</span>Signature journeys</a></li>
+        <li><a href="index.html#farmstay" data-page data-label="Tsirang farmstay" data-img="assets/img/golden-terraces.jpg"><span class="num">05</span>Tsirang farmstay</a></li>
+        <li><a href="index.html#partners" data-page data-label="For partners" data-img="assets/img/palace-archery.jpg"><span class="num">06</span>For partners</a></li>
+        <li><a href="index.html#guide" data-page data-label="Traveller's guide" data-img="assets/img/artisan-craft.jpg"><span class="num">07</span>Traveller's guide</a></li>
+        <li><a href="index.html#plan" data-page data-label="Plan your journey" data-img="assets/img/snow-peak.jpg"><span class="num">08</span>Plan your journey</a></li>
+      </ol>
+      <div class="menu__foot">
+        <p>Thimphu<br>Kingdom of Bhutan</p>
+        <p class="menu__greet">Kuzu Zangpo La</p>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- everything inside #tour is rendered from js/data.js by js/tour.js -->
+    <div id="tour"></div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-theme="dark">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="Wayabout Bhutan" class="footer__logo">
+        <p class="footer__tag">Unseen paths, remote villages, timeless serenity.</p>
+      </div>
+      <form class="letters" onsubmit="this.classList.add('is-sent');return false">
+        <label for="lettersEmail">Letters from the valleys</label>
+        <div class="letters__row">
+          <input type="email" id="lettersEmail" placeholder="your email" required>
+          <button class="pill pill--solid-light" type="submit">Subscribe</button>
+        </div>
+        <p class="letters__ok">Thank you. The first letter is on its way.</p>
+      </form>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html#about" data-page data-label="About us">About us</a>
+        <a href="index.html#experiences" data-page data-label="Experiences">Experiences</a>
+        <a href="index.html#farmstay" data-page data-label="Tsirang farmstay">Tsirang farmstay</a>
+        <a href="index.html#guide" data-page data-label="Traveller's guide">Traveller's guide</a>
+      </div>
+      <div>
+        <h4>Journeys</h4>
+        <div id="footerJourneys"></div>
+      </div>
+      <div>
+        <h4>Partners</h4>
+        <a href="index.html#partners" data-page data-label="For partners">B2B partnership</a>
+        <a href="index.html#partners" data-page data-label="For partners">White-label services</a>
+        <a href="index.html#sdf" data-page data-label="SDF & visas">SDF &amp; visas</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>Wayabout Bhutan<br>Thimphu, Kingdom of Bhutan</p>
+        <a href="index.html#plan" data-page data-label="Plan your journey" class="footer__cta">Start an enquiry <span class="arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Wayabout Bhutan</span>
+      <span class="footer__greet">Kuzu Zangpo La</span>
+      <a href="legal.html" data-page data-label="Terms & privacy">Terms &amp; privacy</a>
+    </div>
+    <p class="footer__mega" aria-hidden="true">wayabout</p>
+  </footer>
+
+  <!-- page-to-page transition -->
+  <div class="pt" aria-hidden="true">
+    <img src="assets/img/logo.png" alt="" class="pt__logo">
+    <span class="pt__bar"><span></span></span>
+    <span class="pt__label"></span>
+  </div>
+
+  <script src="js/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tour.js"></script>
+</body>
+</html>

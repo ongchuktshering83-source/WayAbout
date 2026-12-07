@@ -1,0 +1,115 @@
+/* =========================================================
+   Admin area: /admin
+   Sign in with the shared password (server/.env), then manage
+   enquiries, subscribers, journeys and company settings.
+   ========================================================= */
+import { useEffect, useState } from 'react';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { adminApi, setSignedOutHandler } from './api.js';
+import Enquiries from './Enquiries.jsx';
+import Subscribers from './Subscribers.jsx';
+import Settings from './Settings.jsx';
+import { JourneyEditor, JourneyList } from './Journeys.jsx';
+import { FooterEditor, PageEditor } from './Pages.jsx';
+import './admin.css';
+
+function Login({ onDone }) {
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
+  const submit = async e => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    // copied passwords often bring a stray space or line break with them
+    try { await adminApi.login(password.trim()); onDone(); } catch (err) { setError(err.message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="adm-login">
+      <form className="adm-card adm-login__card" onSubmit={submit}>
+        <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="adm-login__logo" />
+        <h1>Admin sign in</h1>
+        <div className="adm-field">
+          <label htmlFor="admPassword">Password</label>
+          <div className="adm-pw">
+            <input id="admPassword" type={show ? 'text' : 'password'} autoComplete="current-password" spellCheck={false} autoCapitalize="off"
+              value={password} onChange={e => setPassword(e.target.value)} autoFocus required />
+            <button type="button" className="adm-pw__toggle" onClick={() => setShow(v => !v)} aria-pressed={show} aria-controls="admPassword">
+              {show ? 'Hide' : 'Show'}
+            </button>
+          </div>
+        </div>
+        {error && <p className="adm-error" role="alert">{error}</p>}
+        <button className="adm-btn adm-btn--primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+      </form>
+    </div>
+  );
+}
+
+/* sidebar: one group per part of the business */
+const NAV = [
+  ['Inbox', [['enquiries', 'Enquiries'], ['subscribers', 'Newsletter subscribers']]],
+  ['Journeys', [['journeys', 'All journeys'], ['journeys/new', 'Add a journey', true]]],
+  ['Policy pages', [['pages/terms', 'Terms of service'], ['pages/privacy', 'Privacy policy'], ['pages/refunds', 'Refund policy']]],
+  ['Website', [['footer', 'Footer']]],
+  ['Company', [['settings', 'Company details']]]
+];
+
+export default function AdminApp() {
+  const [state, setState] = useState('checking');   // checking | out | in
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    // the public site's loader classes do not apply here
+    const prev = document.body.className;
+    document.body.className = 'admin-body';
+    document.title = 'Admin | Wayabout Bhutan';
+    setSignedOutHandler(() => setState('out'));
+    adminApi.me().then(r => setState(r.signedIn ? 'in' : 'out')).catch(() => setState('out'));
+    return () => { document.body.className = prev; };
+  }, []);
+
+  if (state === 'checking') return null;
+  if (state === 'out') return <Login onDone={() => setState('in')} />;
+
+  const logout = async () => { await adminApi.logout().catch(() => {}); setState('out'); };
+
+  return (
+    <div className="adm">
+      <aside className="adm-side">
+        <img src="/assets/img/logo.png" alt="Wayabout Bhutan" className="adm-side__logo" />
+        <nav className="adm-nav" aria-label="Admin sections">
+          {NAV.map(([group, items]) => (
+            <div className="adm-nav__group" key={group}>
+              <p className="adm-nav__title">{group}</p>
+              {items.map(([to, label, end]) => (
+                // 'All journeys' stays lit while editing one, but not on 'Add a journey'
+                <NavLink key={to} to={`/admin/${to}`} end={!!end}
+                  className={({ isActive }) => (isActive && !(to === 'journeys' && pathname.endsWith('/new')) ? 'active' : '')}>{label}</NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="adm-side__foot">
+          <a href="/" target="_blank" rel="noreferrer">View website ↗</a>
+          <button type="button" className="adm-link" onClick={logout}>Sign out</button>
+        </div>
+      </aside>
+      <main className="adm-main">
+        <Routes>
+          <Route index element={<Navigate to="enquiries" replace />} />
+          <Route path="enquiries" element={<Enquiries />} />
+          <Route path="subscribers" element={<Subscribers />} />
+          <Route path="journeys" element={<JourneyList />} />
+          <Route path="journeys/new" element={<JourneyEditor />} />
+          <Route path="journeys/:slug" element={<JourneyEditor />} />
+          <Route path="pages/:key" element={<PageEditor />} />
+          <Route path="footer" element={<FooterEditor />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="*" element={<Navigate to="enquiries" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

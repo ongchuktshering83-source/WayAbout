@@ -1,0 +1,87 @@
+{
+  "paro": {
+    "name": "Paro",
+    "lat": 27.4305,
+    "lng": 89.4133
+  },
+  "taktsang": {
+    "name": "Tiger's Nest",
+    "lat": 27.4919,
+    "lng": 89.3632
+  },
+  "thimphu": {
+    "name": "Thimphu",
+    "lat": 27.4728,
+    "lng": 89.639
+  },
+  "phajoding": {
+    "name": "Phajoding",
+    "lat": 27.5006,
+    "lng": 89.615
+  },
+  "simkota": {
+    "name": "Simkota",
+    "lat": 27.456,
+    "lng": 89.522
+  },
+  "dochula": {
+    "name": "Dochula Pass",
+    "lat": 27.4906,
+    "lng": 89.7497
+  },
+  "punakha": {
+    "name": "Punakha",
+    "lat": 27.5823,
+    "lng": 89.864
+  },
+  "phobjikha": {
+    "name": "Phobjikha",
+    "lat": 27.4598,
+    "lng": 90.1764
+  },
+  "trongsa": {
+    "name": "Trongsa",
+    "lat": 27.4993,
+    "lng": 90.5047
+  },
+  "bumthang": {
+    "name": "Bumthang",
+    "lat": 27.5492,
+    "lng": 90.7525
+  },
+  "tang": {
+    "name": "Tang Valley",
+    "lat": 27.608,
+    "lng": 90.879
+  },
+  "mongar": {
+    "name": "Mongar",
+    "lat": 27.2747,
+    "lng": 91.2396
+  },
+  "trashigang": {
+    "name": "Trashigang",
+    "lat": 27.3326,
+    "lng": 91.5528
+  },
+  "radhi": {
+    "name": "Radhi",
+    "lat": 27.37,
+    "lng": 91.63
+  },
+  "sakteng": {
+    "name": "Merak & Sakteng",
+    "lat": 27.36,
+    "lng": 91.98
+  },
+  "tsirang": {
+    "name": "Tsirang",
+    "lat": 27.006,
+    "lng": 90.126
+  },
+  "gelephu": {
+    "name": "Gelephu",
+    "lat": 26.8706,
+    "lng": 90.4847
+  }
+}

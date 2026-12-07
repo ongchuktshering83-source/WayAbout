@@ -1,0 +1,24 @@
+{
+  "tagline": "Unseen paths, remote villages, timeless serenity.",
+  "newsletterTitle": "Letters from the valleys",
+  "newsletterNote": "Occasional letters about journeys in Bhutan. Unsubscribe at any time. See our [Privacy policy](/privacy).",
+  "newsletterThanks": "Thank you. The first letter is on its way.",
+  "columns": [
+    { "type": "links", "title": "Explore", "links": [
+      { "label": "About us", "to": "/#about" },
+      { "label": "Experiences", "to": "/#experiences" },
+      { "label": "Tsirang farmstay", "to": "/#farmstay" },
+      { "label": "Traveller's guide", "to": "/#guide" }
+    ] },
+    { "type": "journeys", "title": "Journeys" },
+    { "type": "links", "title": "Partners", "links": [
+      { "label": "B2B partnership", "to": "/#partners" },
+      { "label": "White-label services", "to": "/#partners" },
+      { "label": "SDF & visas", "to": "/#sdf" }
+    ] }
+  ],
+  "visitTitle": "Visit",
+  "ctaLabel": "Start an enquiry",
+  "copyright": "Wayabout Bhutan",
+  "greeting": "Kuzu Zangpo La"
+}
