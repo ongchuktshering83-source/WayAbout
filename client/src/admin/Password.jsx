@@ -41,7 +41,6 @@ export default function Password() {
         {field('next', 'New password', 'At least 12 characters. A few unrelated words make a strong, memorable password.', 'new-password')}
         {field('again', 'Confirm new password', '', 'new-password')}
         <label className="adm-switch adm-field"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} /><span>Show passwords</span></label>
-        <p className="adm-note adm-note--after">Forgot it? Delete the file <code>server/data/admin.json</code> and restart the server: the password from <code>server/.env</code> works again.</p>
       </section>
       <div className="adm-actions">
         <button className="adm-btn adm-btn--primary" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Change password'}</button>
