@@ -112,7 +112,8 @@ function Journey({ j, next }) {
   j.days.forEach(d => { if (d[2] && route[route.length - 1] !== d[2]) route.push(d[2]); });
   const stops = [...new Set(route)].filter(k => places[k]);
   const placeName = k => (places[k] ? places[k].name : '');
-  const dayImg = i => j.gallery[(i + 1) % j.gallery.length];
+  // gallery photos are listed in itinerary order: photo 1 is day 1, photo 2 is day 2...
+  const dayImg = i => j.gallery[i % j.gallery.length];
   const daysAt = k => j.days.map((d, i) => (d[2] === k ? i + 1 : 0)).filter(Boolean);
   const dayText = k => { const d = daysAt(k); return d.length ? `${d.length === 1 ? IT.day : IT.days} ${d.join(', ')}` : IT.start; };
 

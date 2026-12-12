@@ -13,13 +13,13 @@
     "stay": "Amankora (Paro / Thimphu) & Six Senses (Punakha)",
     "img": "/assets/img/temple-altar.jpg",
     "gallery": [
-      "/assets/img/temple-altar.jpg",
-      "/assets/img/buddha-dordenma-aerial.jpg",
-      "/assets/img/rangjung-monks-prayer.jpg",
+      "/assets/img/paro-airport-valley.jpg",
+      "/assets/img/cheri-monastery-thimphu.jpg",
       "/assets/img/dochula-chortens-mist-aerial.jpg",
-      "/assets/img/river-valley.jpg",
-      "/assets/img/misty-dzong.jpg",
-      "/assets/img/taktsang-cliff-sunlight.jpg"
+      "/assets/img/punakha-dzong.jpg",
+      "/assets/img/rinpung-dzong-paro.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/drukair-paro-airport.jpg"
     ],
     "baseUsd": null,
     "baseInr": null,
@@ -100,16 +100,16 @@
     "stay": "Six Senses Bhutan (Thimphu, Punakha, Paro) & Pemako (Bumthang)",
     "img": "/assets/img/punakha-dzong.jpg",
     "gallery": [
-      "/assets/img/punakha-dzong.jpg",
-      "/assets/img/museum-gallery.jpg",
-      "/assets/img/buddha-dordenma-aerial.jpg",
-      "/assets/img/dochula-chortens-mist-aerial.jpg",
-      "/assets/img/hero-poster.jpg",
-      "/assets/img/artisan-craft.jpg",
-      "/assets/img/golden-terraces.jpg",
-      "/assets/img/misty-dzong.jpg",
-      "/assets/img/palace-archery.jpg",
-      "/assets/img/taktsang-cliff-sunlight.jpg"
+      "/assets/img/paro-airport-valley.jpg",
+      "/assets/img/tashichho-dzong-thimphu.jpg",
+      "/assets/img/chimi-lhakhang-punakha.jpg",
+      "/assets/img/trongsa-dzong.jpg",
+      "/assets/img/kurjey-lhakhang-bumthang.jpg",
+      "/assets/img/mebar-tsho-burning-lake.jpg",
+      "/assets/img/paro-valley-above.jpg",
+      "/assets/img/kyichu-lhakhang-paro.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/drukair-paro-airport.jpg"
     ],
     "baseUsd": null,
     "baseInr": null,
@@ -205,12 +205,12 @@
     "stay": "Amankora Lodges (Paro, Thimphu, Punakha, Gangtey)",
     "img": "/assets/img/gangtey-monastery-aerial.jpg",
     "gallery": [
+      "/assets/img/takin-preserve-thimphu.jpg",
       "/assets/img/gangtey-monastery-aerial.jpg",
-      "/assets/img/buddha-dordenma-aerial.jpg",
-      "/assets/img/phobjikha-crane-feeding.jpg",
       "/assets/img/river-valley.jpg",
-      "/assets/img/artisan-craft.jpg",
-      "/assets/img/taktsang-cliff-sunlight.jpg"
+      "/assets/img/thimphu-kira-weaving.jpg",
+      "/assets/img/taktsang-cliff-sunlight.jpg",
+      "/assets/img/paro-airport-valley.jpg"
     ],
     "tiers": [
       {
@@ -285,14 +285,14 @@
     "stay": "Le Méridien Thimphu, Wayabout Glamping Camps & Six Senses Paro",
     "img": "/assets/img/snow-peak.jpg",
     "gallery": [
-      "/assets/img/snow-peak.jpg",
       "/assets/img/buddha-dordenma-aerial.jpg",
-      "/assets/img/golden-terraces.jpg",
-      "/assets/img/hero-poster.jpg",
-      "/assets/img/prayer-wheels.jpg",
-      "/assets/img/river-valley.jpg",
+      "/assets/img/thimphu-valley.jpg",
+      "/assets/img/jomolhari-peak.jpg",
+      "/assets/img/paro-valley-above.jpg",
+      "/assets/img/rinpung-dzong-paro.jpg",
       "/assets/img/taktsang-cliff-sunlight.jpg",
-      "/assets/img/misty-dzong.jpg"
+      "/assets/img/paro-valley-tigers-nest-trail.jpg",
+      "/assets/img/paro-airport-valley.jpg"
     ],
     "tiers": [
       {
@@ -379,13 +379,13 @@
     "img": "/assets/img/tshechu-mask.jpg",
     "gallery": [
       "/assets/img/tshechu-mask.jpg",
-      "/assets/img/buddha-dordenma-aerial.jpg",
-      "/assets/img/dzong-dance.jpg",
+      "/assets/img/thimphu-tshechu.jpg",
+      "/assets/img/chimi-lhakhang-punakha.jpg",
       "/assets/img/punakha-dzong.jpg",
-      "/assets/img/rangjung-monks-prayer.jpg",
-      "/assets/img/dochula-chortens-mist-aerial.jpg",
+      "/assets/img/drukgyel-dzong-paro.jpg",
       "/assets/img/taktsang-cliff-sunlight.jpg",
-      "/assets/img/artisan-craft.jpg"
+      "/assets/img/thimphu-kira-weaving.jpg",
+      "/assets/img/paro-airport-valley.jpg"
     ],
     "tiers": [
       {
@@ -471,18 +471,18 @@
     "stay": "Six Senses Lodges, Pemako & Wayabout Mobile Glamping Camps",
     "img": "/assets/img/sakteng-valley-village.jpg",
     "gallery": [
-      "/assets/img/sakteng-valley-village.jpg",
-      "/assets/img/palace-archery.jpg",
-      "/assets/img/artisan-craft.jpg",
-      "/assets/img/mongar-cuisine.jpg",
-      "/assets/img/snow-peak.jpg",
+      "/assets/img/paro-valley-above.jpg",
+      "/assets/img/jakar-dzong-bumthang.jpg",
+      "/assets/img/thrumshingla-pass.jpg",
+      "/assets/img/trashigang-dzong.jpg",
       "/assets/img/sakteng-brokpa-women.jpg",
-      "/assets/img/sakteng-food-spread.jpg",
-      "/assets/img/hero-poster.jpg",
-      "/assets/img/golden-terraces.jpg",
-      "/assets/img/prayer-wheels.jpg",
+      "/assets/img/trashigang-loom-weaver.jpg",
+      "/assets/img/jambay-lhakhang-bumthang.jpg",
+      "/assets/img/mebar-tsho-burning-lake.jpg",
+      "/assets/img/drukair-paro-airport.jpg",
       "/assets/img/taktsang-cliff-sunlight.jpg",
-      "/assets/img/temple-altar.jpg"
+      "/assets/img/hot-stone-bath-bumthang.jpg",
+      "/assets/img/paro-airport-valley.jpg"
     ],
     "tiers": [
       {
@@ -585,13 +585,13 @@
     "concept": "Raw culture, mud and golden harvest rituals in multi-generational homesteads. No resorts. No filters.",
     "intro": "Live, work and feast alongside local families in authentic mud-and-wood homesteads. 100% organic Bhutanese farm life.",
     "stay": "Authentic mud-and-wood village farmsteads, Tsirang",
-    "img": "/assets/img/sakteng-feast.jpg",
+    "img": "/assets/img/tsirang-dzong-damphu.jpg",
     "gallery": [
-      "/assets/img/sakteng-feast.jpg",
+      "/assets/img/tsirang-damphu-prayer-hall.jpg",
       "/assets/img/golden-terraces.jpg",
-      "/assets/img/mongar-cuisine.jpg",
-      "/assets/img/river-valley.jpg",
-      "/assets/img/flower-show.jpg"
+      "/assets/img/tsirang-dzong-damphu.jpg",
+      "/assets/img/bhutan-mandarins.jpg",
+      "/assets/img/tsirang-damphu-road.jpg"
     ],
     "tiers": [
       {
