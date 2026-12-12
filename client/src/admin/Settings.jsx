@@ -5,16 +5,16 @@ const FIELDS = [
   ['Company', [
     ['legalName', 'Registered company name', 'Shown in the footer and on every policy page'],
     ['licenceNumber', 'Tour operator licence number', 'Issued by the Department of Tourism'],
-    ['registrationNumber', 'Business registration number', 'Optional'],
+    ['registrationNumber', 'GST number', 'Shown as "GST No." in the footer and on policy pages. Optional'],
     ['address', 'Business address'],
     ['email', 'Contact email'],
-    ['phone', 'Phone / WhatsApp', 'International format, e.g. +975 17 123 456']
+    ['phone', 'Phone / WhatsApp', 'International format. For more than one number put " / " between them, e.g. +975 17791313 / +975 17112601']
   ]],
   ['Policies', [
-    ['privacyEmail', 'Privacy contact email', 'Where data and deletion requests go. Leave empty to use the contact email'],
-    ['governingLaw', 'Governing law and courts', 'Completes "These terms are governed by the laws of …", e.g. the Kingdom of Bhutan, and disputes are settled by the courts of Thimphu'],
+    ['privacyEmail', 'Privacy contact email', 'Where data and deletion requests go. For more than one, separate them with commas. Leave empty to use the contact email'],
+    ['governingLaw', 'Governing law and courts', 'Completes "These terms are governed by …", e.g. the laws and courts of the Kingdom of Bhutan'],
     ['retention', 'How long enquiries are kept', 'e.g. 24 months after our last contact with you'],
-    ['companyCancellation', 'If Wayabout Bhutan cancels a journey', 'e.g. You receive a full refund of everything you have paid, including the SDF where the government returns it', 'textarea'],
+    ['companyCancellation', 'If Wayabout Bhutan cancels a journey', 'Shown on the refund policy. Start a line with "- " for a bullet point, and put **two stars** around words for bold', 'textarea'],
     ['refundTiming', 'How quickly refunds are paid', 'e.g. Refunds are paid within 14 days of your cancellation'],
     ['policiesUpdated', 'Policies last updated', 'YYYY-MM-DD, shown at the top of each policy page']
   ]]

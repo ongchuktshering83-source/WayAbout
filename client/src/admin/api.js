@@ -53,6 +53,7 @@ export const adminApi = {
   saveContent: (key, value) => request(`/content/${key}`, { method: 'PUT', body: value }),
 
   media: () => request('/media'),
+  missingMedia: () => request('/media/missing'),
   uploadMedia: async (file, alt = '') => {
     const q = new URLSearchParams({ name: file.name, alt });
     const res = await fetch(`/api/admin/media?${q}`, {

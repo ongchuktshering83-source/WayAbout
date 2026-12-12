@@ -129,11 +129,37 @@ function MediaRow({ m, onChange, onDelete }) {
   );
 }
 
+/* photos the site uses whose file is not in the folder yet, with the stand-in shown meanwhile */
+function MissingPhotos({ missing }) {
+  if (!missing.length) return null;
+  return (
+    <section className="adm-card adm-missing">
+      <h2>{missing.length} photo{missing.length > 1 ? 's' : ''} not on the site yet</h2>
+      <p className="adm-note">These photos are chosen on the site but their files are not in the photo folder, so visitors see the stand-in photo instead. To show the real photo, upload a file with exactly the name listed. It then appears everywhere it is chosen.</p>
+      <ul>
+        {missing.map(m => (
+          <li key={m.src}>
+            <img className="adm-thumbbox" src={m.standIn} alt="" loading="lazy" />
+            <div>
+              <strong>{fileName(m.src)}</strong>
+              {m.alt && <span>{m.alt}</span>}
+              {m.credit && <small>Credit: {m.credit}</small>}
+              <small>Showing meanwhile: {fileName(m.standIn)}</small>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function MediaLibrary() {
   const [list, setList] = useState(null);
+  const [missing, setMissing] = useState([]);
   const [msg, setMsg] = useState('');
   const [show, setShow] = useState('all');
-  useEffect(() => { adminApi.media().then(setList).catch(err => setMsg(err.message)); }, []);
+  const loadMissing = () => adminApi.missingMedia().then(setMissing).catch(() => setMissing([]));
+  useEffect(() => { adminApi.media().then(setList).catch(err => setMsg(err.message)); loadMissing(); }, []);
 
   const remove = async m => {
     if (!window.confirm(`Permanently delete ${fileName(m.src)}? This cannot be undone.`)) return;
@@ -148,9 +174,10 @@ export default function MediaLibrary() {
           <h1>Photos &amp; videos</h1>
           <p>Upload photos and videos here, then choose them anywhere on the site. Files that are in use cannot be deleted. Large photos load slowly: about 2000 pixels wide and under 1 MB works well.</p>
         </div>
-        <UploadButton label="Upload files" className="adm-btn adm-btn--primary" onUploaded={m => { setList(l => [m, ...(l || [])]); setMsg(`${fileName(m.src)} uploaded.`); }} />
+        <UploadButton label="Upload files" className="adm-btn adm-btn--primary" onUploaded={m => { setList(l => [m, ...(l || [])]); setMsg(`${fileName(m.src)} uploaded.`); loadMissing(); }} />
       </header>
       {msg && <p className="adm-msg adm-msg--block">{msg}</p>}
+      <MissingPhotos missing={missing} />
       <div className="adm-filters">
         {[['all', 'All'], ['image', 'Photos'], ['video', 'Videos'], ['unused', 'Not used']].map(([k, l]) => (
           <button type="button" key={k} className={`adm-chip${show === k ? ' is-on' : ''}`} onClick={() => setShow(k)}>{l}</button>

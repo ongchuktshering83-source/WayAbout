@@ -534,12 +534,14 @@ body.at-footer .side-tools { opacity: 0; pointer-events: none; }
 .letters__ok { display: none; margin: 10px 0 0; font-size: 13px; color: rgba(247,242,235,.7); }
 .letters.is-sent .letters__ok { display: block; }
 .letters.is-sent .letters__row { opacity: .4; pointer-events: none; }
-.footer__cols { display: grid; grid-template-columns: 1fr 1.3fr 1fr 1fr; gap: 32px; padding: clamp(48px, 7vh, 80px) 0; }
+.footer__cols { display: grid; grid-template-columns: var(--cols, 1fr 1.3fr 1fr 1fr); gap: 32px; padding: clamp(48px, 7vh, 80px) 0; }
 .footer__cols h4 { font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--ember); margin: 0 0 18px; }
 .footer__cols a, .footer__cols p { display: block; text-decoration: none; margin: 0 0 9px; color: rgba(247,242,235,.9); font-size: 1.04em; line-height: 1.4; }
 .footer__cols a { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .3s, background-size .4s var(--ease); }
 .footer__cols a:hover { color: #fff; background-size: 100% 1px; }
 .footer__cta { color: #fff !important; }
+.footer__cols .footer__biz a { display: inline; margin: 0; }
+.footer__biz a[href^="tel:"] { white-space: nowrap; }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); font-family: var(--sans); font-size: 13px; letter-spacing: .06em; color: rgba(247,242,235,.75); }
 .footer__bottom a { text-decoration: none; color: rgba(247,242,235,.8); }
 .footer__bottom a:hover { color: #fff; }
@@ -795,7 +797,8 @@ body:not(.is-loading) .thero__content > :nth-child(4) { transition-delay: .3s; }
   .footer__cols { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
   .footer__cols > div:nth-child(2) { grid-column: span 2; order: 3; }
   .footer__cols > div:nth-child(3) { order: 2; }
-  .footer__cols > div:nth-child(4) { order: 4; grid-column: span 2; }
+  .footer__cols > div:nth-child(n+4) { order: 4; }
+  .footer__cols > div:last-child { order: 5; grid-column: span 2; }
   .letters { width: 100%; }
   .footer__bottom { flex-direction: column; align-items: flex-start; }
 

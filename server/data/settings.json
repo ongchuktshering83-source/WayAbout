@@ -1,16 +1,29 @@
 {
   "brandName": "Wayabout Bhutan",
-  "legalName": "",
-  "licenceNumber": "",
-  "registrationNumber": "",
-  "address": "Thimphu, Kingdom of Bhutan",
-  "email": "",
-  "phone": "",
-  "privacyEmail": "",
-  "governingLaw": "",
-  "retention": "",
-  "refundSchedule": [],
-  "refundTiming": "",
-  "companyCancellation": "",
-  "policiesUpdated": "2026-12-07"
+  "legalName": "Wayabout Bhutan",
+  "licenceNumber": "1039643",
+  "registrationNumber": "P10124314",
+  "address": "Tshula Lam, Building No. 200 (behind TATA Showroom), Babesa, Thimphu, Kingdom of Bhutan",
+  "email": "info@wayaboutbhutan.com",
+  "phone": "+975 17791313 / +975 17112601",
+  "privacyEmail": "dhungyelm@gmail.com, vinnythe1st712@gmail.com",
+  "governingLaw": "the laws and courts of the Kingdom of Bhutan",
+  "retention": "24 months after our last contact with you",
+  "refundSchedule": [
+    {
+      "period": "More than 30 days (regular season) or more than 60 days (peak season)",
+      "refund": "Full refund of the tour cost, less bank and processing fees and non-refundable third-party fees"
+    },
+    {
+      "period": "30 to 8 days (regular season) or 60 to 8 days (peak season)",
+      "refund": "50% refund (50% cancellation charge)"
+    },
+    {
+      "period": "7 days or less, no-shows and early departures",
+      "refund": "No refund (100% cancellation charge)"
+    }
+  ],
+  "refundTiming": "Refunds are processed within 30 days from the date the cancellation notice is sent.",
+  "companyCancellation": "- **Natural calamity or force majeure:** refunds are processed in accordance with the norms and regulations of the Royal Government of Bhutan.\n- **Cancellation by Wayabout Bhutan for any other reason:** a 100% refund of the tour amount paid to Wayabout Bhutan.",
+  "policiesUpdated": "2026-12-12"
 }

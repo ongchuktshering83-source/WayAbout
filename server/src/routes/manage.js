@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { read, update, write } from '../store.js';
 import { requireAdmin, changePassword } from '../auth.js';
 import { SCHEMAS, clean } from '../schemas.js';
+import { missingPhoto, standIn } from '../photos.js';
 
 const router = Router();
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -102,6 +103,16 @@ router.get('/media', async (req, res, next) => {
     const [img, video, alts, credits, used] = await Promise.all([listKind('img'), listKind('video'), read('media', {}), read('credits', {}), usage()]);
     const all = [...img, ...video].map(m => ({ ...m, alt: alts[m.src] || '', credit: credits[m.src] || '', used: used.includes(`"${m.src}"`) }));
     res.json(all.sort((a, b) => b.mtime - a.mtime));
+  } catch (err) { next(err); }
+});
+
+/* photos the site refers to whose file is not in the photo folder, and the
+   stand-in visitors see meanwhile; uploading a file with the same name fixes one */
+router.get('/media/missing', async (req, res, next) => {
+  try {
+    const [used, alts, credits] = await Promise.all([usage(), read('media', {}), read('credits', {})]);
+    const srcs = [...new Set((used.match(/"\/assets\/img\/[^"/\\]+"/g) || []).map(s => s.slice(1, -1)))].filter(missingPhoto);
+    res.json(srcs.map(src => ({ src, alt: alts[src] || '', credit: credits[src] || '', standIn: standIn(src) })));
   } catch (err) { next(err); }
 });
 

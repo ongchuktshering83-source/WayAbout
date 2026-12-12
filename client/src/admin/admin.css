@@ -294,3 +294,13 @@ body.admin-body .adm-side__foot a, body.admin-body .adm-side__foot .adm-link { c
 @media (max-width: 760px) {
   body.admin-body .adm-side .adm-nav a::after { content: none; }
 }
+
+/* photos chosen on the site whose file is missing */
+.adm-missing { padding: 20px 22px; margin: 0 0 22px; border-color: rgba(224,127,34,.45); }
+.adm-missing h2 { margin: 0 0 10px; }
+.adm-missing .adm-note { margin: 0 0 14px; }
+.adm-missing ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 18px; }
+.adm-missing li { display: flex; gap: 12px; align-items: center; }
+.adm-missing li div { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
+.adm-missing li strong { overflow-wrap: anywhere; }
+.adm-missing li small { color: var(--mocha); font-size: 12px; }

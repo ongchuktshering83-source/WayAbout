@@ -4,7 +4,7 @@ import { useData } from '../site/DataContext.jsx';
 import { api } from '../lib/api.js';
 import SiteLink from './SiteLink.jsx';
 import Tbc from './Tbc.jsx';
-import { inline } from './RichText.jsx';
+import { inline, mail, tel } from './RichText.jsx';
 
 function Letters({ f, s }) {
   const [email, setEmail] = useState('');
@@ -83,7 +83,8 @@ export default function Footer() {
         </div>
         <Letters f={f} s={s} />
       </div>
-      <div className="footer__cols">
+      {/* one grid column per footer column set up in the admin, plus Visit; the journeys list gets a little more room */}
+      <div className="footer__cols" style={{ '--cols': [...columns.map(c => (c.type === 'journeys' ? '1.3fr' : '1fr')), '1fr'].join(' ') }}>
         {columns.map((col, i) => (
           <div key={i}>
             <h4>{col.title}</h4>
@@ -102,8 +103,9 @@ export default function Footer() {
           </p>
           <p className="footer__biz">
             Licence <Tbc value={s.licenceNumber} label="tour operator licence" /><br />
-            <Tbc value={s.email} label="email">{v => <a href={`mailto:${v}`}>{v}</a>}</Tbc><br />
-            <Tbc value={s.phone} label="phone">{v => <a href={`tel:${v.replace(/\s/g, '')}`}>{v}</a>}</Tbc>
+            {s.registrationNumber && <>GST No. {s.registrationNumber}<br /></>}
+            <Tbc value={s.email} label="email">{mail}</Tbc><br />
+            <Tbc value={s.phone} label="phone">{tel}</Tbc>
           </p>
           <SiteLink to="/#plan" label="Plan your journey" className="footer__cta">{f.ctaLabel || 'Start an enquiry'} <span className="arrow">↗</span></SiteLink>
         </div>

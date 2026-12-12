@@ -4,18 +4,72 @@
   "newsletterNote": "Occasional letters about journeys in Bhutan. Unsubscribe at any time. See our [Privacy policy](/privacy).",
   "newsletterThanks": "Thank you. The first letter is on its way.",
   "columns": [
-    { "type": "links", "title": "Explore", "links": [
-      { "label": "About us", "to": "/#about" },
-      { "label": "Experiences", "to": "/#experiences" },
-      { "label": "Tsirang farmstay", "to": "/#farmstay" },
-      { "label": "Traveller's guide", "to": "/#guide" }
-    ] },
-    { "type": "journeys", "title": "Journeys" },
-    { "type": "links", "title": "Partners", "links": [
-      { "label": "B2B partnership", "to": "/#partners" },
-      { "label": "White-label services", "to": "/#partners" },
-      { "label": "SDF & visas", "to": "/#sdf" }
-    ] }
+    {
+      "type": "links",
+      "title": "Explore",
+      "links": [
+        {
+          "label": "About us",
+          "to": "/#about"
+        },
+        {
+          "label": "Experiences",
+          "to": "/#experiences"
+        },
+        {
+          "label": "Tsirang farmstay",
+          "to": "/#farmstay"
+        },
+        {
+          "label": "Traveller's guide",
+          "to": "/#guide"
+        }
+      ]
+    },
+    {
+      "type": "journeys",
+      "title": "Journeys"
+    },
+    {
+      "type": "links",
+      "title": "Partners",
+      "links": [
+        {
+          "label": "B2B partnership",
+          "to": "/#partners"
+        },
+        {
+          "label": "White-label services",
+          "to": "/#partners"
+        },
+        {
+          "label": "SDF & visas",
+          "to": "/#sdf"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Useful links",
+      "links": [
+        {
+          "label": "Drukair – Royal Bhutan Airlines",
+          "to": "https://www.drukair.com.bt"
+        },
+        {
+          "label": "Bhutan Airlines",
+          "to": "https://www.bhutanairlines.bt"
+        },
+        {
+          "label": "Department of Tourism, Bhutan",
+          "to": "https://www.bhutan.travel"
+        },
+        {
+          "label": "Association of Bhutanese Tour Operators (ABTO)",
+          "to": "https://web.abto.org.bt"
+        }
+      ]
+    }
   ],
   "visitTitle": "Visit",
   "ctaLabel": "Start an enquiry",

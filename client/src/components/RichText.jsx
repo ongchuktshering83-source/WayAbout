@@ -9,6 +9,7 @@
      {{email}}           company detail from Company settings
      {{companyDetails}}  the company name / licence / contact block (own paragraph)
      {{refundTable}}     the cancellation schedule table (own paragraph)
+     {{companyCancellation}} on its own paragraph keeps the setting's own bullets
 */
 import { Fragment } from 'react';
 import SiteLink from './SiteLink.jsx';
@@ -18,7 +19,7 @@ export const DETAILS = {
   brandName: 'brand name',
   legalName: 'registered company name',
   licenceNumber: 'licence number',
-  registrationNumber: 'registration number',
+  registrationNumber: 'GST number',
   address: 'business address',
   email: 'contact email',
   phone: 'phone number',
@@ -30,12 +31,17 @@ export const DETAILS = {
 };
 export const BLOCKS = { companyDetails: 'company details block', refundTable: 'cancellation schedule table' };
 
-const mail = v => <a href={`mailto:${v}`}>{v}</a>;
+/* A setting may hold several emails (separated by commas) or several phone
+   numbers (separated by " / "); each becomes its own link. */
+const list = (v, sep, joiner, link) => String(v).split(sep).map(x => x.trim()).filter(Boolean)
+  .map((x, i) => <Fragment key={i}>{i > 0 && joiner}{link(x)}</Fragment>);
+export const mail = v => list(v, /[,;]/, ' or ', x => <a href={`mailto:${x}`}>{x}</a>);
+export const tel = v => list(v, /\s\/\s|,/, ' / ', x => <a href={`tel:${x.replace(/[^\d+]/g, '')}`}>{x}</a>);
 
 function detail(key, s) {
   const value = key === 'privacyEmail' ? (s.privacyEmail || s.email) : s[key];
   if (!(key in DETAILS)) return `{{${key}}}`;
-  const render = key === 'email' || key === 'privacyEmail' ? mail : key === 'phone' ? v => <a href={`tel:${v.replace(/\s/g, '')}`}>{v}</a> : undefined;
+  const render = key === 'email' || key === 'privacyEmail' ? mail : key === 'phone' ? tel : undefined;
   return <Tbc value={value} label={DETAILS[key]}>{render}</Tbc>;
 }
 
@@ -66,13 +72,13 @@ function CompanyDetails({ s }) {
   return (
     <>
       <p>
-        This website is operated by <Tbc value={s.legalName} label="registered company name" />, trading as {s.brandName || 'Wayabout Bhutan'},
-        a licensed tour operator in the Kingdom of Bhutan (tour operator licence <Tbc value={s.licenceNumber} label="licence number" />).
+        This website is operated by <Tbc value={s.legalName} label="registered company name" />,{s.legalName !== (s.brandName || 'Wayabout Bhutan') && <> trading as {s.brandName || 'Wayabout Bhutan'},</>}{' '}
+        a licensed tour operator in the Kingdom of Bhutan (tour operator licence <Tbc value={s.licenceNumber} label="licence number" />{s.registrationNumber && <>, GST No. {s.registrationNumber}</>}).
       </p>
       <p>
         Address: <Tbc value={s.address} label="business address" /><br />
         Email: <Tbc value={s.email} label="contact email">{mail}</Tbc><br />
-        Phone: <Tbc value={s.phone} label="phone number" />
+        Phone / WhatsApp: <Tbc value={s.phone} label="phone number">{tel}</Tbc>
       </p>
     </>
   );
@@ -97,6 +103,9 @@ export default function RichText({ text = '', settings = {} }) {
   return blocks.map((b, i) => {
     if (/^\{\{\s*companyDetails\s*\}\}$/.test(b)) return <CompanyDetails key={i} s={settings} />;
     if (/^\{\{\s*refundTable\s*\}\}$/.test(b)) return <RefundTable key={i} s={settings} />;
+    // a company setting on its own paragraph may hold paragraphs and bullet lists of its own
+    const own = b.match(/^\{\{\s*(companyCancellation)\s*\}\}$/);
+    if (own && settings[own[1]]) return <Fragment key={i}><RichText text={settings[own[1]]} settings={{}} /></Fragment>;
     const ls = b.split('\n');
     if (ls.every(l => /^\s*[-•]\s+/.test(l))) {
       return <ul key={i}>{ls.map((l, n) => <li key={n}>{inline(l.replace(/^\s*[-•]\s+/, ''), settings)}</li>)}</ul>;

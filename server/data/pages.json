@@ -6,15 +6,60 @@
     "heading": "Booking terms\n& protections",
     "intro": "The essential terms that govern this website and every Wayabout Bhutan journey: quotes, fees, payments, visas and travel at altitude.",
     "sections": [
-      { "id": "who", "toc": "Who we are", "title": "Who we are", "body": "{{companyDetails}}" },
-      { "id": "website", "toc": "Using this website", "title": "Using this website", "body": "The itineraries, photographs and prices on this website describe the kind of journeys we design. They are a starting point, not an offer: every Wayabout journey is private and tailored, and is only booked once we have confirmed it to you in writing.\n\nThe Sustainable Development Fee calculator and the journey estimates are guides. Government fees can change, and your final quotation will set out the full price before you book.\n\nThe text, photographs and design of this website belong to Wayabout Bhutan or are used with permission. Please do not copy them for commercial use without asking us." },
-      { "id": "booking", "toc": "Quotes & bookings", "title": "Quotes & bookings", "body": "When you send an enquiry, a travel designer will reply with a proposed itinerary and quotation, usually within 24 to 48 hours. A booking is confirmed when you accept the quotation and we have received your deposit.\n\nYour quotation lists what is included and what is not. Nothing is added to the price you accepted, except changes to government fees (see section 4) or extras you ask for." },
-      { "id": "sdf-fee", "toc": "SDF non-refundability", "title": "Sustainable Development Fee (SDF) non-refundability", "body": "All bookings are subject to the Royal Government of Bhutan’s mandatory Sustainable Development Fee, currently USD 100 per night for international tourists and INR 1,200 per night for Indian nationals. Children aged 6 to 12 receive a 50% concession and children aged 5 and under are exempt.\n\nOnce a booking is finalised, visa documents are submitted and payment is processed, the SDF portion is deposited directly into the government treasury. Wayabout Bhutan holds no authority over government funds, so the SDF portion is strictly non-refundable and remains subject to the revisions, policies and mandates of the Department of Tourism, Bhutan." },
-      { "id": "payments", "toc": "Payment milestones", "title": "Payment milestones & wire transfers", "body": "To secure luxury lodging (including Amankora, Six Senses and Pemako) and internal logistics, a deposit of 50% of the total tour cost is required at the time of booking. The remaining 50% must be settled no later than 45 days before your arrival date.\n\nPayments can be made through our online payment gateway or by international bank wire transfer to our authorised account in Thimphu. If the final balance is not settled within the 45-day window, reservations may be cancelled automatically and the initial deposit forfeited.\n\nCancellations and refunds are covered by our [Cancellation & refund policy](/refunds)." },
-      { "id": "visas", "toc": "Visa handling & documents", "title": "Administrative visa handling & document liability", "body": "Wayabout Bhutan acts strictly as an administrative facilitator between the guest and the Department of Immigration, Bhutan. Our team manually reviews, submits and manages your visa application, but approval remains at the absolute discretion of the Royal Government of Bhutan.\n\nGuests are solely responsible for providing accurate, high-resolution and unexpired passport copies. Wayabout Bhutan cannot be held responsible for delays, entry denials or losses caused by fraudulent, damaged or inaccurate passport submissions." },
-      { "id": "altitude", "toc": "High-altitude & adventure travel", "title": "High-altitude & adventure travel waiver", "body": "Travel in Bhutan often enters alpine regions above 3,000 metres. By booking, particularly journeys with mountain trekking, helicopter flights or wilderness excursions, guests acknowledge the inherent risks of altitude sickness, changing mountain weather and remote medical access.\n\nComprehensive international travel insurance that explicitly covers emergency medical evacuation at high altitude is required. Wayabout Bhutan, its guides and partners accept no liability for personal injury, altitude-related illness or flight disruption caused by force majeure weather events." },
-      { "id": "law", "toc": "Governing law", "title": "Governing law & changes to these terms", "body": "These terms are governed by the laws of {{governingLaw}}.\n\nWe may update these terms from time to time. The version on this page on the day you book is the one that applies to your booking." },
-      { "id": "privacy", "toc": "Your privacy", "title": "Your privacy", "body": "How we collect, use and protect your personal details is explained in our [Privacy policy](/privacy)." }
+      {
+        "id": "who",
+        "toc": "Who we are",
+        "title": "Who we are",
+        "body": "{{companyDetails}}"
+      },
+      {
+        "id": "website",
+        "toc": "Using this website",
+        "title": "Using this website",
+        "body": "The itineraries, photographs and prices on this website describe the kind of journeys we design. They are a starting point, not an offer: every Wayabout journey is private and tailored, and is only booked once we have confirmed it to you in writing.\n\nThe Sustainable Development Fee calculator and the journey estimates are guides. Government fees can change, and your final quotation will set out the full price before you book.\n\nThe text, photographs and design of this website belong to Wayabout Bhutan or are used with permission. Please do not copy them for commercial use without asking us."
+      },
+      {
+        "id": "booking",
+        "toc": "Quotes & bookings",
+        "title": "Quotes & bookings",
+        "body": "When you send an enquiry, a travel designer will reply with a proposed itinerary and quotation, usually within 24 to 48 hours. A booking is confirmed when you accept the quotation and we have received your deposit.\n\nYour quotation lists what is included and what is not. Nothing is added to the price you accepted, except changes to government fees (see section 4) or extras you ask for."
+      },
+      {
+        "id": "sdf-fee",
+        "toc": "SDF non-refundability",
+        "title": "Sustainable Development Fee (SDF) non-refundability",
+        "body": "All bookings are subject to the Royal Government of Bhutan’s mandatory Sustainable Development Fee, currently USD 100 per night for international tourists and INR 1,200 per night for Indian nationals. Children aged 6 to 12 receive a 50% concession and children aged 5 and under are exempt.\n\nOnce a booking is finalised, visa documents are submitted and payment is processed, the SDF portion is deposited directly into the government treasury. Wayabout Bhutan holds no authority over government funds, so the SDF portion is strictly non-refundable and remains subject to the revisions, policies and mandates of the Department of Tourism, Bhutan."
+      },
+      {
+        "id": "payments",
+        "toc": "Payment milestones",
+        "title": "Payment milestones & wire transfers",
+        "body": "To secure luxury lodging (including Amankora, Six Senses and Pemako) and internal logistics, a deposit of 50% of the total tour cost is required at the time of booking. The remaining 50% must be settled no later than 45 days before your arrival date.\n\nPayments can be made through our online payment gateway or by international bank wire transfer to our authorised account in Thimphu. If the final balance is not settled within the 45-day window, reservations may be cancelled automatically and the initial deposit forfeited.\n\nCancellations and refunds are covered by our [Cancellation & refund policy](/refunds)."
+      },
+      {
+        "id": "visas",
+        "toc": "Visa handling & documents",
+        "title": "Administrative visa handling & document liability",
+        "body": "Wayabout Bhutan acts strictly as an administrative facilitator between the guest and the Department of Immigration, Bhutan. Our team manually reviews, submits and manages your visa application, but approval remains at the absolute discretion of the Royal Government of Bhutan.\n\nGuests are solely responsible for providing accurate, high-resolution and unexpired passport copies. Wayabout Bhutan cannot be held responsible for delays, entry denials or losses caused by fraudulent, damaged or inaccurate passport submissions."
+      },
+      {
+        "id": "altitude",
+        "toc": "High-altitude & adventure travel",
+        "title": "High-altitude & adventure travel waiver",
+        "body": "Travel in Bhutan often enters alpine regions above 3,000 metres. By booking, particularly journeys with mountain trekking, helicopter flights or wilderness excursions, guests acknowledge the inherent risks of altitude sickness, changing mountain weather and remote medical access.\n\nComprehensive international travel insurance that explicitly covers emergency medical evacuation at high altitude is required. Wayabout Bhutan, its guides and partners accept no liability for personal injury, altitude-related illness or flight disruption caused by force majeure weather events."
+      },
+      {
+        "id": "law",
+        "toc": "Governing law",
+        "title": "Governing law & changes to these terms",
+        "body": "These terms, and any dispute arising from them, are governed by {{governingLaw}}.\n\nWe may update these terms from time to time. The version on this page on the day you book is the one that applies to your booking."
+      },
+      {
+        "id": "privacy",
+        "toc": "Your privacy",
+        "title": "Your privacy",
+        "body": "How we collect, use and protect your personal details is explained in our [Privacy policy](/privacy)."
+      }
     ]
   },
   "privacy": {
@@ -24,29 +69,105 @@
     "heading": "Your data,\nhandled with care",
     "intro": "What we collect when you plan or book a journey, why we need it, who we share it with, and how to see, correct or delete it.",
     "sections": [
-      { "id": "who", "toc": "Who we are", "title": "Who is responsible for your data", "body": "{{companyDetails}}\n\nFor anything about your personal data, write to {{privacyEmail}}." },
-      { "id": "collect", "toc": "What we collect", "title": "What we collect", "body": "**When you plan a journey** with our trip planner: your name, email address, phone number (optional), citizenship (used only to calculate the Sustainable Development Fee) and the travel preferences you choose: dates, duration, group, entry gateway, pace, regions, journey, accommodation tier and add-ons.\n\n**When you subscribe** to Letters from the valleys: your email address.\n\n**When you book** a journey: the details we need to arrange it, including passport copies and visa photographs for each traveller. We only ask for these after a booking is confirmed.\n\nWe do not collect anything else automatically. This website uses no analytics, advertising or tracking tools. Our hosting provider may keep standard technical logs, such as IP addresses, for security." },
-      { "id": "use", "toc": "How we use it", "title": "How we use it", "body": "- To reply to your enquiry and prepare your itinerary and quotation (because you asked us to).\n- To arrange your booked journey: accommodation, transport, guides, flights you ask us to book, visa and SDF filings (to perform our contract with you).\n- To send Letters from the valleys, only if you subscribed (with your consent, which you can withdraw at any time).\n- To keep the financial records the law requires.\n\nWe never sell your data or use it for advertising." },
-      { "id": "share", "toc": "Who we share it with", "title": "Who we share it with", "body": "Only with the people who need it to deliver your journey or run this website:\n\n- Hotels, lodges, guides and transport providers on your itinerary.\n- Drukair or Bhutan Airlines, if you ask us to arrange your flights.\n- The Department of Immigration and the Department of Tourism, Bhutan, to obtain your visa and process the SDF.\n- Our service providers, such as website hosting, email and the payment gateway, who process data only on our instructions.\n\nSome of them are outside your country. We share only what each one needs." },
-      { "id": "keep", "toc": "How long we keep it", "title": "How long we keep it", "body": "Enquiries that do not become a booking: {{retention}}.\n\nBooking and payment records: as long as the law requires us to keep financial records.\n\nNewsletter: until you unsubscribe.\n\nPassport copies and visa photographs: only until your visa and SDF filings are complete, then deleted." },
-      { "id": "rights", "toc": "Your rights & deletion", "title": "Your rights, including deletion", "body": "You can ask us at any time to see the personal data we hold about you, correct it, or delete it. You can also withdraw your consent to the newsletter.\n\nTo make a request, email {{privacyEmail}} from the address you used with us, so we can confirm it is you. We will reply within 30 days. If you have a confirmed booking, we may need to keep some records until the journey and its payments are complete." },
-      { "id": "children", "toc": "Children", "title": "Children", "body": "This website is meant for adults planning travel. The trip planner only asks how many children are travelling, not their personal details. When a family books, a parent or guardian provides the children’s details needed for visas and the SDF, and is responsible for doing so on their behalf." },
-      { "id": "cookies", "toc": "Cookies", "title": "Cookies", "body": "The public website does not use cookies or similar tracking technologies, so there is nothing to accept or decline. The only cookie is a strictly necessary sign-in cookie set for our own staff when they log in to the admin area; visitors never receive it.\n\nIf that ever changes, we will ask for your permission first and update this policy." },
-      { "id": "security", "toc": "Security & changes", "title": "Security & changes to this policy", "body": "Your data is sent to us over an encrypted connection and only our team can access it. Passport documents are reviewed manually by our operations team; no external government system receives them directly from this website.\n\nWe may update this policy. The date at the top of this page shows when it last changed." }
+      {
+        "id": "who",
+        "toc": "Who we are",
+        "title": "Who is responsible for your data",
+        "body": "{{companyDetails}}\n\nFor anything about your personal data, write to {{privacyEmail}}."
+      },
+      {
+        "id": "collect",
+        "toc": "What we collect",
+        "title": "What we collect",
+        "body": "**When you plan a journey** with our trip planner: your name, email address, phone number (optional), citizenship (used only to calculate the Sustainable Development Fee) and the travel preferences you choose: dates, duration, group, entry gateway, pace, regions, journey, accommodation tier and add-ons.\n\n**When you subscribe** to Letters from the valleys: your email address.\n\n**When you book** a journey: the details we need to arrange it, including passport copies and visa photographs for each traveller. We only ask for these after a booking is confirmed.\n\nWe do not collect anything else automatically. This website uses no analytics, advertising or tracking tools. Our hosting provider may keep standard technical logs, such as IP addresses, for security."
+      },
+      {
+        "id": "use",
+        "toc": "How we use it",
+        "title": "How we use it",
+        "body": "- To reply to your enquiry and prepare your itinerary and quotation (because you asked us to).\n- To arrange your booked journey: accommodation, transport, guides, flights you ask us to book, visa and SDF filings (to perform our contract with you).\n- To send Letters from the valleys, only if you subscribed (with your consent, which you can withdraw at any time).\n- To keep the financial records the law requires.\n\nWe never sell your data or use it for advertising."
+      },
+      {
+        "id": "share",
+        "toc": "Who we share it with",
+        "title": "Who we share it with",
+        "body": "Only with the people who need it to deliver your journey or run this website:\n\n- Hotels, lodges, guides and transport providers on your itinerary.\n- Drukair or Bhutan Airlines, if you ask us to arrange your flights.\n- The Department of Immigration and the Department of Tourism, Bhutan, to obtain your visa and process the SDF.\n- Our service providers, such as website hosting, email and the payment gateway, who process data only on our instructions.\n\nSome of them are outside your country. We share only what each one needs."
+      },
+      {
+        "id": "keep",
+        "toc": "How long we keep it",
+        "title": "How long we keep it",
+        "body": "Enquiries that do not become a booking: {{retention}}.\n\nBooking and payment records: as long as the law requires us to keep financial records.\n\nNewsletter: until you unsubscribe.\n\nPassport copies and visa photographs: only until your visa and SDF filings are complete, then deleted."
+      },
+      {
+        "id": "rights",
+        "toc": "Your rights & deletion",
+        "title": "Your rights, including deletion",
+        "body": "You can ask us at any time to see the personal data we hold about you, correct it, or delete it. You can also withdraw your consent to the newsletter.\n\nTo make a request, email {{privacyEmail}} from the address you used with us, so we can confirm it is you. We will reply within 30 days. If you have a confirmed booking, we may need to keep some records until the journey and its payments are complete."
+      },
+      {
+        "id": "children",
+        "toc": "Children",
+        "title": "Children",
+        "body": "This website is meant for adults planning travel. The trip planner only asks how many children are travelling, not their personal details. When a family books, a parent or guardian provides the children’s details needed for visas and the SDF, and is responsible for doing so on their behalf."
+      },
+      {
+        "id": "cookies",
+        "toc": "Cookies",
+        "title": "Cookies",
+        "body": "The public website does not use cookies or similar tracking technologies, so there is nothing to accept or decline. The only cookie is a strictly necessary sign-in cookie set for our own staff when they log in to the admin area; visitors never receive it.\n\nIf that ever changes, we will ask for your permission first and update this policy."
+      },
+      {
+        "id": "security",
+        "toc": "Security & changes",
+        "title": "Security & changes to this policy",
+        "body": "Your data is sent to us over an encrypted connection and only our team can access it. Passport documents are reviewed manually by our operations team; no external government system receives them directly from this website.\n\nWe may update this policy. The date at the top of this page shows when it last changed."
+      }
     ]
   },
   "refunds": {
     "title": "Cancellation & refund policy",
-    "description": "Wayabout Bhutan cancellation and refund policy: deposits, the non-refundable SDF and refunds by notice period.",
+    "description": "Wayabout Bhutan cancellation and refund policy: deposits, the non-refundable SDF, cancellation charges by season, hotels, flights and treks.",
     "eyebrow": "Cancellation & refunds",
     "heading": "Cancellations\n& refunds",
     "intro": "What happens to your payments if you cancel, or if we have to change your journey.",
     "sections": [
-      { "id": "payments", "toc": "Deposit & balance", "title": "Deposit & balance", "body": "A deposit of 50% of the total tour cost is due when you book. The remaining 50% is due no later than 45 days before your arrival date. If the balance is not received by then, your reservations may be cancelled and the deposit forfeited." },
-      { "id": "sdf-fee", "toc": "The SDF is never refundable", "title": "The Sustainable Development Fee is never refundable", "body": "Once your booking is finalised and payment is processed, the SDF is paid directly into the Royal Government of Bhutan’s treasury. We cannot recover it, so the SDF portion of your payment is not refundable in any circumstances." },
-      { "id": "you-cancel", "toc": "If you cancel", "title": "If you cancel", "body": "Please tell us in writing. The refund of the amount you have paid, excluding the SDF, depends on how long before your arrival date we receive your cancellation:\n\n{{refundTable}}" },
-      { "id": "we-cancel", "toc": "If we cancel or change", "title": "If we cancel or change your journey", "body": "{{companyCancellation}}\n\nWeather, road closures and flight disruptions in the mountains can force changes on the day. Your guide will always choose a safe alternative of a similar standard." },
-      { "id": "how", "toc": "How refunds are paid", "title": "How refunds are paid", "body": "Refunds are paid to the payment method you used. {{refundTiming}}\n\nWe strongly recommend travel insurance that covers cancellation, as well as the emergency medical evacuation cover our terms require." }
+      {
+        "id": "payments",
+        "toc": "Deposit & balance",
+        "title": "Deposit & balance",
+        "body": "A deposit of 50% of the total tour cost is due when you book. The remaining 50% is due no later than 45 days before your arrival date. If the balance is not received by then, your reservations may be cancelled and the deposit forfeited."
+      },
+      {
+        "id": "sdf-fee",
+        "toc": "The SDF is never refundable",
+        "title": "The Sustainable Development Fee is never refundable",
+        "body": "Once your booking is finalised and payment is processed, the SDF is paid directly into the Royal Government of Bhutan’s treasury. We cannot recover it, so the SDF portion of your payment is strictly non-refundable in all circumstances, including cancellation."
+      },
+      {
+        "id": "you-cancel",
+        "toc": "If you cancel",
+        "title": "If you cancel",
+        "body": "Please tell us in writing. The cancellation charge depends on the season of your journey and how long before your arrival date we receive your cancellation notice:\n\n- **Regular season:** January, February, June, July, August and December.\n- **Peak season:** March, April, May, September, October and November.\n\n{{refundTable}}\n\nThe SDF is never refunded, and hotels, flights and trek services follow the rules in [Hotels, flights & trek services](/refunds#hotels-flights)."
+      },
+      {
+        "id": "hotels-flights",
+        "toc": "Hotels, flights & trek services",
+        "title": "Hotels, flights & unused trek services",
+        "body": "- **4-star and 5-star hotels:** subject to each hotel’s own cancellation policy.\n- **Drukair flights:** subject to Drukair’s official cancellation and rescheduling rules.\n- **Domestic flight disruptions:** hotel or service cancellations caused by domestic flight disruptions are non-refundable, and rebooking is charged at actual cost.\n- **Leaving a trek early for personal reasons:** unused trek nights are not refunded. Standard (2–3 star) hotel rooms and meals cost USD 40 per person per night (twin or double room) or USD 80 per person per night (single room). Luxury hotels and transfers are charged at actual cost.\n- **Leaving a trek early because of weather:** unused trek nights are not refunded, but Standard (2–3 star) accommodation, meals and transfers are provided free of charge. Luxury upgrades are charged at actual cost."
+      },
+      {
+        "id": "we-cancel",
+        "toc": "If we cancel or change",
+        "title": "If we cancel or change your journey",
+        "body": "{{companyCancellation}}\n\nWeather, road closures and flight disruptions in the mountains can force changes on the day. When weather disrupts your journey, your guide will always arrange a safe alternative, and Standard (2–3 star) hotels, meals and transfers are covered at no extra charge. Luxury upgrades remain at actual cost, and unused trek nights are not refunded."
+      },
+      {
+        "id": "how",
+        "toc": "How refunds are paid",
+        "title": "How refunds are paid",
+        "body": "Refunds go back to the payment method you used. {{refundTiming}}\n\nWe strongly recommend travel insurance that covers cancellation, as well as the emergency medical evacuation cover our terms require."
+      }
     ]
   }
 }
