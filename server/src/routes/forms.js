@@ -1,4 +1,4 @@
-/* Public form submissions: the 5-step trip planner and the newsletter. */
+/* Public form submissions: the 5-step trip planner, the contact form and the newsletter. */
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { update } from '../store.js';
@@ -42,6 +42,32 @@ router.post('/enquiries', async (req, res, next) => {
     };
     await update('enquiries', all => { all.push(enquiry); });
     res.status(201).json({ ok: true, id: enquiry.id });
+  } catch (err) { next(err); }
+});
+
+/* contact form on the home page: kept with the enquiries (kind "message"),
+   so the team sees, answers and deletes them in the same place */
+router.post('/messages', async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    // hidden field real visitors never fill in: quietly drop the submission
+    if (str(b.website)) return res.status(201).json({ ok: true });
+    const name = str(b.name, 120);
+    const email = str(b.email, 200).toLowerCase();
+    const phone = str(b.phone, 40);
+    const message = str(b.message, 4000);
+    const digits = phone.replace(/[\s\-().]/g, '');
+
+    const errors = {};
+    if (name.length < 2) errors.name = 'Please add your name.';
+    if (!EMAIL.test(email)) errors.email = 'Please add a valid email address.';
+    if (phone && !/^\+?\d{7,15}$/.test(digits)) errors.phone = 'Please use international format, e.g. +975 17 123 456.';
+    if (message.length < 5) errors.message = 'Please write a short message.';
+    if (Object.keys(errors).length) return res.status(400).json({ error: 'Invalid message', fields: errors });
+
+    const entry = { id: randomUUID(), createdAt: new Date().toISOString(), status: 'new', kind: 'message', name, email, phone, message };
+    await update('enquiries', all => { all.push(entry); });
+    res.status(201).json({ ok: true, id: entry.id });
   } catch (err) { next(err); }
 });
 

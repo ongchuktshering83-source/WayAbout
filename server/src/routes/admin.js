@@ -224,6 +224,8 @@ async function cleanJourney(b, places) {
     days: (Array.isArray(b.days) ? b.days : []).slice(0, 40).map(d => [str(d?.[0], 200), str(d?.[1], 2000), str(d?.[2], 40)])
   };
   if (b.start) j.start = str(b.start, 40);
+  // the stay the price estimate (and so the trip planner) starts on; empty = the second tier
+  if (b.defaultTier && j.tiers.some(t => t.id === b.defaultTier)) j.defaultTier = str(b.defaultTier, 40);
   // optional sections: tidy them, and leave them out when empty
   const arr = v => (Array.isArray(v) ? v : []);
   if (b.farmhouse && typeof b.farmhouse === 'object' && !Array.isArray(b.farmhouse)) {

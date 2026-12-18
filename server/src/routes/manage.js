@@ -44,6 +44,7 @@ router.put('/content/:key', async (req, res, next) => {
 
 /* ---------------- places (route stops on journey pages) ---------------- */
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const REGIONS = ['west', 'central', 'east', 'south'];   // lets the trip planner tick the right regions
 const coord = (v, lim) => (v === '' || v == null ? null : Number.isFinite(Number(v)) && Math.abs(Number(v)) <= lim ? Number(v) : NaN);
 
 router.put('/places', async (req, res, next) => {
@@ -55,11 +56,12 @@ router.put('/places', async (req, res, next) => {
       const key = String(r?.key || '').trim();
       const name = String(r?.name || '').trim().slice(0, 80);
       const lat = coord(r?.lat, 90), lng = coord(r?.lng, 180);
+      const region = REGIONS.includes(r?.region) ? r.region : '';
       if (!KEY.test(key)) errors[`row${i}`] = 'Short name: lowercase letters, numbers and hyphens, e.g. punakha';
       else if (out[key]) errors[`row${i}`] = 'Two places have the same short name';
       else if (!name) errors[`row${i}`] = 'Every place needs a name';
       else if (Number.isNaN(lat) || Number.isNaN(lng)) errors[`row${i}`] = 'Latitude must be between -90 and 90, longitude between -180 and 180, or left empty';
-      else out[key] = { name, lat, lng };
+      else out[key] = { name, lat, lng, region };
     });
     // a place a journey still uses cannot disappear
     const journeys = await read('journeys');

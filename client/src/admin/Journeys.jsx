@@ -359,6 +359,14 @@ export function JourneyEditor() {
           </tbody>
         </table>
         {errors.tiers && <p className="adm-error">{errors.tiers}</p>}
+        <div className="adm-grid">
+          <Field label="Stay chosen at first" hint="Which tier the price estimate starts on, and so which one the trip planner shows when a visitor requests this journey">
+            <select value={j.defaultTier || ''} onChange={e => set('defaultTier', e.target.value)}>
+              <option value="">The second tier (usual)</option>
+              {j.tiers.filter(t => t.id).map(t => <option key={t.id} value={t.id}>{t.label || t.id}</option>)}
+            </select>
+          </Field>
+        </div>
       </section>
 
       <section className="adm-card adm-form">

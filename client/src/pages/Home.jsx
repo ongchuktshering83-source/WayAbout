@@ -14,6 +14,7 @@ import SiteLink from '../components/SiteLink.jsx';
 import RailSection from '../components/RailSection.jsx';
 import Inline from '../components/Inline.jsx';
 import { SideTools } from '../components/Chrome.jsx';
+import Select from '../components/Select.jsx';
 
 /* words that light up one by one as you scroll */
 function Words({ text, glow }) {
@@ -60,8 +61,59 @@ function SdfCalculator({ rates }) {
   );
 }
 
+/* ---------------- planner answers worked out from a journey ----------------
+   Arriving from a journey page's "request" button, the planner starts with
+   the trip length, who is travelling, the pace and the regions already chosen.
+   Choices are matched by their wording, so they still work after the labels
+   are edited in the admin; anything that does not match is left as it was. */
+const pickLabel = (list, re) => arr(list).map(o => o.label).find(l => re.test(String(l).toLowerCase()));
+
+// "4–7 days" → [4, 7], "8–12 days" → [8, 12], "2 weeks +" → [14, ∞]
+function dayRange(label) {
+  const s = String(label || '').toLowerCase();
+  const n = (s.match(/\d+/g) || []).map(Number);
+  if (!n.length) return null;
+  const k = /week/.test(s) ? 7 : 1;
+  const lo = n[0] * k;
+  return [lo, n.length > 1 ? n[1] * k : /\+|plus|more|over/.test(s) ? Infinity : lo];
+}
+
+function plannerPrefill(p, j, places, q) {
+  const out = {};
+  // trip length: the choice whose range holds the journey's days (or the nearest one)
+  const days = arr(j.days).length || toInt((String(j.duration).match(/(\d+)\s*day/i) || [])[1]);
+  if (days) {
+    let best = null, gap = Infinity;
+    arr(p.durations).forEach(o => {
+      const r = dayRange(o.label);
+      if (!r) return;
+      const g = days < r[0] ? r[0] - days : days > r[1] ? days - r[1] : 0;
+      if (g < gap) { gap = g; best = o.label; }
+    });
+    if (best) out.duration = best;
+  }
+  // travelling as: from the guests chosen in the journey page's estimate
+  if (q.has('adults')) {
+    const adults = toInt(q.get('adults')), children = toInt(q.get('kids')) + toInt(q.get('infants'));
+    const re = children > 0 ? /famil/ : adults <= 1 ? /solo|alone|single/ : adults === 2 ? /couple|pair|two/ : /group|friends/;
+    out.group = pickLabel(p.groups, re);
+  }
+  // pace: from the journey's theme
+  const th = arr(j.theme);
+  const paceRe = th.includes('adventure') ? /challeng|active|advent/
+    : th.includes('cultural') || th.includes('festival') ? /cultur/
+    : th.includes('wellness') || th.includes('agricultural') ? /leisure|relax|slow|gentle/ : null;
+  if (paceRe) out.pace = pickLabel(p.paces, paceRe);
+  // regions: every region the route passes through (each place has a region, set under Places)
+  const seen = new Set(arr(j.days).map(d => places?.[d[2]]?.region).filter(Boolean));
+  if (j.start && places?.[j.start]?.region) seen.add(places[j.start].region);
+  const regions = arr(p.regions).map(o => o.label).filter(l => [...seen].some(r => String(l).toLowerCase().includes(r)));
+  if (regions.length) out.regions = regions;
+  return out;
+}
+
 /* ---------------- 5-step planner ---------------- */
-function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship, setCitizenship }) {
+function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship, setCitizenship, prefill }) {
   const formRef = useRef(null);
   const [cur, setCur] = useState(0);
   const [done, setDone] = useState(null);
@@ -109,7 +161,8 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
   const next = () => (cur < last ? go(cur + 1) : submit());
   const stepCls = i => `step${done == null && cur === i ? ' is-active' : ''}`;
   const radios = (name, list) => {
-    const sel = firstSelected(list);
+    const want = prefill ? arr(list).findIndex(o => o.label === prefill[name]) : -1;
+    const sel = want >= 0 ? want : firstSelected(list);
     return arr(list).map((o, i) => (
       <label key={`${o.label}-${i}`}><input type="radio" name={name} value={o.label} defaultChecked={i === sel} /><span>{o.label}</span></label>
     ));
@@ -125,6 +178,13 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
 
       <fieldset className={stepCls(0)} data-step="1">
         <legend>{S.s1}</legend>
+        {prefill?.journey && (
+          <p className="planner__prefill">
+            {(L.prefilled || 'We have filled in what we know from {journey}. Change anything you like.').split('{journey}').map((part, i) => (
+              <Fragment key={i}>{i > 0 && <em>{prefill.journey}</em>}{part}</Fragment>
+            ))}
+          </p>
+        )}
         <label className="field">{L.date}<input type="date" name="date" /></label>
         <div className="field">{L.duration}
           <div className="opts">{radios('duration', p.durations)}</div>
@@ -132,11 +192,7 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
         <div className="field">{L.group}
           <div className="opts">{radios('group', p.groups)}</div>
         </div>
-        <label className="field">{L.gateway}
-          <select name="gateway" defaultValue={arr(p.gateways)[0]}>
-            {arr(p.gateways).map((g, i) => <option key={`${g}-${i}`}>{g}</option>)}
-          </select>
-        </label>
+        <Select name="gateway" label={L.gateway} options={arr(p.gateways)} />
         {p.tickets && <label className="toggle"><input type="checkbox" name="tickets" /><span />{p.tickets}</label>}
       </fieldset>
 
@@ -148,16 +204,14 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
         <div className="field">{L.regions}
           <div className="opts">
             {arr(p.regions).map((r, i) => (
-              <label key={`${r.label}-${i}`}><input type="checkbox" name="region" value={r.label} defaultChecked={r.selected} /><span>{r.label}</span></label>
+              <label key={`${r.label}-${i}`}><input type="checkbox" name="region" value={r.label} defaultChecked={prefill?.regions ? prefill.regions.includes(r.label) : r.selected} /><span>{r.label}</span></label>
             ))}
           </div>
         </div>
-        <label className="field">{L.journey}
-          <select name="journey" id="journeySelect" value={journey} onChange={e => setJourney(e.target.value)}>
-            <option value="">{L.bespoke}</option>
-            {journeys.map(j => <option key={j.slug} value={j.title}>{j.title}</option>)}
-          </select>
-        </label>
+        <Select
+          name="journey" id="journeySelect" label={L.journey} value={journey} onChange={setJourney}
+          options={[{ value: '', label: L.bespoke }, ...journeys.map(j => ({ value: j.title, label: j.title }))]}
+        />
       </fieldset>
 
       <fieldset className={stepCls(2)} data-step="3">
@@ -186,12 +240,10 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
         <label className="field">{L.name}<input type="text" name="name" autoComplete="name" required className={invalid.name ? 'is-invalid' : undefined} /></label>
         <label className="field">{L.email}<input type="email" name="email" autoComplete="email" required className={invalid.email ? 'is-invalid' : undefined} /></label>
         <label className="field">{L.phone}<input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder={L.phonePlaceholder} className={invalid.phone ? 'is-invalid' : undefined} /></label>
-        <label className="field">{L.citizenship}
-          <select name="citizenship" value={citizenship} onChange={e => setCitizenship(e.target.value)}>
-            <option value="intl">{L.intl}</option>
-            <option value="in">{L.india}</option>
-          </select>
-        </label>
+        <Select
+          name="citizenship" label={L.citizenship} value={citizenship} onChange={setCitizenship}
+          options={[{ value: 'intl', label: L.intl }, { value: 'in', label: L.india }]}
+        />
         {p.consent && <p className="consent"><Inline text={p.consent} /></p>}
       </fieldset>
 
@@ -215,9 +267,130 @@ function Planner({ p, journeys, journey, setJourney, tier, setTier, citizenship,
   );
 }
 
+/* ---------------- contact ---------------- */
+/* the time in Thimphu right now, so visitors abroad know when we are awake */
+function ThimphuClock({ label }) {
+  const read = () => {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Thimphu', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(new Date());
+      const get = t => parts.find(p => p.type === t)?.value || '';
+      return `${get('hour')}:${get('minute')} ${get('dayPeriod').toLowerCase()}`;
+    } catch { return ''; }
+  };
+  const [now, setNow] = useState(read);
+  useEffect(() => {
+    const t = setInterval(() => setNow(read()), 20000);
+    return () => clearInterval(t);
+  }, []);
+  if (!now) return null;
+  return <p className="contact__clock"><time>{now}</time>{label && <> {label}</>}</p>;
+}
+
+const telHref = n => `tel:${n.replace(/[^\d+]/g, '')}`;
+
+/* short contact form: name, email, phone (optional) and a message.
+   Saved with the enquiries; the team sees it in the admin under Enquiries. */
+function ContactForm({ f }) {
+  const [v, setV] = useState({ name: '', email: '', phone: '', message: '', website: '' });
+  const [invalid, setInvalid] = useState({});
+  const [err, setErr] = useState('');
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(null);
+  const set = e => { const { name, value } = e.target; setV(s => ({ ...s, [name]: value })); setInvalid(x => ({ ...x, [name]: false })); setErr(''); };
+
+  const submit = async e => {
+    e.preventDefault();
+    const name = v.name.trim(), email = v.email.trim(), phone = v.phone.trim(), message = v.message.trim();
+    const bad = {
+      name: name.length < 2,
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+      phone: !!phone && !/^\+?\d{7,15}$/.test(phone.replace(/[\s\-().]/g, '')),
+      message: message.length < 5
+    };
+    setInvalid(bad);
+    if (bad.name || bad.email) { setErr('Please add your name and a valid email address.'); return; }
+    if (bad.phone) { setErr('Please add your phone number in international format, e.g. +975 17 123 456.'); return; }
+    if (bad.message) { setErr('Please write a short message.'); return; }
+    setSending(true); setErr('');
+    try {
+      await api.sendMessage({ name, email, phone, message, website: v.website });
+      setDone(name.split(' ')[0]);
+    } catch (e2) {
+      if (e2.fields) setInvalid(Object.fromEntries(Object.keys(e2.fields).map(k => [k, true])));
+      setErr(e2.fields ? Object.values(e2.fields)[0] : 'We could not send your message just now. Please try again in a moment.');
+    } finally { setSending(false); }
+  };
+
+  if (done != null) {
+    const thanks = f.thanks || 'Thank you, {name}.';
+    return (
+      <div className="cform cform--done" role="status">
+        <p className="cform__thanks">{thanks.replace('{name}', done)}</p>
+        {f.thanksText && <p>{f.thanksText}</p>}
+      </div>
+    );
+  }
+
+  const field = (key, label, input) => (
+    <label className={`cform__field cform__field--${key}`}>
+      <span>{label}</span>
+      {input}
+    </label>
+  );
+  const cls = k => (invalid[k] ? 'is-invalid' : undefined);
+
+  return (
+    <form className="cform" onSubmit={submit} noValidate>
+      {field('name', f.name || 'Full name', <input type="text" name="name" autoComplete="name" required value={v.name} onChange={set} className={cls('name')} aria-invalid={!!invalid.name} />)}
+      {field('email', f.email || 'Email', <input type="email" name="email" autoComplete="email" required value={v.email} onChange={set} className={cls('email')} aria-invalid={!!invalid.email} />)}
+      {field('phone', f.phone || 'Phone', <input type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder={f.phonePlaceholder} value={v.phone} onChange={set} className={cls('phone')} aria-invalid={!!invalid.phone} />)}
+      {field('message', f.message || 'Message', <textarea name="message" rows={3} required placeholder={f.messagePlaceholder} value={v.message} onChange={set} className={cls('message')} aria-invalid={!!invalid.message} />)}
+      {/* left empty by people; filled in by spam bots */}
+      <input type="text" name="website" value={v.website} onChange={set} className="cform__trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div className="cform__foot">
+        {f.consent && <p className="cform__consent"><Inline text={f.consent} /></p>}
+        <button type="submit" className="pill pill--solid" disabled={sending}>{sending ? (f.sending || 'Sending…') : (f.send || 'Send message')} <span className="arrow">↗</span></button>
+      </div>
+      <p className="cform__error" role="alert">{err}</p>
+    </form>
+  );
+}
+
+/* Contact: heading, phone / WhatsApp / office on the left, the form on the right */
+function Contact({ c, s }) {
+  const L = c.labels || {};
+  const phones = String(s.phone || '').split('/').map(x => x.trim()).filter(Boolean);
+  const wa = String(c.whatsapp || '').replace(/\D/g, '');
+  const ext = { target: '_blank', rel: 'noopener noreferrer' };
+  const map = s.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`;
+
+  return (
+    <section className="contact" id="contact" aria-labelledby="contactTitle">
+      <div className="contact__intro reveal">
+        {c.eyebrow && <p className="eyebrow">{c.eyebrow}</p>}
+        <h2 className="title" id="contactTitle"><Inline text={c.title} /></h2>
+        {c.lead && <p className="contact__lead"><Inline text={c.lead} /></p>}
+        <ThimphuClock label={c.clock} />
+      </div>
+      <dl className="contact__details reveal">
+        {phones.length > 0 && (
+          <div><dt>{L.call}</dt><dd>{phones.map((p, i) => <Fragment key={p}>{i > 0 && <span className="sep"> · </span>}<a href={telHref(p)}>{p}</a></Fragment>)}</dd></div>
+        )}
+        {wa && <div><dt>{L.whatsapp}</dt><dd><a href={`https://wa.me/${wa}`} {...ext}>{c.whatsapp}</a></dd></div>}
+        {s.address && (
+          <div><dt>{L.visit}</dt><dd>{s.address}{L.map && <> <a className="contact__map" href={map} {...ext}>{L.map} ↗</a></>}</dd></div>
+        )}
+      </dl>
+      <div className="contact__form reveal">
+        <ContactForm f={c.form || {}} />
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- page ---------------- */
 export default function Home() {
-  const { journeys, home: h = {}, site = {} } = useData();
+  const { journeys, home: h = {}, site = {}, settings = {}, places = {} } = useData();
   usePage('page-home', site.meta?.title, site.meta?.description);
   const { finishLoad, onLoaded, onScrollFrame, setHeaderTop, updateHeader } = useSite();
   const { search } = useLocation();
@@ -240,11 +413,15 @@ export default function Home() {
   const [journey, setJourney] = useState('');
   const [tier, setTier] = useState(() => (tierById('boutique') || tiers[1] || tiers[0] || {}).label || '');
   const [citizenship, setCitizenship] = useState('intl');
-  // arriving from a journey page: /?journey=slug&tier=…&nat=…#plan
+  const [prefill, setPrefill] = useState(null);
+  // arriving from a journey page: /?journey=slug&tier=…&nat=…&adults=…&kids=…&infants=…#plan
   useEffect(() => {
     const p = new URLSearchParams(search);
     const j = journeys.find(x => x.slug === p.get('journey'));
-    if (j) setJourney(j.title);
+    if (j) {
+      setJourney(j.title);
+      setPrefill({ ...plannerPrefill(plan, j, places, p), journey: j.title, key: search });
+    }
     const t = tiers.find(x => x.id === p.get('tier'));
     if (t) setTier(t.label);
     if (p.get('nat') === 'in' || p.get('nat') === 'intl') setCitizenship(p.get('nat'));
@@ -374,7 +551,10 @@ export default function Home() {
       });
       body.classList.toggle('on-dark', heroDark || onDark);
       body.classList.toggle('past-hero', hp >= 1);
-      body.classList.toggle('at-footer', !!footer && footer.getBoundingClientRect().top < H - 40);
+      // the side tools step aside once the Contact section (or, without it, the footer) comes up,
+      // so the envelope never sits on top of the contact details
+      const tail = document.getElementById('contact') || footer;
+      body.classList.toggle('at-footer', !!tail && tail.getBoundingClientRect().top < H - 40);
 
       driftPanels();
     }
@@ -659,6 +839,8 @@ export default function Home() {
               <p><Inline text={plan.intro} /></p>
             </div>
             <Planner
+              key={prefill?.key || 'planner'}   // starts afresh with the journey's answers
+              prefill={prefill}
               p={plan}
               journeys={journeys}
               journey={journey} setJourney={setJourney}
@@ -667,6 +849,9 @@ export default function Home() {
             />
           </div>
         </section>
+
+        {/* ============ 12. CONTACT ============ */}
+        {h.contact?.show && <Contact c={h.contact} s={settings || {}} />}
       </main>
     </div>
   );

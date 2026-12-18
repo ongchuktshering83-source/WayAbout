@@ -94,6 +94,8 @@ body.admin-body a { color: var(--coffee); }
 .adm-badge--booked { background: #E1F0E3; color: #2E6036; }
 .adm-badge--closed { background: var(--beige); color: var(--mocha); }
 .adm-badge--ember { background: rgba(224,127,34,.15); color: #8A4A10; text-transform: none; }
+.adm-badge--message { background: #E3ECF5; color: #2D4E6E; margin-left: 0; text-transform: none; }
+.adm-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .adm-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
 .adm-detail { padding: 20px 22px; position: sticky; top: 20px; }

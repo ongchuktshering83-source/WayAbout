@@ -715,6 +715,7 @@
         "gelephu"
       ]
     ],
-    "order": 7
+    "order": 7,
+    "defaultTier": "farmhouse"
   }
 ]

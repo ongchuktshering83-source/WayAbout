@@ -2,86 +2,103 @@
   "paro": {
     "name": "Paro",
     "lat": 27.4305,
-    "lng": 89.4133
+    "lng": 89.4133,
+    "region": "west"
   },
   "taktsang": {
     "name": "Tiger's Nest",
     "lat": 27.4919,
-    "lng": 89.3632
+    "lng": 89.3632,
+    "region": "west"
   },
   "thimphu": {
     "name": "Thimphu",
     "lat": 27.4728,
-    "lng": 89.639
+    "lng": 89.639,
+    "region": "west"
   },
   "phajoding": {
     "name": "Phajoding",
     "lat": 27.5006,
-    "lng": 89.615
+    "lng": 89.615,
+    "region": "west"
   },
   "simkota": {
     "name": "Simkota",
     "lat": 27.456,
-    "lng": 89.522
+    "lng": 89.522,
+    "region": "west"
   },
   "dochula": {
     "name": "Dochula Pass",
     "lat": 27.4906,
-    "lng": 89.7497
+    "lng": 89.7497,
+    "region": "west"
   },
   "punakha": {
     "name": "Punakha",
     "lat": 27.5823,
-    "lng": 89.864
+    "lng": 89.864,
+    "region": "west"
   },
   "phobjikha": {
     "name": "Phobjikha",
     "lat": 27.4598,
-    "lng": 90.1764
+    "lng": 90.1764,
+    "region": "west"
   },
   "trongsa": {
     "name": "Trongsa",
     "lat": 27.4993,
-    "lng": 90.5047
+    "lng": 90.5047,
+    "region": "central"
   },
   "bumthang": {
     "name": "Bumthang",
     "lat": 27.5492,
-    "lng": 90.7525
+    "lng": 90.7525,
+    "region": "central"
   },
   "tang": {
     "name": "Tang Valley",
     "lat": 27.608,
-    "lng": 90.879
+    "lng": 90.879,
+    "region": "central"
   },
   "mongar": {
     "name": "Mongar",
     "lat": 27.2747,
-    "lng": 91.2396
+    "lng": 91.2396,
+    "region": "east"
   },
   "trashigang": {
     "name": "Trashigang",
     "lat": 27.3326,
-    "lng": 91.5528
+    "lng": 91.5528,
+    "region": "east"
   },
   "radhi": {
     "name": "Radhi",
     "lat": 27.37,
-    "lng": 91.63
+    "lng": 91.63,
+    "region": "east"
   },
   "sakteng": {
     "name": "Merak & Sakteng",
     "lat": 27.36,
-    "lng": 91.98
+    "lng": 91.98,
+    "region": "east"
   },
   "tsirang": {
     "name": "Tsirang",
     "lat": 27.006,
-    "lng": 90.126
+    "lng": 90.126,
+    "region": "south"
   },
   "gelephu": {
     "name": "Gelephu",
     "lat": 26.8706,
-    "lng": 90.4847
+    "lng": 90.4847,
+    "region": "south"
   }
 }

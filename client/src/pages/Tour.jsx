@@ -49,7 +49,9 @@ function useSlideshow(count) {
 }
 
 function Estimate({ j, e, rates }) {
-  const [f, setF] = useState({ nat: 'intl', tier: (j.tiers[1] || j.tiers[0]).id, adults: '2', kids: '0', infants: '0' });
+  // starts on the journey's own stay when one is set (a farmstay on farmhouses), else the second tier
+  const startTier = j.tiers.find(t => t.id === j.defaultTier) || j.tiers[1] || j.tiers[0];
+  const [f, setF] = useState({ nat: 'intl', tier: startTier.id, adults: '2', kids: '0', infants: '0' });
   const set = e => setF(s => ({ ...s, [e.target.name]: e.target.value }));
   const intl = f.nat === 'intl';
   const adults = Math.max(1, toInt(f.adults)), kids = toInt(f.kids), infants = toInt(f.infants);
@@ -62,7 +64,8 @@ function Estimate({ j, e, rates }) {
   const base = intl ? j.baseUsd : j.baseInr;
   const guests = adults + kids + infants;
   const known = fee + (acc || 0) + (base || 0);
-  const requestTo = `/?journey=${encodeURIComponent(j.slug)}&tier=${tier.id}&nat=${intl ? 'intl' : 'in'}#plan`;
+  // the planner on the home page fills in what it can from these (journey, tier, passport, who is travelling)
+  const requestTo = `/?journey=${encodeURIComponent(j.slug)}&tier=${tier.id}&nat=${intl ? 'intl' : 'in'}&adults=${adults}&kids=${kids}&infants=${infants}#plan`;
 
   return (
     <form className="estimate" id="estimateForm" onSubmit={e => e.preventDefault()}>

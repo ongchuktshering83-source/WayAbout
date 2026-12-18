@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { adminApi, fmtDateTime } from './api.js';
 
 const STATUSES = ['new', 'contacted', 'quoted', 'booked', 'closed'];
+/* entries from the home page contact form, saved alongside the trip planner's */
+const isMessage = e => e.kind === 'message';
+const preview = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > 60 ? `${s.slice(0, 60)}…` : s; };
 
 function Detail({ e, onSaved, onDeleted }) {
   const [status, setStatus] = useState(e.status || 'new');
@@ -20,9 +23,16 @@ function Detail({ e, onSaved, onDeleted }) {
     try { await adminApi.deleteEnquiry(e.id); onDeleted(e.id); } catch (err) { setMsg(err.message); }
   };
 
-  const rows = [
+  const contact = [
     ['Email', <a href={`mailto:${e.email}`}>{e.email}</a>],
-    ['Phone', e.phone ? <a href={`tel:${e.phone.replace(/\s/g, '')}`}>{e.phone}</a> : '—'],
+    ['Phone', e.phone ? <a href={`tel:${e.phone.replace(/\s/g, '')}`}>{e.phone}</a> : '—']
+  ];
+  const rows = isMessage(e) ? [
+    ...contact,
+    ['Message', <span className="adm-pre">{e.message}</span>],
+    ['Received', fmtDateTime(e.createdAt)]
+  ] : [
+    ...contact,
     ['Citizenship', e.citizenship === 'in' ? 'Indian national' : 'International passport'],
     ['Journey', e.journey || 'Fully bespoke'],
     ['Travel date', e.date || '—'],
@@ -41,6 +51,7 @@ function Detail({ e, onSaved, onDeleted }) {
     <section className="adm-card adm-detail">
       <div className="adm-detail__head">
         <h2>{e.name}</h2>
+        {isMessage(e) && <span className="adm-badge adm-badge--message">Contact form message</span>}
         {e.tickets && <span className="adm-badge adm-badge--ember">Tickets requested</span>}
       </div>
       <dl className="adm-dl">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -77,7 +88,7 @@ export default function Enquiries() {
   const shown = useMemo(() => (list || []).filter(e => {
     if (filter !== 'all' && (e.status || 'new') !== filter) return false;
     const t = q.trim().toLowerCase();
-    return !t || [e.name, e.email, e.journey, e.phone].some(v => (v || '').toLowerCase().includes(t));
+    return !t || [e.name, e.email, e.journey, e.phone, e.message].some(v => (v || '').toLowerCase().includes(t));
   }), [list, filter, q]);
 
   const current = list?.find(e => e.id === selected);
@@ -86,7 +97,7 @@ export default function Enquiries() {
     <div>
       <header className="adm-head">
         <h1>Enquiries</h1>
-        <p>Trip planner submissions. Delete an enquiry when someone asks for their data to be removed.</p>
+        <p>Trip planner submissions and messages from the home page contact form. Delete an entry when someone asks for their data to be removed.</p>
       </header>
       {error && <p className="adm-error">{error}</p>}
       <div className="adm-toolbar">
@@ -97,10 +108,10 @@ export default function Enquiries() {
             </button>
           ))}
         </div>
-        <input className="adm-search" type="search" placeholder="Search name, email, journey" value={q} onChange={e => setQ(e.target.value)} aria-label="Search enquiries" />
+        <input className="adm-search" type="search" placeholder="Search name, email, journey, message" value={q} onChange={e => setQ(e.target.value)} aria-label="Search enquiries" />
       </div>
 
-      {list && !list.length && <p className="adm-empty">No enquiries yet. They appear here when someone sends the trip planner.</p>}
+      {list && !list.length && <p className="adm-empty">No enquiries yet. They appear here when someone sends the trip planner or the contact form.</p>}
       {list && list.length > 0 && (
         <div className="adm-split">
           <div className="adm-card adm-tablewrap">
@@ -112,7 +123,9 @@ export default function Enquiries() {
                     onKeyDown={ev => { if (ev.key === 'Enter') setSelected(e.id); }}>
                     <td>{fmtDateTime(e.createdAt)}</td>
                     <td><strong>{e.name}</strong><br /><small>{e.email}</small></td>
-                    <td>{e.journey || 'Fully bespoke'}{e.tickets && <span className="adm-badge adm-badge--ember">tickets</span>}</td>
+                    <td>{isMessage(e)
+                      ? <><span className="adm-badge adm-badge--message">message</span> <small>{preview(e.message)}</small></>
+                      : <>{e.journey || 'Fully bespoke'}{e.tickets && <span className="adm-badge adm-badge--ember">tickets</span>}</>}</td>
                     <td><span className={`adm-badge adm-badge--${e.status || 'new'}`}>{e.status || 'new'}</span></td>
                   </tr>
                 ))}

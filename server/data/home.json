@@ -248,7 +248,8 @@
       "phonePlaceholder": "+975 17 123 456",
       "citizenship": "Primary citizenship",
       "intl": "International passport",
-      "india": "Indian national"
+      "india": "Indian national",
+      "prefilled": "We have filled in what we know from {journey}. Change anything you like."
     },
     "durations": [
       {
@@ -317,6 +318,10 @@
       {
         "label": "Remote eastern bush",
         "selected": false
+      },
+      {
+        "label": "Southern foothills",
+        "selected": false
       }
     ],
     "tiers": [
@@ -356,5 +361,32 @@
       "send": "Send enquiry",
       "sending": "Sending…"
     }
+  },
+  "contact": {
+    "show": true,
+    "eyebrow": "Contact",
+    "title": "Talk to someone\n*who lives here*",
+    "lead": "Write, call or walk in to our office in Thimphu. A travel designer reads every message and answers you personally.",
+    "clock": "in Thimphu now",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "phonePlaceholder": "+975 17 123 456",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what you have in mind, or ask us anything.",
+      "send": "Send message",
+      "sending": "Sending…",
+      "thanks": "Thank you, {name}.",
+      "thanksText": "Your message is with our team in Thimphu, and we will be in touch soon.",
+      "consent": "We use these details only to reply to your message. See our [Privacy policy](/privacy)."
+    },
+    "labels": {
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "visit": "Office",
+      "map": "Open in Maps"
+    },
+    "whatsapp": "+975 17791313"
   }
 }

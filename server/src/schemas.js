@@ -128,7 +128,8 @@ export const SCHEMAS = {
           date: text('Travel date'), duration: text('Duration'), group: text('Travelling as'), gateway: text('Entry gateway'),
           pace: text('Journey pace'), regions: text('Regions'), journey: text('Journey of interest'), bespoke: text('"No particular journey" option'),
           name: text('Full name'), email: text('Email'), phone: text('Phone'), phonePlaceholder: text('Phone example'),
-          citizenship: text('Citizenship'), intl: text('International option'), india: text('Indian option')
+          citizenship: text('Citizenship'), intl: text('International option'), india: text('Indian option'),
+          prefilled: text('Note when arriving from a journey', { hint: '{journey} is replaced by the journey’s name' })
         }, { columns: 3 }),
         durations: list('Duration choices', option, { add: 'Add a choice' }),
         groups: list('Travelling-as choices', option, { add: 'Add a choice' }),
@@ -147,7 +148,26 @@ export const SCHEMAS = {
           text: area('Message', { rows: 3 }), signature: text('Signature')
         }),
         buttons: group('Buttons', { back: text('Back'), next: text('Next'), send: text('Send'), sending: text('While sending') }, { columns: 4 })
-      })
+      }),
+      contact: group('12. Contact', {
+        show: bool('Show this section on the website', { hint: 'Also adds Contact to the menu and points the envelope icon here' }),
+        eyebrow: text('Small heading'),
+        title: area('Heading', { rows: 2, hint: '*words* in italics' }),
+        lead: area('Introduction', { rows: 3 }),
+        clock: text('Clock label', { hint: 'Shown after the live Thimphu time, e.g. in Thimphu now' }),
+        form: group('Contact form', {
+          name: text('Full name'), email: text('Email'), phone: text('Phone'), phonePlaceholder: text('Phone example'),
+          message: text('Message'), messagePlaceholder: text('Message example'),
+          send: text('Send button'), sending: text('While sending'),
+          thanks: text('Thank-you line', { hint: '{name} is replaced by the visitor’s first name' }),
+          thanksText: area('Thank-you message', { rows: 2 }),
+          consent: area('Privacy note', { rows: 2, hint: '[Privacy policy](/privacy) makes a link' })
+        }, { columns: 2, note: 'Messages arrive under Enquiries, marked as messages.' }),
+        labels: group('Contact detail labels', {
+          call: text('Phone'), whatsapp: text('WhatsApp'), visit: text('Address'), map: text('Map link')
+        }, { columns: 2 }),
+        whatsapp: text('WhatsApp number', { hint: 'International format, e.g. +975 17791313. Leave empty to hide the WhatsApp row' })
+      }, { note: 'The phone numbers and address come from Company details, so they only need changing in one place.' })
     })
   },
 

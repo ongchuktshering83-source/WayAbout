@@ -78,8 +78,12 @@ const MENU = [
   ['/#farmstay', 'Tsirang farmstay', 'golden-terraces'],
   ['/#partners', 'For partners', 'palace-archery'],
   ['/#guide', "Traveller's guide", 'artisan-craft'],
-  ['/#plan', 'Plan your journey', 'snow-peak']
+  ['/#plan', 'Plan your journey', 'snow-peak'],
+  ['/#contact', 'Contact', 'thimphu-valley']
 ];
+
+/* the home page's Contact section can be switched off in the admin (Home page → 12. Contact) */
+const useContactShown = () => !!useData().home?.contact?.show;
 
 export function Menu() {
   const { menuOpen } = useSite();
@@ -96,6 +100,8 @@ export function Menu() {
     timer.current = setTimeout(() => { setImg(src); setFade(false); }, 220);
   };
   const current = to => (page === 'home' && to === '/#top') || (page === 'tour' && to === '/#journeys');
+  const showContact = useContactShown();
+  const links = MENU.filter(([to]) => to !== '/#contact' || showContact);
 
   return (
     <nav className="menu" id="menu" aria-hidden={!menuOpen}>
@@ -105,7 +111,7 @@ export function Menu() {
       </div>
       <div className="menu__inner">
         <ol className="menu__links">
-          {MENU.map(([to, label, pic], i) => (
+          {links.map(([to, label, pic], i) => (
             <li key={to}>
               <SiteLink
                 to={page === 'home' || to !== '/#top' ? to : '/'} label={label}
@@ -128,9 +134,10 @@ export function Menu() {
 }
 
 export function SideTools() {
+  const showContact = useContactShown();
   return (
     <div className="side-tools" aria-hidden="true">
-      <SiteLink to="/#plan" className="side-tools__mail" tabIndex={-1} title="Enquire">
+      <SiteLink to={showContact ? '/#contact' : '/#plan'} className="side-tools__mail" tabIndex={-1} title={showContact ? 'Contact' : 'Enquire'}>
         <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" strokeWidth="1.1" /></svg>
       </SiteLink>
       <span className="side-tools__down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.1" /></svg></span>

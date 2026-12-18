@@ -24,5 +24,6 @@ export const api = {
   media: () => request('/media'),
   credits: () => request('/credits'),
   sendEnquiry: body => request('/enquiries', { method: 'POST', body }),
+  sendMessage: body => request('/messages', { method: 'POST', body }),
   subscribe: email => request('/subscribers', { method: 'POST', body: { email } })
 };
