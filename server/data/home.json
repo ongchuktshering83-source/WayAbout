@@ -68,7 +68,55 @@
         "small": "h",
         "label": "to your bespoke travel blueprint"
       }
-    ]
+    ],
+    "team": {
+      "show": true,
+      "eyebrow": "Our guides",
+      "title": "The people who walk with you",
+      "intro": "Every guide is licensed by the Department of Tourism and born to the valleys you will travel through.",
+      "members": [
+        {
+          "name": "",
+          "role": "Founder & managing director",
+          "photo": "",
+          "licence": "",
+          "verified": false,
+          "languages": "",
+          "since": "",
+          "bio": ""
+        },
+        {
+          "name": "",
+          "role": "Senior cultural guide",
+          "photo": "",
+          "licence": "",
+          "verified": false,
+          "languages": "",
+          "since": "",
+          "bio": ""
+        },
+        {
+          "name": "",
+          "role": "Trekking & high-altitude guide",
+          "photo": "",
+          "licence": "",
+          "verified": false,
+          "languages": "",
+          "since": "",
+          "bio": ""
+        },
+        {
+          "name": "",
+          "role": "Farmstay & village host",
+          "photo": "",
+          "licence": "",
+          "verified": false,
+          "languages": "",
+          "since": "",
+          "bio": ""
+        }
+      ]
+    }
   },
   "experiences": {
     "eyebrow": "Experiences",

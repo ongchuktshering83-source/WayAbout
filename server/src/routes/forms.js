@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { update } from '../store.js';
+import { alertTeam, sendTemplate, siteUrl } from '../mail.js';
 
 const router = Router();
 
@@ -42,6 +43,14 @@ router.post('/enquiries', async (req, res, next) => {
     };
     await update('enquiries', all => { all.push(enquiry); });
     res.status(201).json({ ok: true, id: enquiry.id });
+    // Template 1 to the guest, an alert to the team (after answering, never blocking the form)
+    sendTemplate('planner', email, { name: name.split(' ')[0], journey: enquiry.journey || 'a fully bespoke journey' }).catch(console.error);
+    alertTeam(`New trip planner enquiry from ${name}`, [
+      ['Email', email], ['Phone', phone], ['Journey', enquiry.journey || 'Fully bespoke'], ['Travel date', enquiry.date], ['Length', enquiry.duration],
+      ['Travelling as', enquiry.group], ['Pace', enquiry.pace], ['Regions', enquiry.regions.join(', ')], ['Stay', enquiry.tier],
+      ['Add-ons', enquiry.addons.join(', ')], ['Gateway', enquiry.gateway], ['Passport', enquiry.citizenship === 'in' ? 'Indian national' : 'International'],
+      ['Flight tickets', enquiry.tickets ? 'Yes, please arrange Drukair / Bhutan Airlines tickets' : '']
+    ], `${siteUrl(req)}/admin/enquiries`).catch(console.error);
   } catch (err) { next(err); }
 });
 
@@ -68,6 +77,8 @@ router.post('/messages', async (req, res, next) => {
     const entry = { id: randomUUID(), createdAt: new Date().toISOString(), status: 'new', kind: 'message', name, email, phone, message };
     await update('enquiries', all => { all.push(entry); });
     res.status(201).json({ ok: true, id: entry.id });
+    sendTemplate('message', email, { name: name.split(' ')[0] }).catch(console.error);
+    alertTeam(`New message from ${name}`, [['Email', email], ['Phone', phone], ['Message', message.replace(/\n+/g, ' ')]], `${siteUrl(req)}/admin/enquiries`).catch(console.error);
   } catch (err) { next(err); }
 });
 

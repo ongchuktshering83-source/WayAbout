@@ -306,3 +306,21 @@ body.admin-body .adm-side__foot a, body.admin-body .adm-side__foot .adm-link { c
 .adm-missing li div { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
 .adm-missing li strong { overflow-wrap: anywhere; }
 .adm-missing li small { color: var(--mocha); font-size: 12px; }
+
+/* bookings & emails */
+.adm-h3 { margin: 26px 0 10px; padding-top: 18px; border-top: 1px solid var(--beige); font-weight: 400; font-size: 16px; color: var(--espresso); }
+.adm-table--compact { margin: 6px 0 14px; font-size: 13.5px; }
+.adm-table--compact td, .adm-table--compact th { padding: 8px 10px 8px 0; }
+.adm-table code { font-size: 13px; letter-spacing: .04em; }
+.adm-btn--small { font-size: 13px; padding: 6px 12px; }
+.adm-booking .adm-actions { margin-bottom: 6px; }
+.adm-reports { margin: 0 0 10px; padding: 10px 14px 10px 30px; background: #FCEFE2; border-radius: 8px; font-size: 14px; color: #8A4A10; }
+.adm-history { margin-top: 20px; font-size: 13.5px; color: var(--mocha); }
+.adm-history summary { cursor: pointer; }
+.adm-history ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.adm-callout { margin: 0 0 16px; padding: 14px 16px; border-radius: 10px; background: #EEF3F8; color: #2D4E6E; font-size: 14px; line-height: 1.5; }
+.adm-callout--warn { background: #FCEFE2; color: #8A4A10; }
+.adm-callout code { font-size: 13px; }
+.adm-mailrow td { background: var(--cream); }
+.adm-mail { margin: 0; white-space: pre-wrap; font: 14px/1.55 Georgia, serif; color: var(--espresso); max-width: 720px; }
+.adm-bookings .adm-badge, .adm-bookings .adm-tabs button { text-transform: none; }

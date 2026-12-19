@@ -79,7 +79,8 @@ const MENU = [
   ['/#partners', 'For partners', 'palace-archery'],
   ['/#guide', "Traveller's guide", 'artisan-craft'],
   ['/#plan', 'Plan your journey', 'snow-peak'],
-  ['/#contact', 'Contact', 'thimphu-valley']
+  ['/#contact', 'Contact', 'thimphu-valley'],
+  ['/dashboard', 'My bookings', 'prayer-wheels']
 ];
 
 /* the home page's Contact section can be switched off in the admin (Home page → 12. Contact) */

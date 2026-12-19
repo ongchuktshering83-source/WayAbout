@@ -62,7 +62,20 @@ export const SCHEMAS = {
           value: text('Number', { hint: 'Write {journeys} to show how many journeys are on the site' }),
           small: text('Small text after the number', { hint: 'e.g. h' }),
           label: text('Label')
-        }, { columns: 3 }), { add: 'Add a number', itemLabel: 'Number' })
+        }, { columns: 3 }), { add: 'Add a number', itemLabel: 'Number' }),
+        team: group('Our guides (team grid)', {
+          show: bool('Show the team on the website'),
+          eyebrow: text('Small heading'), title: text('Heading'), intro: area('Introduction', { rows: 2 }),
+          members: list('People', group('', {
+            name: text('Name'), role: text('Role', { hint: 'e.g. Senior cultural guide' }),
+            photo: image('Portrait', { hint: 'Optional. Without one, their initials are shown.' }),
+            licence: text('Guide licence number', { hint: 'Issued by the Department of Tourism' }),
+            verified: bool('Licence checked by us (shows a “verified” mark)'),
+            languages: text('Languages', { hint: 'e.g. English, Hindi, Dzongkha' }),
+            since: text('Guiding since', { hint: 'A year, e.g. 2009' }),
+            bio: area('Short introduction', { rows: 3 })
+          }, { columns: 3 }), { add: 'Add a person', itemLabel: 'Person' })
+        }, { note: 'Add your real, licensed guides here, then switch on “Show the team”.' })
       }),
       experiences: group('5. Experiences (sideways cards)', {
         eyebrow: text('Small heading'),
@@ -198,7 +211,7 @@ export const SCHEMAS = {
         adults: text('Adults'), kids: text('Children 6–12'), infants: text('Children 5 and under'),
         sdfLine: text('Fee line'), journeyLine: text('Journey line'), onRequest: text('No price yet'),
         feeOnly: text('Total label without prices'), total: text('Total label'),
-        fine: area('Small print', { rows: 3 }), cta: text('Button')
+        fine: area('Small print', { rows: 3 }), cta: text('Button'), book: text('Second button (book directly)')
       }, { columns: 2 }),
       next: group('Next journey link', { eyebrow: text('Small heading'), explore: text('Link text') }, { columns: 2 }),
       missing: group('Journey not found page', {
@@ -229,7 +242,82 @@ export const SCHEMAS = {
         intlRate: number('International, per guest per night (USD)'),
         inRate: number('Indian nationals, per guest per night (INR)'),
         childPercent: number('Children 6–12 pay this % of the rate')
-      }, { columns: 3, note: 'Used by the fee calculator on the home page and the estimate on journey pages.' })
+      }, { columns: 3, note: 'Used by the fee calculator on the home page and the estimate on journey pages.' }),
+      exchange: group('Live exchange rate', {
+        fallbackInr: number('Rupees per US dollar if the live rate cannot be fetched'),
+        note: text('Note under converted prices', { hint: '{rate} is replaced by today’s rate, e.g. At today’s rate, 1 USD = ₹{rate}' })
+      }, { columns: 2, note: 'Journeys with “Convert from USD at the live rate” switched on show Indian prices converted at today’s rate.' })
+    })
+  },
+
+  /* text of the booking pages: checkout, payment, guest dashboard, vault, invoice */
+  booking: {
+    title: 'Booking pages',
+    intro: 'The text of the checkout, payment, guest dashboard, document vault and invoice pages, and your bank details for transfers.',
+    root: group('', {
+      checkout: group('1. Checkout', {
+        eyebrow: text('Small heading'), title: area('Heading', { rows: 2 }), intro: area('Introduction', { rows: 3 }),
+        tripStep: text('Step 1 heading'), travellersStep: text('Step 2 heading'),
+        travellersNote: area('Step 2 note', { rows: 2 }), contactStep: text('Step 3 heading'),
+        agree: area('Agreement line', { rows: 2, hint: 'Links like [Terms](/terms) work here' }),
+        submit: text('Button'), summary: text('Summary heading'),
+        quoteNote: area('Note when prices are quoted on request', { rows: 2 })
+      }, { columns: 2 }),
+      payment: group('2. Payment', {
+        eyebrow: text('Small heading'), title: area('Heading', { rows: 2 }), intro: area('Introduction', { rows: 3 }),
+        waiting: area('While the price is being quoted', { rows: 3 }),
+        transferTitle: text('Bank transfer heading'), transferText: area('Bank transfer text', { rows: 3 }),
+        reportButton: text('“I have sent it” button'), reported: area('After the guest reports a transfer', { rows: 2 }),
+        cardTitle: text('Card payment heading'), cardText: area('Card payment text', { rows: 2, hint: 'Shown until the Bhutan National Bank card gateway is connected' })
+      }, { columns: 2 }),
+      bank: group('3. Bank details for transfers', {
+        accountName: text('Account name'), bank: text('Bank'), branch: text('Branch'),
+        account: text('Account number'), swift: text('SWIFT code'), note: area('Note', { rows: 2 })
+      }, { columns: 3, note: 'Anything left empty shows as “to be confirmed” on the payment page.' }),
+      dashboard: group('4. Guest dashboard', {
+        eyebrow: text('Small heading'), title: area('Heading', { rows: 2 }), intro: area('Introduction', { rows: 3 }),
+        signIn: area('Sign-in text', { rows: 2 }), codeSent: area('After the code is sent', { rows: 2 }),
+        empty: area('When there are no bookings', { rows: 2 })
+      }, { columns: 2 }),
+      vault: group('5. Document vault', {
+        eyebrow: text('Small heading'), title: area('Heading', { rows: 2 }), intro: area('Introduction', { rows: 3 }),
+        locked: area('Before the deposit is received', { rows: 2 }), security: area('Security note', { rows: 3 }),
+        passport: text('Passport page label'), photo: text('Photo label')
+      }, { columns: 2 }),
+      invoice: group('6. Invoice', {
+        title: text('Heading'), terms: area('Payment terms', { rows: 3 }), thanks: area('Closing line', { rows: 2 })
+      }, { columns: 3 })
+    })
+  },
+
+  /* emails: admin only, never served to the public site */
+  emails: {
+    title: 'Email templates',
+    intro: 'The emails guests receive and the alerts the team receives. Placeholders in {curly brackets} are filled in for each guest. A line holding only [Button text]({link}) becomes a button.',
+    root: group('', {
+      team: group('Alerts to the team', {
+        send: bool('Send an alert for every new enquiry, message, booking, transfer and document upload'),
+        to: text('Send alerts to', { hint: 'One address, or several separated by commas. Empty uses the company email.' }),
+        prefix: text('Subject starts with', { hint: 'e.g. [Website], so the alerts are easy to filter' })
+      }, { columns: 3 }),
+      planner: group('Template 1: trip planner received', {
+        send: bool('Send this email'), subject: text('Subject'), body: area('Message', { rows: 12 })
+      }, { note: 'Placeholders: {name}, {journey}' }),
+      message: group('Contact form message received', {
+        send: bool('Send this email'), subject: text('Subject'), body: area('Message', { rows: 8 })
+      }, { note: 'Placeholders: {name}' }),
+      booking: group('Booking request received', {
+        send: bool('Send this email'), subject: text('Subject'), body: area('Message', { rows: 12 })
+      }, { note: 'Placeholders: {name}, {ref}, {journey}, {start}, {end}, {nights}, {sdf}, {total}, {link}' }),
+      quoted: group('Your quote is ready', {
+        send: bool('Send this email'), subject: text('Subject'), body: area('Message', { rows: 12 })
+      }, { note: 'Sent when you set the quoted total of a booking that was waiting for one. Placeholders: {name}, {ref}, {journey}, {start}, {end}, {total}, {deposit}, {link}' }),
+      confirmed: group('Template 2: booking confirmed, documents needed', {
+        send: bool('Send this email'), subject: text('Subject'), body: area('Message', { rows: 16 })
+      }, { note: 'Sent when you record the first payment. Placeholders: {name}, {ref}, {journey}, {start}, {end}, {nights}, {sdf}, {paid}, {link}' }),
+      code: group('Sign-in code for the guest dashboard', {
+        subject: text('Subject'), body: area('Message', { rows: 8 })
+      }, { note: 'Always sent. Placeholders: {code}, {minutes}' })
     })
   }
 };

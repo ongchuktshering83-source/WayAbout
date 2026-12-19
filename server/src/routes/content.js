@@ -42,7 +42,7 @@ router.get('/footer', async (req, res, next) => {
 });
 
 /* editable website text: home page, journey page labels, site settings */
-const CONTENT = ['home', 'tour', 'site'];
+const CONTENT = ['home', 'tour', 'site', 'booking'];
 router.get('/content/:key', async (req, res, next) => {
   try {
     if (!CONTENT.includes(req.params.key)) return res.status(404).json({ error: 'Not found' });

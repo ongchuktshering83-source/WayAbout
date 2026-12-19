@@ -1,0 +1,57 @@
+{
+  "checkout": {
+    "eyebrow": "Secure checkout",
+    "title": "Reserve\n*your journey*",
+    "intro": "Tell us who is travelling and when. We calculate the government Sustainable Development Fee from each traveller’s age and passport, and your travel designer confirms every stay before anything is charged.",
+    "tripStep": "Journey & dates",
+    "travellersStep": "Travellers",
+    "travellersNote": "Names and passport numbers exactly as they appear in each passport. Dates of birth set the children’s fee concessions.",
+    "contactStep": "Lead traveller contact",
+    "agree": "I agree to the [Terms of service](/terms) and the [Refund policy](/refunds), including the non-refundable SDF.",
+    "submit": "Continue to payment",
+    "summary": "Your journey",
+    "quoteNote": "Stays and journey prices are quoted on request: your travel designer confirms the full amount within 24 to 48 hours, before any payment is due."
+  },
+  "payment": {
+    "eyebrow": "Payment",
+    "title": "Secure\n*your dates*",
+    "intro": "A deposit of 50% secures your lodges and logistics. The balance is due 45 days before you arrive.",
+    "waiting": "Your travel designer is confirming your stays and the final amount. We will email you as soon as it is ready to pay, usually within 24 to 48 hours.",
+    "transferTitle": "International bank transfer",
+    "transferText": "Send the deposit to our account in Thimphu and use your booking reference as the payment reference. Then let us know below, so we can look out for it.",
+    "reportButton": "I have sent the transfer",
+    "reported": "Thank you. We will confirm as soon as the transfer reaches our account, usually within 2 to 5 working days, and open your document vault.",
+    "cardTitle": "Card payment",
+    "cardText": "Secure card payments through Bhutan National Bank are coming soon."
+  },
+  "bank": {
+    "accountName": "",
+    "bank": "",
+    "branch": "",
+    "account": "",
+    "swift": "",
+    "note": "Please cover your own bank’s transfer charges so the full amount reaches us."
+  },
+  "dashboard": {
+    "eyebrow": "Guest dashboard",
+    "title": "Your journeys\n*with us*",
+    "intro": "Your reservations, payments, invoices and travel documents, in one secure place.",
+    "signIn": "Sign in with your email and booking reference. We will email you a one-time code to confirm it is you.",
+    "codeSent": "We have emailed you a 6-digit code. It works for 10 minutes.",
+    "empty": "There are no bookings under this email yet."
+  },
+  "vault": {
+    "eyebrow": "Document vault",
+    "title": "Passports\n*& photos*",
+    "intro": "For each traveller, upload a clear colour copy of the passport data page and a passport-size photo. Our team uses them to apply for your visa.",
+    "locked": "Your vault opens as soon as your deposit is received.",
+    "security": "Files are encrypted (AES-256) the moment they arrive and can only be opened by our operations team. We delete them once your visa is issued.",
+    "passport": "Passport data page",
+    "photo": "Passport-size photo"
+  },
+  "invoice": {
+    "title": "Invoice",
+    "terms": "A 50% deposit is due at booking and the balance 45 days before arrival. The Sustainable Development Fee is paid to the Royal Government of Bhutan and is non-refundable.",
+    "thanks": "Thank you for travelling with Wayabout Bhutan. Tashi Delek."
+  }
+}

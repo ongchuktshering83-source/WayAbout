@@ -7,6 +7,8 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Tour, { MissingJourney } from './pages/Tour.jsx';
 import { Privacy, Refunds, Terms } from './pages/Legal.jsx';
+import Checkout from './pages/Checkout.jsx';
+import { Dashboard, Invoice, Payment, Vault } from './pages/Account.jsx';
 
 /* old static URLs: tour.html?j=slug, index.html, legal.html */
 function LegacyTour() {
@@ -42,6 +44,11 @@ function Site() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/refunds" element={<Refunds />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/payment" element={<Payment />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/vault" element={<Vault />} />
+          <Route path="/invoice/:ref" element={<Invoice />} />
           <Route path="/legal" element={<Navigate to="/terms" replace />} />
           <Route path="/legal.html" element={<Navigate to="/terms" replace />} />
           <Route path="*" element={<MissingJourney />} />

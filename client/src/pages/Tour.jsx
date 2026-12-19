@@ -8,7 +8,8 @@ import { useParams } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
 import { useData, useTitle } from '../site/DataContext.jsx';
 import { usePage, useReveals } from '../hooks/usePage.js';
-import { money, plural, reduced, sdf, toInt } from '../lib/util.js';
+import { money, plural, priceIn, reduced, sdf, toInt } from '../lib/util.js';
+import { api } from '../lib/api.js';
 import SiteLink from '../components/SiteLink.jsx';
 import RailSection from '../components/RailSection.jsx';
 import { altFor } from '../lib/images.js';
@@ -54,18 +55,26 @@ function Estimate({ j, e, rates }) {
   const [f, setF] = useState({ nat: 'intl', tier: startTier.id, adults: '2', kids: '0', infants: '0' });
   const set = e => setF(s => ({ ...s, [e.target.name]: e.target.value }));
   const intl = f.nat === 'intl';
+  // live USD → INR conversion for journeys that ask for it (blueprint §10A)
+  const { site } = useData();
+  const [rate, setRate] = useState(null);
+  useEffect(() => { if (j.liveExchange && !intl && !rate) api.rates().then(r => setRate(r.usdInr)).catch(() => {}); }, [j.liveExchange, intl, rate]);
+  const live = j.liveExchange && !intl ? rate : null;
   const adults = Math.max(1, toInt(f.adults)), kids = toInt(f.kids), infants = toInt(f.infants);
   const nights = j.nights;
   const tier = j.tiers.find(t => t.id === f.tier) || j.tiers[0];
   const fee = sdf({ nights, adults, kids, intl }, rates);
   // accommodation modifier = per-night delta × nights (blueprint §10B)
-  const perNight = intl ? tier.usdPerNight : tier.inrPerNight;
+  const perNight = priceIn(tier.usdPerNight, tier.inrPerNight, intl, live);
   const acc = perNight == null ? null : perNight * nights;
-  const base = intl ? j.baseUsd : j.baseInr;
+  const base = priceIn(j.baseUsd, j.baseInr, intl, live);
   const guests = adults + kids + infants;
   const known = fee + (acc || 0) + (base || 0);
   // the planner on the home page fills in what it can from these (journey, tier, passport, who is travelling)
-  const requestTo = `/?journey=${encodeURIComponent(j.slug)}&tier=${tier.id}&nat=${intl ? 'intl' : 'in'}&adults=${adults}&kids=${kids}&infants=${infants}#plan`;
+  const choice = `journey=${encodeURIComponent(j.slug)}&tier=${tier.id}&nat=${intl ? 'intl' : 'in'}&adults=${adults}&kids=${kids}&infants=${infants}`;
+  const requestTo = `/?${choice}#plan`;
+  // or book straight away: checkout starts with the same choices
+  const bookTo = `/checkout?${choice}`;
 
   return (
     <form className="estimate" id="estimateForm" onSubmit={e => e.preventDefault()}>
@@ -91,8 +100,12 @@ function Estimate({ j, e, rates }) {
         <div className="estimate__line"><span>{e.journeyLine}</span><b>{base == null ? e.onRequest : money(base, intl)}</b></div>
         <div className="estimate__line estimate__line--total"><span>{acc == null || base == null ? e.feeOnly : e.total}</span><b>{money(known, intl)}</b></div>
       </div>
+      {live && <p className="fine">{(site.exchange?.note || 'Converted from USD at today’s rate: 1 USD = ₹{rate}').replace('{rate}', live.toFixed(2))}</p>}
       {e.fine && <p className="fine"><Inline text={e.fine} /></p>}
-      <SiteLink to={requestTo} label="Plan your journey" className="pill pill--solid-light" id="requestBtn">{e.cta} <span className="arrow">↗</span></SiteLink>
+      <div className="estimate__ctas">
+        <SiteLink to={requestTo} label="Plan your journey" className="pill pill--solid-light" id="requestBtn">{e.cta} <span className="arrow">↗</span></SiteLink>
+        <SiteLink to={bookTo} label="Reserve your journey" className="pill pill--ghost-light" id="bookBtn">{e.book || 'Book directly'} <span className="arrow">↗</span></SiteLink>
+      </div>
     </form>
   );
 }

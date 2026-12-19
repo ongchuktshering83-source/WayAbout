@@ -10,8 +10,13 @@ import content from './routes/content.js';
 import forms from './routes/forms.js';
 import admin from './routes/admin.js';
 import manage, { ASSETS_DIR } from './routes/manage.js';
+import bookings, { adminBookings } from './routes/bookings.js';
+import seo from './routes/seo.js';
+import { vaultReady } from './vault.js';
+import { smtpReady } from './mail.js';
 import { read } from './store.js';
-import { pageHead } from './head.js';
+import { pageHead, routeMeta } from './head.js';
+import { withPhotos } from './photos.js';
 import { adminEnabled } from './auth.js';
 
 // In dev (`--dev`) PORT is ignored: tools that launch the dev setup often set
@@ -27,9 +32,14 @@ app.use(express.json({ limit: '100kb' }));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api', content);
 app.use('/api', forms);
+app.use('/api', bookings);
 app.use('/api/admin', admin);
 app.use('/api/admin', manage);
+app.use('/api/admin', adminBookings);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
+
+/* sitemap.xml and robots.txt for search engines */
+app.use(seo);
 
 /* production: serve the built React app with SPA fallback */
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
@@ -38,9 +48,14 @@ if (existsSync(dist)) {
   app.use('/assets', express.static(ASSETS_DIR, { maxAge: '1h' }));
   app.use(express.static(dist, { maxAge: '7d', index: false }));
   const shell = readFileSync(path.join(dist, 'index.html'), 'utf8');
-  // title, description and icon come from the admin area's site settings
+  // each page's title, description and preview image, from the admin area's content
   app.get('*', async (req, res, next) => {
-    try { res.type('html').send(pageHead(shell, await read('site', {}))); } catch (err) { next(err); }
+    try {
+      const [site, journeys, pages, home] = await Promise.all([read('site', {}), read('journeys'), read('pages', {}), read('home', {})]);
+      const meta = routeMeta(req.path, { site, journeys: withPhotos(journeys), pages, home });
+      const origin = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+      res.type('html').send(pageHead(shell, site, meta, origin, req.path));
+    } catch (err) { next(err); }
   });
 }
 
@@ -53,4 +68,6 @@ app.use((err, req, res, next) => {   // eslint-disable-line no-unused-vars
 app.listen(PORT, () => {
   console.log(`Wayabout API listening on http://localhost:${PORT}`);
   if (!adminEnabled()) console.warn('Admin sign-in is disabled: set ADMIN_PASSWORD (12+ characters) in server/.env');
+  if (!vaultReady()) console.warn('Online booking and the document vault are off: set VAULT_KEY (64 hex characters) in server/.env');
+  if (!smtpReady()) console.log('Emails are kept in the outbox (Admin → Emails), not sent: set SMTP_HOST in server/.env to send them');
 });

@@ -17,5 +17,9 @@
   "credits": {
     "notice": "Selected photography courtesy of the Department of Tourism – Bhutan, Studio Khonsu and Adam Slama.",
     "title": "Photo credits"
+  },
+  "exchange": {
+    "fallbackInr": 85,
+    "note": "Converted from USD at today’s rate: 1 USD = ₹{rate}"
   }
 }

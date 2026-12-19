@@ -29,6 +29,16 @@ export const adminApi = {
   updateEnquiry: (id, patch) => request(`/enquiries/${id}`, { method: 'PATCH', body: patch }),
   deleteEnquiry: id => request(`/enquiries/${id}`, { method: 'DELETE' }),
 
+  bookings: () => request('/bookings'),
+  booking: ref => request(`/bookings/${encodeURIComponent(ref)}`),
+  updateBooking: (ref, patch) => request(`/bookings/${encodeURIComponent(ref)}`, { method: 'PATCH', body: patch }),
+  addPayment: (ref, p) => request(`/bookings/${encodeURIComponent(ref)}/payments`, { method: 'POST', body: p }),
+  deleteDocuments: ref => request(`/bookings/${encodeURIComponent(ref)}/documents`, { method: 'DELETE' }),
+  deleteBooking: ref => request(`/bookings/${encodeURIComponent(ref)}`, { method: 'DELETE' }),
+  documentUrl: (ref, id, view = false) => `/api/admin/bookings/${encodeURIComponent(ref)}/documents/${id}${view ? '?view=1' : ''}`,
+  emails: () => request('/emails'),
+  clearEmails: () => request('/emails', { method: 'DELETE' }),
+
   subscribers: () => request('/subscribers'),
   deleteSubscriber: id => request(`/subscribers/${id}`, { method: 'DELETE' }),
   subscribersCsvUrl: '/api/admin/subscribers.csv',

@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { adminApi, setSignedOutHandler } from './api.js';
 import Enquiries from './Enquiries.jsx';
+import Bookings from './Bookings.jsx';
+import Emails from './Emails.jsx';
 import Subscribers from './Subscribers.jsx';
 import Settings from './Settings.jsx';
 import { JourneyEditor, JourneyList } from './Journeys.jsx';
@@ -17,7 +19,7 @@ import Places from './Places.jsx';
 import Password from './Password.jsx';
 import './admin.css';
 
-const CONTENT_KEYS = ['home', 'tour', 'site'];
+const CONTENT_KEYS = ['home', 'tour', 'site', 'booking', 'emails'];
 function ContentRoute() {
   const { key } = useParams();
   return CONTENT_KEYS.includes(key) ? <ContentEditor key={key} contentKey={key} /> : <Navigate to="/admin" replace />;
@@ -67,9 +69,9 @@ function Login({ onDone }) {
 
 /* sidebar: one group per part of the business */
 const NAV = [
-  ['Inbox', [['enquiries', 'Enquiries'], ['subscribers', 'Newsletter subscribers']]],
+  ['Inbox', [['enquiries', 'Enquiries'], ['bookings', 'Bookings'], ['emails', 'Emails sent'], ['subscribers', 'Newsletter subscribers']]],
   ['Journeys', [['journeys', 'All journeys'], ['journeys/new', 'Add a journey', true], ['places', 'Places']]],
-  ['Website', [['content/home', 'Home page'], ['content/tour', 'Journey page text'], ['footer', 'Footer'], ['media', 'Photos & videos'], ['content/site', 'Site title & settings']]],
+  ['Website', [['content/home', 'Home page'], ['content/tour', 'Journey page text'], ['content/booking', 'Booking pages'], ['content/emails', 'Email templates'], ['footer', 'Footer'], ['media', 'Photos & videos'], ['content/site', 'Site title & settings']]],
   ['Policy pages', [['pages/terms', 'Terms of service'], ['pages/privacy', 'Privacy policy'], ['pages/refunds', 'Refund policy']]],
   ['Company', [['settings', 'Company details'], ['password', 'Admin password']]]
 ];
@@ -119,6 +121,9 @@ export default function AdminApp() {
         <Routes>
           <Route index element={<Navigate to="enquiries" replace />} />
           <Route path="enquiries" element={<Enquiries />} />
+          <Route path="bookings" element={<Bookings />} />
+          <Route path="bookings/:ref" element={<Bookings />} />
+          <Route path="emails" element={<Emails />} />
           <Route path="subscribers" element={<Subscribers />} />
           <Route path="journeys" element={<JourneyList />} />
           <Route path="journeys/new" element={<JourneyEditor />} />

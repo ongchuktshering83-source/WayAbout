@@ -84,7 +84,9 @@
         "Private transfer to Paro International Airport.",
         "paro"
       ]
-    ]
+    ],
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "valleys-of-the-thunder-dragon",
@@ -189,7 +191,9 @@
         "Morning transfer for your onward international flight.",
         "paro"
       ]
-    ]
+    ],
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "kingdom-from-the-clouds",
@@ -269,7 +273,9 @@
         "paro"
       ]
     ],
-    "order": 3
+    "order": 3,
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "horizons-of-the-high-himalaya",
@@ -361,7 +367,9 @@
         "paro"
       ]
     ],
-    "order": 4
+    "order": 4,
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "sacred-dance-of-time",
@@ -454,7 +462,9 @@
         "paro"
       ]
     ],
-    "order": 5
+    "order": 5,
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "the-uncharted-east",
@@ -571,7 +581,9 @@
         "paro"
       ]
     ],
-    "order": 6
+    "order": 6,
+    "metaDescription": "",
+    "liveExchange": false
   },
   {
     "slug": "tsirang-pure-farmstay",
@@ -716,6 +728,8 @@
       ]
     ],
     "order": 7,
-    "defaultTier": "farmhouse"
+    "defaultTier": "farmhouse",
+    "metaDescription": "",
+    "liveExchange": false
   }
 ]

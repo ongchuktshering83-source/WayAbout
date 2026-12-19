@@ -1,0 +1,36 @@
+{
+  "team": {
+    "send": true,
+    "to": "",
+    "prefix": "[Website]"
+  },
+  "planner": {
+    "send": true,
+    "subject": "Crafting Your Journey to the Kingdom of Bhutan | Wayabout Bhutan",
+    "body": "Dear {name},\n\nThank you for sharing your travel aspirations for your upcoming journey to the Thunder Dragon Kingdom. We have received your bespoke itinerary preferences through the Wayabout Bhutan portal.\n\nA dedicated luxury travel designer is currently reviewing your requested pace, accommodation preferences, and curated experiences. Because we design entirely personalized journeys, we are styling a tailored itinerary draft matching your specific vision.\n\nYou can expect your initial custom travel blueprint and comprehensive quotation in your inbox within 24 to 48 hours.\n\nWarm regards,\nThe Curators\nWayabout Bhutan"
+  },
+  "message": {
+    "send": true,
+    "subject": "We have your message | Wayabout Bhutan",
+    "body": "Dear {name},\n\nThank you for writing to us. Your message is with our team in Thimphu, and a member of the team will reply to you personally, usually within one working day.\n\nWarm regards,\nWayabout Bhutan"
+  },
+  "booking": {
+    "send": true,
+    "subject": "We have received your booking request (Ref {ref}) | Wayabout Bhutan",
+    "body": "Dear {name},\n\nKuzu Zangpo La. Thank you for choosing to travel with us. We have received your booking request.\n\n* Itinerary: {journey}\n* Dates: {start} to {end}\n* Total nights: {nights}\n* Government SDF: {sdf}\n* Estimated total: {total}\n\nYour travel designer will confirm the final arrangements and the amount due. You can follow your booking, pay your deposit and see your invoice in your secure dashboard.\n\n[Open your dashboard]({link})\n\nTashi Delek,\nThe Operations Team\nWayabout Bhutan"
+  },
+  "quoted": {
+    "send": true,
+    "subject": "Your journey is ready to reserve (Ref {ref}) | Wayabout Bhutan",
+    "body": "Dear {name},\n\nKuzu Zangpo La. Your travel designer has confirmed your stays and the full price of your journey.\n\n* Itinerary: {journey}\n* Dates: {start} to {end}\n* Total: {total}\n* Deposit to secure your dates (50%): {deposit}\n\nYou can see the details and pay your deposit in your secure dashboard.\n\n[Pay your deposit]({link})\n\nTashi Delek,\nThe Operations Team\nWayabout Bhutan"
+  },
+  "confirmed": {
+    "send": true,
+    "subject": "Confirmed: Your Journey with Wayabout Bhutan (Booking Ref: #{ref})",
+    "body": "Dear {name},\n\nKuzu Zangpo La. Your luxury journey to Bhutan is officially confirmed.\n\nTo ensure a seamless entry into the Kingdom, our operations team will handle your visa clearances and Sustainable Development Fee (SDF) filings manually with the Department of Immigration.\n\n**Action required:** please log in to your secure dashboard using the link below to upload high-resolution color copies of your passport data page and a passport-size photo.\n\n[Open your secure document vault]({link})\n\nYour booking summary:\n* Itinerary: {journey}\n* Dates: {start} to {end}\n* Total nights: {nights}\n* Government SDF processed: {sdf}\n* Received so far: {paid}\n\nYour invoice and day-by-day itinerary are in your dashboard.\n\nTashi Delek,\nThe Operations Team\nWayabout Bhutan"
+  },
+  "code": {
+    "subject": "Your sign-in code: {code} | Wayabout Bhutan",
+    "body": "Your one-time code for the Wayabout Bhutan guest dashboard is:\n\n**{code}**\n\nIt works for {minutes} minutes. If you did not ask for it, you can ignore this email: nobody can sign in without it.\n\nWayabout Bhutan"
+  }
+}

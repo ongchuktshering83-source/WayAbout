@@ -213,8 +213,10 @@ async function cleanJourney(b, places) {
     stay: str(b.stay, 300),
     img: str(b.img, 300),
     gallery: (Array.isArray(b.gallery) ? b.gallery : []).map(g => str(g, 300)).filter(Boolean).slice(0, 12),
+    metaDescription: str(b.metaDescription, 300),
     baseUsd: num(b.baseUsd),
     baseInr: num(b.baseInr),
+    liveExchange: b.liveExchange === true,
     published: b.published !== false,
     order: Number.isFinite(Number(b.order)) ? Number(b.order) : 999,
     tiers: (Array.isArray(b.tiers) ? b.tiers : []).slice(0, 6).map(t => ({

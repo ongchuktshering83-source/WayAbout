@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import { setAltText } from '../lib/images.js';
 
-const EMPTY = { journeys: [], places: {}, settings: {}, pages: {}, footer: {}, home: {}, tour: {}, site: {}, credits: {} };
+const EMPTY = { journeys: [], places: {}, settings: {}, pages: {}, footer: {}, home: {}, tour: {}, site: {}, credits: {}, booking: {} };
 const DataCtx = createContext(EMPTY);
 export const useData = () => useContext(DataCtx);
 
@@ -18,12 +18,13 @@ export function DataProvider({ children }) {
     // retry briefly: in dev the site can open a moment before the API is up
     const load = attempt => Promise.all([
       api.journeys(), api.places(), api.settings(), api.pages(), api.footer(),
-      api.content('home'), api.content('tour'), api.content('site'), api.media().catch(() => ({})), api.credits().catch(() => ({}))
+      api.content('home'), api.content('tour'), api.content('site'), api.media().catch(() => ({})), api.credits().catch(() => ({})),
+      api.content('booking').catch(() => ({}))
     ])
-      .then(([journeys, places, settings, pages, footer, home, tour, site, media, credits]) => {
+      .then(([journeys, places, settings, pages, footer, home, tour, site, media, credits, booking]) => {
         if (!alive) return;
         setAltText(media);
-        setState({ status: 'ready', journeys, places, settings, pages, footer, home, tour, site, credits });
+        setState({ status: 'ready', journeys, places, settings, pages, footer, home, tour, site, credits, booking });
       })
       .catch(err => {
         if (!alive) return;

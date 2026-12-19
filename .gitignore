@@ -23,3 +23,9 @@ client/public/assets/img/sakteng-food-spread.jpg
 client/public/assets/img/rangjung-monks-prayer.jpg
 client/public/assets/img/dochula-chortens-mist-aerial.jpg
 client/public/assets/img/buddha-dordenma-aerial.jpg
+
+# bookings hold passport numbers (encrypted) and guests' details; the vault holds
+# encrypted passport scans; the outbox holds copies of emails sent to guests
+server/data/bookings.json
+server/data/outbox.json
+server/data/vault/

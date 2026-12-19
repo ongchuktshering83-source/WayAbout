@@ -15,6 +15,7 @@ import RailSection from '../components/RailSection.jsx';
 import Inline from '../components/Inline.jsx';
 import { SideTools } from '../components/Chrome.jsx';
 import Select from '../components/Select.jsx';
+import Tbc from '../components/Tbc.jsx';
 
 /* words that light up one by one as you scroll */
 function Words({ text, glow }) {
@@ -110,6 +111,43 @@ function plannerPrefill(p, j, places, q) {
   const regions = arr(p.regions).map(o => o.label).filter(l => [...seen].some(r => String(l).toLowerCase().includes(r)));
   if (regions.length) out.regions = regions;
   return out;
+}
+
+/* ---------------- our guides (blueprint: verified profiles of certified local guides) ----------------
+   Names and licence numbers the company has not supplied yet show the
+   site's usual "to be confirmed" marker rather than invented people. */
+const initials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+
+function Team({ t }) {
+  return (
+    <div className="team">
+      <div className="team__head">
+        {t.eyebrow && <p className="eyebrow reveal">{t.eyebrow}</p>}
+        {t.title && <h3 className="team__title reveal"><Inline text={t.title} /></h3>}
+        {t.intro && <p className="team__intro reveal"><Inline text={t.intro} /></p>}
+      </div>
+      <ul className="team__grid">
+        {arr(t.members).map((m, i) => (
+          <li className="guide reveal" key={i} style={{ transitionDelay: `${(i % 4) * 0.08}s` }}>
+            <figure className="guide__photo">
+              {m.photo ? <img src={m.photo} alt={m.name ? `Portrait of ${m.name}` : ''} loading="lazy" /> : <span className="guide__initials" aria-hidden="true">{initials(m.name) || '✦'}</span>}
+              {m.verified && m.licence && <figcaption className="guide__verified" title={`Licence ${m.licence} checked by Wayabout Bhutan`}>✓ Verified</figcaption>}
+            </figure>
+            <div className="guide__text">
+              <p className="guide__name"><Tbc value={m.name} label="guide name" /></p>
+              {m.role && <p className="guide__role">{m.role}</p>}
+              {m.bio && <p className="guide__bio">{m.bio}</p>}
+              <dl className="guide__facts">
+                <div><dt>Licence</dt><dd><Tbc value={m.licence} label="licence no." /></dd></div>
+                {m.languages && <div><dt>Speaks</dt><dd>{m.languages}</dd></div>}
+                {m.since && <div><dt>Guiding since</dt><dd>{m.since}</dd></div>}
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 /* ---------------- 5-step planner ---------------- */
@@ -694,6 +732,7 @@ export default function Home() {
               {arr(about.stats).map((s, i) => <li className="reveal" key={i}>{stat(s)}<span>{s.label}</span></li>)}
             </ul>
           )}
+          {about.team?.show && arr(about.team.members).length > 0 && <Team t={about.team} />}
         </section>
 
         {/* ============ 5. PORTFOLIOS — sideways rail ============ */}

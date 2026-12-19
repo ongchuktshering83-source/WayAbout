@@ -67,7 +67,7 @@ export function JourneyList() {
 
 /* ---------------- editor ---------------- */
 const EMPTY = {
-  slug: '', title: '', theme: [], themeLabel: '', duration: '', nights: 5, concept: '', intro: '', stay: '',
+  slug: '', title: '', theme: [], themeLabel: '', duration: '', nights: 5, concept: '', intro: '', stay: '', metaDescription: '', liveExchange: false,
   img: '', gallery: [], baseUsd: null, baseInr: null, published: false,
   tiers: [
     { id: 'farmhouse', label: 'Authentic upgraded farmhouses', note: 'Mud-and-wood homesteads with modern comforts', usdPerNight: null, inrPerNight: null },
@@ -299,6 +299,10 @@ export function JourneyEditor() {
         <Field label="Introduction" hint="Optional longer paragraph; the concept is used if empty" wide>
           <textarea rows={3} value={j.intro || ''} onChange={e => set('intro', e.target.value)} />
         </Field>
+        <Field label="Search description" hint="What Google and link previews show for this journey (about 150 characters). The concept is used if empty." wide>
+          <textarea rows={2} maxLength={300} value={j.metaDescription || ''} onChange={e => set('metaDescription', e.target.value)} placeholder={j.concept} />
+          <small>{(j.metaDescription || '').length} / 160 recommended</small>
+        </Field>
         <Field label="Stays" hint="e.g. Amankora (Paro / Thimphu) & Six Senses (Punakha)" error={errors.stay} wide>
           <input value={j.stay} onChange={e => set('stay', e.target.value)} />
         </Field>
@@ -342,8 +346,12 @@ export function JourneyEditor() {
         {errors.price && <p className="adm-error">{errors.price}</p>}
         <div className="adm-grid">
           <Field label="Base price (USD)"><input type="number" min="0" value={j.baseUsd ?? ''} onChange={e => set('baseUsd', numOrNull(e.target.value))} /></Field>
-          <Field label="Base price (INR)"><input type="number" min="0" value={j.baseInr ?? ''} onChange={e => set('baseInr', numOrNull(e.target.value))} /></Field>
+          <Field label="Base price (INR)" hint={j.liveExchange ? 'Not used: converted from USD at the live rate' : ''}><input type="number" min="0" value={j.baseInr ?? ''} disabled={!!j.liveExchange} onChange={e => set('baseInr', numOrNull(e.target.value))} /></Field>
         </div>
+        <label className="adm-switch">
+          <input type="checkbox" checked={!!j.liveExchange} onChange={e => set('liveExchange', e.target.checked)} />
+          <span>Convert from USD at the live rate for Indian guests (the INR prices are then ignored; if the rate cannot be fetched, the fallback rate under Site title &amp; settings is used)</span>
+        </label>
         <table className="adm-table adm-table--edit">
           <thead><tr><th>Tier id</th><th>Label</th><th>Note</th><th>USD / night</th><th>INR / night</th></tr></thead>
           <tbody>
