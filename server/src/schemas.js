@@ -119,6 +119,26 @@ export const SCHEMAS = {
         intro: area('Introduction', { rows: 3 }),
         more: list('Numbered points', group('', { title: text('Title'), text: area('Text', { rows: 3 }) }), { add: 'Add a point', itemLabel: 'Point', titleKey: 'title' })
       }),
+      hotels: group('9b. Our hotels (B2B)', {
+        show: bool('Show this section on the website'),
+        eyebrow: text('Small heading'),
+        title: area('Heading', { rows: 2, hint: 'Write *words* in italics to set them in the serif script' }),
+        intro: area('Introduction', { rows: 3 }),
+        perks: list('What partners get', group('', { title: text('Title'), text: area('Text', { rows: 2 }) }), { add: 'Add a point', itemLabel: 'Point', titleKey: 'title' }),
+        ratesLabel: text('Rates button', { hint: 'Shown under every hotel' }),
+        ratesLink: text('Rates button link', { hint: 'A page like /#contact, or mailto:you@example.com' }),
+        websiteLabel: text('Website button', { hint: 'Shown when a hotel has a website' }),
+        items: list('Hotels', group('', {
+          name: text('Hotel name'),
+          place: text('Where it is', { hint: 'e.g. Olakha, Thimphu' }),
+          stars: number('Stars', { hint: 'Leave empty to hide' }),
+          website: text('Website', { hint: 'Full address, starting with https://' }),
+          text: area('Description', { rows: 4 }),
+          img: image('Main photo'), alt: text('Main photo description', { hint: 'For screen readers and search engines' }),
+          gallery: list('More photos', group('', { img: image('Photo'), alt: text('Photo description') }), { add: 'Add a photo', itemLabel: 'Photo', titleKey: 'alt' }),
+          facts: list('Key facts', group('', { label: text('Label'), value: text('Value') }, { inline: true }), { add: 'Add a fact', itemLabel: 'Fact', titleKey: 'label' })
+        }), { add: 'Add a hotel', itemLabel: 'Hotel', titleKey: 'name' })
+      }, { note: 'A showcase for travel agencies and tour operators, placed right after the Partners section.' }),
       guide: group('10. Traveller’s hub', {
         word1: text('Large faded word'), word2: text('Large solid word'),
         cards: list('Tip cards', group('', {

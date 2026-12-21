@@ -16,6 +16,7 @@ import Inline from '../components/Inline.jsx';
 import { SideTools } from '../components/Chrome.jsx';
 import Select from '../components/Select.jsx';
 import Tbc from '../components/Tbc.jsx';
+import Hotels from '../components/Hotels.jsx';
 
 /* words that light up one by one as you scroll */
 function Words({ text, glow }) {
@@ -128,16 +129,16 @@ function Team({ t }) {
       </div>
       <ul className="team__grid">
         {arr(t.members).map((m, i) => (
-          <li className="guide reveal" key={i} style={{ transitionDelay: `${(i % 4) * 0.08}s` }}>
-            <figure className="guide__photo">
-              {m.photo ? <img src={m.photo} alt={m.name ? `Portrait of ${m.name}` : ''} loading="lazy" /> : <span className="guide__initials" aria-hidden="true">{initials(m.name) || '✦'}</span>}
-              {m.verified && m.licence && <figcaption className="guide__verified" title={`Licence ${m.licence} checked by Wayabout Bhutan`}>✓ Verified</figcaption>}
+          <li className="tguide reveal" key={i} style={{ transitionDelay: `${(i % 4) * 0.08}s` }}>
+            <figure className="tguide__photo">
+              {m.photo ? <img src={m.photo} alt={m.name ? `Portrait of ${m.name}` : ''} loading="lazy" /> : <span className="tguide__initials" aria-hidden="true">{initials(m.name) || '✦'}</span>}
+              {m.verified && m.licence && <figcaption className="tguide__verified" title={`Licence ${m.licence} checked by Wayabout Bhutan`}>✓ Verified</figcaption>}
             </figure>
-            <div className="guide__text">
-              <p className="guide__name"><Tbc value={m.name} label="guide name" /></p>
-              {m.role && <p className="guide__role">{m.role}</p>}
-              {m.bio && <p className="guide__bio">{m.bio}</p>}
-              <dl className="guide__facts">
+            <div className="tguide__text">
+              <p className="tguide__name"><Tbc value={m.name} label="guide name" /></p>
+              {m.role && <p className="tguide__role">{m.role}</p>}
+              {m.bio && <p className="tguide__bio">{m.bio}</p>}
+              <dl className="tguide__facts">
                 <div><dt>Licence</dt><dd><Tbc value={m.licence} label="licence no." /></dd></div>
                 {m.languages && <div><dt>Speaks</dt><dd>{m.languages}</dd></div>}
                 {m.since && <div><dt>Guiding since</dt><dd>{m.since}</dd></div>}
@@ -575,6 +576,15 @@ export default function Home() {
         el.style.transform = `translate3d(0,${t * parseFloat(el.dataset.py)}%,0)`;
       });
 
+      /* ---- our hotels: each one opens like a window as it scrolls in ---- */
+      document.querySelectorAll('[data-stay]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > H + 200) return;
+        const p = clamp((H - r.top) / (H + r.height));
+        el.style.setProperty('--p', p.toFixed(4));
+        el.style.setProperty('--o', ease(clamp((p - 0.04) / 0.32)).toFixed(4));
+      });
+
       /* ---- manifesto ---- */
       const mr = manifesto.getBoundingClientRect();
       const mp = clamp((H * 0.82 - mr.top) / (mr.height + H * 0.25));
@@ -842,6 +852,9 @@ export default function Home() {
             </div>
           )}
         </section>
+
+        {/* ============ 9b. OUR HOTELS (B2B) ============ */}
+        {h.hotels && <Hotels t={h.hotels} />}
 
         {/* ============ 10. GUIDE ============ */}
         <section className="guide" id="guide">

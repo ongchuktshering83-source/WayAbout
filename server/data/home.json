@@ -240,6 +240,103 @@
       }
     ]
   },
+  "hotels": {
+    "show": true,
+    "eyebrow": "For travel partners · Our own hotels",
+    "title": "Two houses,\n*one family*",
+    "intro": "Wayabout Bhutan shares its proprietor with two hotels in Thimphu. For agencies and tour operators, that means your guests’ stay and their journey are arranged by one family.",
+    "perks": [
+      {
+        "title": "Rates at the source",
+        "text": "Contract rooms directly with the hotels’ own team, with no wholesaler in between."
+      },
+      {
+        "title": "Rooms for your groups",
+        "text": "Ask us to hold rooms for your groups and festival dates."
+      },
+      {
+        "title": "One team, end to end",
+        "text": "Stay, guide, transport, visa and SDF arranged together."
+      }
+    ],
+    "ratesLabel": "Request B2B rates",
+    "ratesLink": "/#contact",
+    "websiteLabel": "Visit the hotel",
+    "items": [
+      {
+        "name": "Hotel White Tara",
+        "place": "Olakha, Thimphu",
+        "stars": 3,
+        "website": "https://hotelwhitetara.com",
+        "text": "A three-star hotel at Olakha, on the expressway into Thimphu, with sweeping views over the capital, the Wang Chhu and the mountains beyond. Every room is built for comfort, and the service carries a personal, homely touch.",
+        "img": "/assets/img/white-tara-exterior.jpg",
+        "alt": "Hotel White Tara, a white building with traditional Bhutanese window frames, under a cloudy sky",
+        "gallery": [
+          {
+            "img": "/assets/img/white-tara-lobby.jpg",
+            "alt": "The lobby and reception, with a statue of White Tara beside a timber pillar"
+          },
+          {
+            "img": "/assets/img/white-tara-deluxe-room.jpg",
+            "alt": "A deluxe room with a king bed in warm evening light"
+          },
+          {
+            "img": "/assets/img/white-tara-suite-lounge.jpg",
+            "alt": "A lounge with green sofas and soft ceiling light"
+          },
+          {
+            "img": "/assets/img/white-tara-restaurant.jpg",
+            "alt": "The all-day restaurant with laid tables and lit carved screens"
+          },
+          {
+            "img": "/assets/img/white-tara-twin-room.jpg",
+            "alt": "A twin room with wooden floors and two made beds"
+          },
+          {
+            "img": "/assets/img/white-tara-conference-hall.jpg",
+            "alt": "The conference hall, with long timber tables and microphones for every seat"
+          },
+          {
+            "img": "/assets/img/white-tara-bar.jpg",
+            "alt": "The bar, with red stools and backlit shelves"
+          }
+        ],
+        "facts": [
+          {
+            "label": "Rooms",
+            "value": "4 suites · 9 deluxe · 12 standard · family apartment"
+          },
+          {
+            "label": "Dining",
+            "value": "All-day multi-cuisine restaurant for 60, river and mountain views"
+          },
+          {
+            "label": "Meetings",
+            "value": "Conference hall for groups and events"
+          },
+          {
+            "label": "Wellness",
+            "value": "Spa and fitness"
+          },
+          {
+            "label": "Comforts",
+            "value": "Wi-Fi in every room, in-room dining, laundry, parking"
+          }
+        ]
+      },
+      {
+        "name": "The Residencia",
+        "place": "Thimphu",
+        "stars": 0,
+        "website": "",
+        "text": "",
+        "img": "",
+        "alt": "",
+        "gallery": [],
+        "facts": []
+      }
+    ]
+  },
   "guide": {
     "word1": "traveller's",
     "word2": "hub.",
