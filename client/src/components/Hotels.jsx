@@ -46,7 +46,6 @@ function Strip({ name, photos, onOpen }) {
   return (
     <div className="stay__strip">
       <div className="stay__strip-head">
-        <p className="stay__strip-hint">{photos.length} photos · drag or swipe, press to enlarge</p>
         <div className="rail-ctrl">
           <button type="button" className="rail-btn rail-btn--light" ref={rail.btn(0)} onClick={() => rail.move(-1)} aria-label={`Previous photos of ${name}`}>←</button>
           <button type="button" className="rail-btn rail-btn--light" ref={rail.btn(1)} onClick={() => rail.move(1)} aria-label={`More photos of ${name}`}>→</button>

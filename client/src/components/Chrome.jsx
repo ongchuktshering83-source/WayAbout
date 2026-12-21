@@ -1,5 +1,5 @@
 /* Loader, page-transition curtain, header, menu overlay and side tools. */
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
 import SiteLink from './SiteLink.jsx';
@@ -70,64 +70,130 @@ export function Header() {
   );
 }
 
-const MENU = [
-  ['/#top', 'Home', 'punakha-riverside'],
-  ['/#about', 'About us', 'prayer-wheels'],
-  ['/#experiences', 'Experiences', 'temple-altar'],
-  ['/#journeys', 'Signature journeys', 'misty-dzong'],
-  ['/#farmstay', 'Tsirang farmstay', 'golden-terraces'],
-  ['/#partners', 'For partners', 'palace-archery'],
-  ['/#guide', "Traveller's guide", 'artisan-craft'],
-  ['/#plan', 'Plan your journey', 'snow-peak'],
-  ['/#contact', 'Contact', 'thimphu-valley'],
-  ['/dashboard', 'My bookings', 'prayer-wheels']
+/* The menu: the main chapters of the home page as large links, then the
+   smaller sections in three short groups. Hovering any link swaps the photo
+   and its caption. Links to sections that are switched off in the admin
+   (contact, hotels, guides) are left out. */
+const MENU_MAIN = [
+  ['/#top', 'Home', 'punakha-riverside', 'Where the journey begins'],
+  ['/#about', 'About us', 'prayer-wheels', 'A Bhutanese team, rooted in Thimphu'],
+  ['/#experiences', 'Experiences', 'temple-altar', 'Festivals, crafts, treks and quiet places'],
+  ['/#journeys', 'Signature journeys', 'misty-dzong', 'Our routes across the kingdom'],
+  ['/#farmstay', 'Tsirang farmstay', 'golden-terraces', 'Village life in the warm south'],
+  ['/#plan', 'Plan your journey', 'snow-peak', 'Shape your own trip, step by step']
+];
+const MENU_GROUPS = [
+  ['For partners', [
+    ['/#partners', 'Partnerships', 'palace-archery', 'Agencies, tour operators and white-label'],
+    ['/#hotels', 'Our hotels', 'residencia-exterior', 'Hotel White Tara and The Residencia', 'hotels']
+  ]],
+  ['Before you go', [
+    ['/#guide', "Traveller's guide", 'artisan-craft', 'What to know before you fly'],
+    ['/#sdf', 'SDF & visas', 'paro-airport-valley', 'Fees, permits and paperwork'],
+    ['/#team', 'Our guides', 'thimphu-kira-weaving', 'The people who travel with you', 'team']
+  ]],
+  ['Get in touch', [
+    ['/#contact', 'Contact', 'thimphu-valley', 'Write or call us in Thimphu', 'contact'],
+    ['/dashboard', 'My bookings', 'jomolhari-peak', 'Your trips, documents and invoices']
+  ]]
 ];
 
 /* the home page's Contact section can be switched off in the admin (Home page → 12. Contact) */
 const useContactShown = () => !!useData().home?.contact?.show;
 
+const QUOTE = '“Harmony is found not in accumulating more, but in nurturing a beautiful, quiet life.”';
+const pic = name => `/assets/img/${name}.jpg`;
+
 export function Menu() {
-  const { menuOpen } = useSite();
-  const { pathname } = useLocation();
-  const page = pageOf(pathname);
-  const [img, setImg] = useState(`/assets/img/${MENU[0][2]}.jpg`);
+  const { menuOpen, page } = useSite();
+  const home = useData().home || {};
+  const [img, setImg] = useState(pic(MENU_MAIN[0][2]));
   const [fade, setFade] = useState(false);
+  const [cap, setCap] = useState(null);
   const timer = useRef(null);
 
-  const hover = src => {
+  // which optional sections are on
+  const on = {
+    contact: !!home.contact?.show,
+    hotels: !!home.hotels?.show && (home.hotels.items || []).some(h => h.name),
+    team: !!home.about?.team?.show && (home.about.team.members || []).length > 0
+  };
+  const groups = MENU_GROUPS
+    .map(([title, links]) => [title, links.filter(l => !l[4] || on[l[4]])])
+    .filter(([, links]) => links.length);
+
+  const hover = (src, caption) => {
+    setCap(caption);
     if (src === img) return;
     setFade(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => { setImg(src); setFade(false); }, 220);
   };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => { if (!menuOpen) setCap(null); }, [menuOpen]);
+
   const current = to => (page === 'home' && to === '/#top') || (page === 'tour' && to === '/#journeys');
-  const showContact = useContactShown();
-  const links = MENU.filter(([to]) => to !== '/#contact' || showContact);
+  const href = to => (page === 'home' || to !== '/#top' ? to : '/');
+  const tab = menuOpen ? undefined : -1;
 
   return (
     <nav className="menu" id="menu" aria-hidden={!menuOpen}>
       <div className="menu__media">
         <img src={img} alt="" style={{ opacity: fade ? 0 : 1 }} />
-        <p className="menu__quote">“Harmony is found not in accumulating more, but in nurturing a beautiful, quiet life.”</p>
+        <div className={`menu__cap${cap ? ' is-on' : ''}`} aria-hidden="true">
+          {cap && (
+            <div key={cap.label}>
+              <p className="menu__cap-k">{cap.kicker}</p>
+              <p className="menu__cap-t">{cap.label}</p>
+              <p className="menu__cap-s">{cap.tag}</p>
+            </div>
+          )}
+        </div>
+        <p className={`menu__quote${cap ? ' is-off' : ''}`}>{QUOTE}</p>
       </div>
-      <div className="menu__inner">
-        <ol className="menu__links">
-          {links.map(([to, label, pic], i) => (
-            <li key={to}>
-              <SiteLink
-                to={page === 'home' || to !== '/#top' ? to : '/'} label={label}
-                className={current(to) ? 'is-current' : undefined}
-                onMouseEnter={() => hover(`/assets/img/${pic}.jpg`)}
-                tabIndex={menuOpen ? undefined : -1}
-              >
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>{label}
-              </SiteLink>
-            </li>
-          ))}
-        </ol>
-        <div className="menu__foot">
-          <p>Thimphu<br />Kingdom of Bhutan</p>
-          <p className="menu__greet">Kuzu Zangpo La</p>
+
+      <div className="menu__inner" data-lenis-prevent="">
+        <div className="menu__body">
+          <ol className="menu__links">
+            {MENU_MAIN.map(([to, label, p, tag], i) => {
+              const n = String(i + 1).padStart(2, '0');
+              return (
+                <li key={to}>
+                  <SiteLink to={href(to)} label={label} className={current(to) ? 'is-current' : undefined}
+                    onMouseEnter={() => hover(pic(p), { kicker: `Chapter ${n}`, label, tag })}
+                    onFocus={() => hover(pic(p), { kicker: `Chapter ${n}`, label, tag })}
+                    style={{ transitionDelay: menuOpen ? `${0.22 + i * 0.05}s` : '0s' }} tabIndex={tab}>
+                    <span className="num">{n}</span><span className="menu__label">{label}</span>
+                    <span className="menu__arrow" aria-hidden="true">↗</span>
+                  </SiteLink>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="menu__groups">
+            {groups.map(([title, links], g) => (
+              <div className="menu__group" key={title} style={{ transitionDelay: menuOpen ? `${0.55 + g * 0.08}s` : '0s' }}>
+                <p className="menu__group-t">{title}</p>
+                <ul>
+                  {links.map(([to, label, p, tag]) => (
+                    <li key={to}>
+                      <SiteLink to={to} label={label} tabIndex={tab}
+                        onMouseEnter={() => hover(pic(p), { kicker: title, label, tag })}
+                        onFocus={() => hover(pic(p), { kicker: title, label, tag })}>
+                        {label}
+                      </SiteLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="menu__foot">
+            <p>Thimphu<br />Kingdom of Bhutan</p>
+            <p className="menu__greet">Kuzu Zangpo La</p>
+          </div>
         </div>
       </div>
     </nav>

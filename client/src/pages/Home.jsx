@@ -121,7 +121,7 @@ const initials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0
 
 function Team({ t }) {
   return (
-    <div className="team">
+    <div className="team" id="team">
       <div className="team__head">
         {t.eyebrow && <p className="eyebrow reveal">{t.eyebrow}</p>}
         {t.title && <h3 className="team__title reveal"><Inline text={t.title} /></h3>}

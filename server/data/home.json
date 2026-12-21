@@ -273,32 +273,52 @@
         "alt": "Hotel White Tara, a white building with traditional Bhutanese window frames, under a cloudy sky",
         "gallery": [
           {
-            "img": "/assets/img/white-tara-lobby.jpg",
-            "alt": "The lobby and reception, with a statue of White Tara beside a timber pillar"
+            "img": "/assets/img/white-tara-chilli-dish.jpg",
+            "alt": "A plate of chilli chicken with peppers and sesame in the restaurant"
           },
           {
-            "img": "/assets/img/white-tara-deluxe-room.jpg",
-            "alt": "A deluxe room with a king bed in warm evening light"
+            "img": "/assets/img/white-tara-salad.jpg",
+            "alt": "A fresh green salad served on a handwoven Bhutanese table runner"
           },
           {
-            "img": "/assets/img/white-tara-suite-lounge.jpg",
-            "alt": "A lounge with green sofas and soft ceiling light"
+            "img": "/assets/img/white-tara-room-window.jpg",
+            "alt": "A guest in Bhutanese dress looks out over the green valley from a room with a king bed"
+          },
+          {
+            "img": "/assets/img/white-tara-room-view.jpg",
+            "alt": "A king room with a wall of windows onto the forested valley"
           },
           {
             "img": "/assets/img/white-tara-restaurant.jpg",
-            "alt": "The all-day restaurant with laid tables and lit carved screens"
+            "alt": "The restaurant, with gold lattice pillars and tables laid with red napkins"
           },
           {
-            "img": "/assets/img/white-tara-twin-room.jpg",
-            "alt": "A twin room with wooden floors and two made beds"
+            "img": "/assets/img/white-tara-room-rose.jpg",
+            "alt": "A king room with a red rose, a Bhutanese rug and a valley view"
           },
           {
-            "img": "/assets/img/white-tara-conference-hall.jpg",
-            "alt": "The conference hall, with long timber tables and microphones for every seat"
+            "img": "/assets/img/white-tara-conference-room.jpg",
+            "alt": "The conference room, set with a U-shaped table and a projector screen"
           },
           {
-            "img": "/assets/img/white-tara-bar.jpg",
-            "alt": "The bar, with red stools and backlit shelves"
+            "img": "/assets/img/white-tara-room-desk.jpg",
+            "alt": "A king room with a writing desk, kettle and a painting of Paro Taktsang"
+          },
+          {
+            "img": "/assets/img/white-tara-dining-room.jpg",
+            "alt": "The dining room in afternoon light, with views of Thimphu through tall windows"
+          },
+          {
+            "img": "/assets/img/white-tara-room-evening.jpg",
+            "alt": "A room in warm evening light, with sheer curtains and a balcony"
+          },
+          {
+            "img": "/assets/img/white-tara-long-table.jpg",
+            "alt": "A long table laid for a group in the restaurant"
+          },
+          {
+            "img": "/assets/img/white-tara-room-rug.jpg",
+            "alt": "A king room with a traditional Bhutanese rug at the foot of the bed"
           }
         ],
         "facts": [
@@ -326,13 +346,54 @@
       },
       {
         "name": "The Residencia",
-        "place": "Thimphu",
-        "stars": 0,
-        "website": "",
-        "text": "",
-        "img": "",
-        "alt": "",
-        "gallery": [],
+        "place": "Serbithang, Thimphu",
+        "stars": 4,
+        "website": "https://theresidencia.bt",
+        "text": "A four-star hotel in Serbithang, on the road to Royal Thimphu College, built in the traditional Bhutanese style around a walled garden.",
+        "img": "/assets/img/residencia-exterior.jpg",
+        "alt": "The Residencia at dusk, a traditional Bhutanese house with lit windows above a walled garden",
+        "gallery": [
+          {
+            "img": "/assets/img/residencia-window-view.jpg",
+            "alt": "A tea tray by a timber window looking onto forested hills"
+          },
+          {
+            "img": "/assets/img/residencia-dining-table.jpg",
+            "alt": "A table for four under painted Bhutanese cornices"
+          },
+          {
+            "img": "/assets/img/residencia-reception.jpg",
+            "alt": "The reception and lounge, with a curved wall of windows"
+          },
+          {
+            "img": "/assets/img/residencia-twin-room.jpg",
+            "alt": "A twin room with wooden floors and a carved lattice screen"
+          },
+          {
+            "img": "/assets/img/residencia-garden-dining.jpg",
+            "alt": "The timber dining veranda beside the lawn and garden"
+          },
+          {
+            "img": "/assets/img/residencia-room.jpg",
+            "alt": "A room with a lattice screen opening onto a sitting area"
+          },
+          {
+            "img": "/assets/img/residencia-dining-room.jpg",
+            "alt": "The dining room, with a small bar and a carved buffet counter"
+          },
+          {
+            "img": "/assets/img/residencia-restaurant.jpg",
+            "alt": "The wood-panelled restaurant with tables laid for dinner"
+          },
+          {
+            "img": "/assets/img/residencia-balcony-view.jpg",
+            "alt": "The view from a balcony over shingled roofs to the valley"
+          },
+          {
+            "img": "/assets/img/residencia-bathroom.jpg",
+            "alt": "A bathroom with a bathtub, glass shower screen and timber vanity"
+          }
+        ],
         "facts": []
       }
     ]
