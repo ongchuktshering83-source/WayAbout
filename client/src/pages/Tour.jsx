@@ -3,7 +3,7 @@
    Hero, gallery rail, day-by-day accordion with route photos,
    farmstay extras and the estimate panel.
    ========================================================= */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
 import { useData, useTitle } from '../site/DataContext.jsx';
@@ -110,6 +110,50 @@ function Estimate({ j, e, rates }) {
   );
 }
 
+/* A soft blurred strip behind each line of the hero text, so the words read on
+   any photo while the photo itself stays sharp. Lines are measured, because
+   where the title wraps depends on the screen. */
+function WordBlur({ contentRef }) {
+  const [lines, setLines] = useState([]);
+  useLayoutEffect(() => {
+    const box = contentRef.current;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      const out = [];
+      [...box.children].forEach(el => {
+        const own = el.getBoundingClientRect();
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rows = [];
+        [...range.getClientRects()].filter(r => r.width > 1).forEach(r => {
+          const mid = (r.top + r.bottom) / 2, row = rows.find(x => Math.abs(x.mid - mid) < size * 0.4);
+          if (row) { row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right); }
+          else rows.push({ mid, left: r.left, right: r.right });
+        });
+        // the title's lines sit close together; small text needs a little more room
+        const title = el.tagName === 'H1';
+        const half = title ? size * 0.46 : size * 0.8, fy = title ? 12 : 8, fx = title ? 22 : 16;
+        rows.forEach(r => out.push({
+          // relative to the element, so the fade-in movement does not matter
+          left: box.offsetLeft + el.offsetLeft + r.left - own.left - fx,
+          top: box.offsetTop + el.offsetTop + r.mid - own.top - half - fy,
+          width: r.right - r.left + fx * 2, height: (half + fy) * 2, '--fx': `${fx * 1.5}px`, '--fy': `${fy * 2}px`
+        }));
+      });
+      setLines(out);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    ro.observe(box.parentElement);
+    return () => { alive = false; ro.disconnect(); };
+  }, [contentRef]);
+  return lines.map((style, i) => <span key={i} className="thero__blur" style={style} aria-hidden="true" />);
+}
+
 function Journey({ j, next }) {
   const { finishLoad, setHeaderTop, scrollToEl } = useSite();
   const { places, tour: T = {}, site = {} } = useData();
@@ -120,6 +164,7 @@ function Journey({ j, next }) {
   const rootRef = useRef(null);
   const heroRef = useRef(null);
   const heroImgRef = useRef(null);
+  const heroTextRef = useRef(null);
   const dayRefs = useRef([]);
 
   /* route data */
@@ -183,12 +228,14 @@ function Journey({ j, next }) {
     <main id="top" ref={rootRef}>
       <section className="thero" data-theme="dark" ref={heroRef}>
         <div className="thero__media"><img src={j.img} alt="" id="tHeroImg" ref={heroImgRef} /></div>
-        <div className="thero__content">
+        <div className="thero__content" ref={heroTextRef}>
           <SiteLink to="/#journeys" back label="Signature journeys" className="thero__back">{H.back}</SiteLink>
           <p className="eyebrow eyebrow--light">{j.themeLabel} · {j.duration}</p>
           <h1>{j.title}</h1>
           <p className="thero__concept">{j.concept}</p>
         </div>
+        {/* after the text: it measures it */}
+        <WordBlur contentRef={heroTextRef} />
         <span className="thero__cue">{H.cue}</span>
       </section>
 

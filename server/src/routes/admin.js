@@ -89,7 +89,7 @@ router.delete('/subscribers/:id', async (req, res, next) => {
 });
 
 /* ---------------- company settings ---------------- */
-const SETTING_FIELDS = ['brandName', 'legalName', 'licenceNumber', 'registrationNumber', 'address', 'email', 'phone',
+const SETTING_FIELDS = ['brandName', 'legalName', 'licenceNumber', 'registrationNumber', 'address', 'mapUrl', 'email', 'phone',
   'privacyEmail', 'governingLaw', 'retention', 'refundTiming', 'companyCancellation', 'policiesUpdated'];
 
 router.get('/settings', async (req, res, next) => {
@@ -104,6 +104,7 @@ router.put('/settings', async (req, res, next) => {
     if (str(b.email) && !email.test(str(b.email))) errors.email = 'Not a valid email address';
     // one or more addresses, separated by commas
     if (str(b.privacyEmail) && !str(b.privacyEmail).split(/[,;]\s*/).filter(Boolean).every(a => email.test(a.trim()))) errors.privacyEmail = 'Use valid email addresses, separated by commas';
+    if (str(b.mapUrl) && !/^https:\/\/\S+$/i.test(str(b.mapUrl))) errors.mapUrl = 'Paste the full link, starting with https://';
     if (str(b.policiesUpdated) && !/^\d{4}-\d{2}-\d{2}$/.test(str(b.policiesUpdated))) errors.policiesUpdated = 'Use YYYY-MM-DD';
     if (Object.keys(errors).length) return res.status(400).json({ error: 'Please fix the highlighted fields', fields: errors });
 

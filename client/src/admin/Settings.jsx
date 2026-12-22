@@ -7,6 +7,7 @@ const FIELDS = [
     ['licenceNumber', 'Tour operator licence number', 'Issued by the Department of Tourism'],
     ['registrationNumber', 'GST number', 'Shown as "GST No." in the footer and on policy pages. Optional'],
     ['address', 'Business address'],
+    ['mapUrl', 'Google Maps link', 'Opens when a visitor clicks “Open in Maps”. In Google Maps, find your office, press Share, then Copy link'],
     ['email', 'Contact email'],
     ['phone', 'Phone / WhatsApp', 'International format. For more than one number put " / " between them, e.g. +975 17791313 / +975 17112601']
   ]],

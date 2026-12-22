@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { adminApi } from './api.js';
 import { MediaField } from './Media.jsx';
+import { useUnsaved } from './useUnsaved.js';
 
 const PREVIEW = { home: '/', tour: null, site: '/' };
 
@@ -61,17 +62,23 @@ function Leaf({ node, value, onChange, ctx }) {
   }
 }
 
+const numbered = (node, i) => `${node.itemLabel || 'Item'} ${i + 1}`;
 function itemTitle(node, item, i) {
-  const base = `${node.itemLabel || 'Item'} ${i + 1}`;
-  const t = node.titleKey && item && item[node.titleKey];
-  return t ? `${base}: ${t}` : base;
+  const base = numbered(node, i);
+  const t = item && (item[node.titleKey] || item.name || item.role || item.label);
+  return t || base;
 }
 
 function ListField({ node, value, onChange, ctx }) {
   const list = Array.isArray(value) ? value : [];
+  const [openItem, setOpenItem] = useState(-1);   // items show as one line until opened
   const set = (i, v) => onChange(list.map((x, n) => (n === i ? v : x)));
-  const move = (i, d) => { const n = list.slice(); [n[i], n[i + d]] = [n[i + d], n[i]]; onChange(n); };
-  const remove = i => onChange(list.filter((_, n) => n !== i));
+  const move = (i, d) => { const n = list.slice(); [n[i], n[i + d]] = [n[i + d], n[i]]; onChange(n); setOpenItem(o => (o === i ? i + d : o === i + d ? i : o)); };
+  const remove = i => {
+    if (node.item.type === 'group' && !node.item.inline && !window.confirm(`Remove “${itemTitle(node, list[i], i)}”?`)) return;
+    onChange(list.filter((_, n) => n !== i));
+    setOpenItem(-1);
+  };
   const simple = node.item.type !== 'group';
 
   return (
@@ -98,14 +105,29 @@ function ListField({ node, value, onChange, ctx }) {
             );
           }
           return (
-            <li key={i}>
-              <div className="adm-days__head"><strong>{node.item.inline ? `${i + 1}` : itemTitle(node, item, i)}</strong>{tools}</div>
-              <Fields node={node.item} value={item} onChange={v => set(i, v)} ctx={ctx} />
+            <li key={i} className={!node.item.inline && openItem === i ? 'is-open' : ''}>
+              <div className="adm-days__head">
+                {node.item.inline ? <strong>{i + 1}</strong> : (
+                  <button type="button" className="adm-fold" aria-expanded={openItem === i} onClick={() => setOpenItem(openItem === i ? -1 : i)}>
+                    {(item?.img || item?.photo) && <img src={item.img || item.photo} alt="" loading="lazy" />}
+                    <span>
+                      {itemTitle(node, item, i) !== numbered(node, i) && <small>{numbered(node, i)}</small>}
+                      <b>{itemTitle(node, item, i)}</b>
+                    </span>
+                    <i>{openItem === i ? 'Close' : 'Edit'}</i>
+                  </button>
+                )}
+                {tools}
+              </div>
+              {(node.item.inline || openItem === i) && <Fields node={node.item} value={item} onChange={v => set(i, v)} ctx={ctx} />}
+              {!node.item.inline && openItem === i && (
+                <div className="adm-list__done"><button type="button" className="adm-btn" onClick={() => setOpenItem(-1)}>Close {itemTitle(node, item, i).length <= 32 ? itemTitle(node, item, i) : numbered(node, i).toLowerCase()}</button></div>
+              )}
             </li>
           );
         })}
       </ol>
-      <div><button type="button" className="adm-btn" onClick={() => onChange([...list, emptyOf(node.item)])}>{node.add || 'Add'}</button></div>
+      <div><button type="button" className="adm-btn" onClick={() => { onChange([...list, emptyOf(node.item)]); setOpenItem(list.length); }}>{node.add || 'Add'}</button></div>
     </div>
   );
 }
@@ -134,7 +156,8 @@ function Fields({ node, value, onChange, ctx }) {
   );
 }
 
-export default function ContentEditor({ contentKey }) {
+/* `part` shows just one part of a page, e.g. ['about', 'team'], under its own title */
+export default function ContentEditor({ contentKey, part, title, intro }) {
   const [data, setData] = useState(null);
   const [value, setValue] = useState(null);
   const [saved, setSaved] = useState('');
@@ -150,17 +173,19 @@ export default function ContentEditor({ contentKey }) {
   }, [contentKey]);
 
   const dirty = value != null && JSON.stringify(value) !== saved;
-  useEffect(() => {
-    if (!dirty) return undefined;
-    const warn = e => { e.preventDefault(); e.returnValue = ''; };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  useUnsaved(dirty);
 
   const ctx = useMemo(() => ({ journeys }), [journeys]);
   if (!data || !value) return <p className="adm-empty">{msg || 'Loading…'}</p>;
 
-  const sections = Object.entries(data.schema.fields);
+  const sections = part ? [] : Object.entries(data.schema.fields);
+  // the hotels or people themselves come first, the section's own wording after them
+  const partFields = part && Object.entries(part.reduce((n, k) => n.fields[k], data.schema).fields);
+  const main = ([k]) => ['items', 'members'].includes(k);
+  const asNode = list => ({ type: 'group', columns: 2, fields: Object.fromEntries(list) });
+  const cards = part && [partFields.filter(main), partFields.filter(x => !main(x))].filter(c => c.length);
+  const partValue = part && part.reduce((v, k) => v?.[k], value);
+  const setIn = (obj, [k, ...rest], v) => ({ ...obj, [k]: rest.length ? setIn(obj?.[k], rest, v) : v });
   const toggle = k => setOpen(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const allOpen = open.size === sections.length;
 
@@ -178,8 +203,8 @@ export default function ContentEditor({ contentKey }) {
     <form onSubmit={save}>
       <header className="adm-head adm-head--row">
         <div>
-          <h1>{data.title}</h1>
-          <p>{data.intro}</p>
+          <h1>{title || data.title}</h1>
+          <p>{intro || data.intro}</p>
         </div>
         <span className="adm-head__btns">
           {sections.length > 1 && <button type="button" className="adm-btn" onClick={() => setOpen(allOpen ? new Set() : new Set(sections.map(([k]) => k)))}>{allOpen ? 'Close all' : 'Open all'}</button>}
@@ -195,6 +220,12 @@ export default function ContentEditor({ contentKey }) {
           <li>Leave a field empty to hide it on the website.</li>
         </ul>
       </details>
+      {part && cards.map((list, n) => (
+        <section className="adm-card adm-form" key={n}>
+          {n > 0 && <h2>Text around this section</h2>}
+          <Fields node={asNode(list)} value={partValue} onChange={v => setValue(x => setIn(x, part, v))} ctx={ctx} />
+        </section>
+      ))}
       {sections.map(([k, f]) => (
         <section className={`adm-card adm-form adm-section${open.has(k) ? ' is-open' : ''}`} key={k}>
           <button type="button" className="adm-section__head" onClick={() => toggle(k)} aria-expanded={open.has(k)}>

@@ -21,8 +21,10 @@
       "/assets/img/taktsang-cliff-sunlight.jpg",
       "/assets/img/drukair-paro-airport.jpg"
     ],
+    "metaDescription": "",
     "baseUsd": null,
     "baseInr": null,
+    "liveExchange": false,
     "published": true,
     "order": 1,
     "tiers": [
@@ -84,9 +86,7 @@
         "Private transfer to Paro International Airport.",
         "paro"
       ]
-    ],
-    "metaDescription": "",
-    "liveExchange": false
+    ]
   },
   {
     "slug": "valleys-of-the-thunder-dragon",
@@ -113,8 +113,10 @@
       "/assets/img/taktsang-cliff-sunlight.jpg",
       "/assets/img/drukair-paro-airport.jpg"
     ],
+    "metaDescription": "",
     "baseUsd": null,
     "baseInr": null,
+    "liveExchange": false,
     "published": true,
     "order": 2,
     "tiers": [
@@ -191,9 +193,7 @@
         "Morning transfer for your onward international flight.",
         "paro"
       ]
-    ],
-    "metaDescription": "",
-    "liveExchange": false
+    ]
   },
   {
     "slug": "kingdom-from-the-clouds",

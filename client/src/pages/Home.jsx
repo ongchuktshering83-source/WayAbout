@@ -8,7 +8,7 @@ import { useLocation } from 'react-router-dom';
 import { useSite } from '../site/SiteContext.jsx';
 import { useData } from '../site/DataContext.jsx';
 import { usePage, useReveals } from '../hooks/usePage.js';
-import { clamp, ease, money, plural, sdf, toInt } from '../lib/util.js';
+import { clamp, ease, money, plural, sdf, toInt, mapLink } from '../lib/util.js';
 import { api } from '../lib/api.js';
 import SiteLink from '../components/SiteLink.jsx';
 import RailSection from '../components/RailSection.jsx';
@@ -401,7 +401,7 @@ function Contact({ c, s }) {
   const phones = String(s.phone || '').split('/').map(x => x.trim()).filter(Boolean);
   const wa = String(c.whatsapp || '').replace(/\D/g, '');
   const ext = { target: '_blank', rel: 'noopener noreferrer' };
-  const map = s.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`;
+  const map = mapLink(s);
 
   return (
     <section className="contact" id="contact" aria-labelledby="contactTitle">

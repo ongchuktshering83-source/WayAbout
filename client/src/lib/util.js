@@ -15,6 +15,10 @@ export const sdf = ({ nights, adults, kids, intl }, rates = SDF_DEFAULTS) => {
 };
 export const money = (n, intl) => `${intl ? 'USD' : 'INR'} ${Math.round(n).toLocaleString('en-US')}`;
 
+/* where "Open in Maps" goes: the link saved under Contact & company, or a
+   search for the address when there is none */
+export const mapLink = s => s?.mapUrl || (s?.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}` : '');
+
 export const toInt = v => Math.max(0, parseInt(v, 10) || 0);
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 

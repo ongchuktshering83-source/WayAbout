@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { adminApi } from './api.js';
-import { UploadButton } from './Media.jsx';
+import { MediaPicker } from './Media.jsx';
+import { useUnsaved } from './useUnsaved.js';
 
 const THEMES = [['wellness', 'Wellness'], ['cultural', 'Cultural'], ['festival', 'Festivals'], ['adventure', 'Adventure'], ['agricultural', 'Agricultural']];
 
@@ -203,53 +204,123 @@ function Field({ label, hint, error, children, wide, group }) {
   );
 }
 
+/* ---------- photos: only the ones this journey uses ---------- */
+function Photos({ j, setJ, errors }) {
+  const [picking, setPicking] = useState('');   // '' | cover | gallery
+  const [alts, setAlts] = useState({});
+  useEffect(() => { adminApi.media().then(all => setAlts(Object.fromEntries(all.map(m => [m.src, m.alt])))).catch(() => {}); }, []);
+  const nameOf = src => alts[src] || src.split('/').pop();
+  const setGallery = gallery => setJ(x => ({ ...x, gallery }));
+  const days = j.days.length, n = j.gallery.length;
+
+  return (
+    <>
+      <section className="adm-card adm-form">
+        <h2>Cover photo</h2>
+        <p className="adm-note">The big photo at the top of the journey page, and on its card on the home page.</p>
+        {errors.img && <p className="adm-error">{errors.img}</p>}
+        <div className="adm-cover">
+          {j.img ? <img src={j.img} alt={nameOf(j.img)} /> : <span className="adm-cover__none">No cover photo yet</span>}
+          <button type="button" className="adm-btn adm-btn--primary" onClick={() => setPicking('cover')}>{j.img ? 'Change cover' : 'Choose a cover'}</button>
+        </div>
+      </section>
+
+      <section className="adm-card adm-form">
+        <div className="adm-head--row adm-section-title">
+          <h2>Photos for each day</h2>
+          <button type="button" className="adm-btn adm-btn--primary" onClick={() => setPicking('gallery')}>+ Add photos</button>
+        </div>
+        <p className="adm-note">The first photo goes with Day 1, the second with Day 2, and so on. Use the arrows to change the order.
+          {n > 0 && n < days && ` This journey has ${days} days and ${n} photos, so the photos start again from Day ${n + 1}.`}</p>
+        {errors.gallery && <p className="adm-error">{errors.gallery}</p>}
+        {n === 0 ? <p className="adm-note adm-note--empty">No photos yet.</p> : (
+          <ol className="adm-shots">
+            {j.gallery.map((src, i) => (
+              <li key={src}>
+                <span className="adm-shots__day">{i < days ? `Day ${i + 1}` : 'Extra'}</span>
+                <img src={src} alt={nameOf(src)} loading="lazy" />
+                <small title={nameOf(src)}>{nameOf(src)}</small>
+                <span className="adm-shots__tools">
+                  <button type="button" className="adm-icon" onClick={() => setGallery(swap(j.gallery, i, -1))} disabled={i === 0} aria-label={`Move photo ${i + 1} earlier`}>←</button>
+                  <button type="button" className="adm-icon" onClick={() => setGallery(swap(j.gallery, i, 1))} disabled={i === n - 1} aria-label={`Move photo ${i + 1} later`}>→</button>
+                  <button type="button" className="adm-link adm-link--danger" onClick={() => setGallery(j.gallery.filter(g => g !== src))}>Remove</button>
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      {picking === 'cover' && (
+        <MediaPicker type="image" group="travel" title="Choose the cover photo" value={j.img}
+          onPick={src => { setJ(x => ({ ...x, img: src })); setPicking(''); }} onClose={() => setPicking('')} />
+      )}
+      {picking === 'gallery' && (
+        <MediaPicker type="image" group="travel" title="Add photos" taken={j.gallery} max={12 - n}
+          onPickMany={list => { setGallery([...j.gallery, ...list]); setPicking(''); }} onClose={() => setPicking('')} />
+      )}
+    </>
+  );
+}
+
+/* the steps of the editor, and which fields (as named by the server) are on each */
+const STEPS = [
+  ['basics', 'Basics', ['title', 'slug', 'themeLabel', 'theme', 'duration', 'nights', 'concept', 'stay']],
+  ['photos', 'Photos', ['img', 'gallery']],
+  ['days', 'Day by day', ['days', 'start']],
+  ['prices', 'Prices', ['price', 'tiers']],
+  ['extras', 'Extras', ['extras']]
+];
+
 export function JourneyEditor() {
   const { slug } = useParams();
   const isNew = !slug;
   const navigate = useNavigate();
   const [j, setJ] = useState(isNew ? EMPTY : null);
-  const [images, setImages] = useState([]);
+  const [saved, setSaved] = useState(isNew ? JSON.stringify(EMPTY) : '');
+  const [step, setStep] = useState('basics');
+  const [openDay, setOpenDay] = useState(isNew ? 0 : -1);
   const [places, setPlaces] = useState({});
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    adminApi.images().then(setImages).catch(() => {});
     adminApi.places().then(setPlaces).catch(() => {});
-    if (isNew) { setJ(EMPTY); return; }
+    if (isNew) { setJ(EMPTY); setSaved(JSON.stringify(EMPTY)); return; }
     adminApi.journeys().then(all => {
       const found = all.find(x => x.slug === slug);
       if (!found) { setMsg('Journey not found'); return; }
-      setJ(found);
+      setJ(found); setSaved(JSON.stringify(found));
     }).catch(err => setMsg(err.message));
   }, [slug, isNew]);
+
+  const dirty = !!j && JSON.stringify(j) !== saved;
+  useUnsaved(dirty);
 
   if (!j) return <p className="adm-empty">{msg || 'Loading…'}</p>;
 
   const set = (k, v) => setJ(x => ({ ...x, [k]: v }));
-  const addImage = m => { if (m.type === 'image') setImages(list => [m.src, ...list.filter(x => x !== m.src)]); };
   const setTier = (i, k, v) => set('tiers', j.tiers.map((t, n) => (n === i ? { ...t, [k]: v } : t)));
   const setDay = (i, n, v) => set('days', j.days.map((d, x) => (x === i ? d.map((c, y) => (y === n ? v : c)) : d)));
-  const moveDay = (i, dir) => {
-    const d = j.days.slice(); const k = i + dir;
-    if (k < 0 || k >= d.length) return;
-    [d[i], d[k]] = [d[k], d[i]];
-    set('days', d);
-  };
-  const toggleGallery = src => setJ(x => ({ ...x, gallery: x.gallery.includes(src) ? x.gallery.filter(g => g !== src) : [...x.gallery, src] }));
+  const moveDay = (i, dir) => { set('days', swap(j.days, i, dir)); setOpenDay(o => (o === i ? i + dir : o === i + dir ? i : o)); };
 
   const save = async e => {
     e.preventDefault();
     const body = tidyExtras(j);
-
     setBusy(true); setMsg(''); setErrors({});
     try {
-      const saved = isNew ? await adminApi.createJourney(body) : await adminApi.saveJourney(slug, body);
-      setMsg('Saved. The website shows the change on its next page load.');
-      if (isNew || saved.slug !== slug) navigate(`/admin/journeys/${saved.slug}`, { replace: true });
-      else setJ(saved);
-    } catch (err) { setErrors(err.fields || {}); setMsg(err.message); } finally { setBusy(false); }
+      const done = isNew ? await adminApi.createJourney(body) : await adminApi.saveJourney(slug, body);
+      setJ(done); setSaved(JSON.stringify(done));
+      setMsg('Saved. Reload the website to see the change.');
+      if (isNew || done.slug !== slug) navigate(`/admin/journeys/${done.slug}`, { replace: true });
+    } catch (err) {
+      const f = err.fields || {};
+      setErrors(f); setMsg(err.message);
+      // go to the first step that needs attention
+      const bad = STEPS.find(([, , keys]) => keys.some(k => f[k]));
+      if (bad && !bad[2].some(k => f[k] && STEPS.find(s => s[0] === step)[2].includes(k))) setStep(bad[0]);
+    } finally { setBusy(false); }
   };
 
   const remove = async () => {
@@ -257,170 +328,187 @@ export function JourneyEditor() {
     try { await adminApi.deleteJourney(slug); navigate('/admin/journeys'); } catch (err) { setMsg(err.message); }
   };
 
+  const at = STEPS.findIndex(s => s[0] === step);
+  const placeName = k => places[k]?.name || '';
+
   return (
-    <form onSubmit={save}>
+    <form onSubmit={save} noValidate>
       <header className="adm-head adm-head--row">
         <div>
-          <p className="adm-crumb"><Link to="/admin/journeys">Journeys</Link> /</p>
+          <p className="adm-crumb"><Link to="/admin/journeys">← All journeys</Link></p>
           <h1>{isNew ? 'New journey' : j.title}</h1>
         </div>
-        {!isNew && <a className="adm-btn" href={`/tour/${slug}`} target="_blank" rel="noreferrer">View on website ↗</a>}
+        <span className="adm-head__btns">
+          <label className="adm-switch adm-pubswitch">
+            <input type="checkbox" checked={j.published !== false} onChange={e => set('published', e.target.checked)} />
+            <span>Show on website</span>
+          </label>
+          {!isNew && <a className="adm-btn" href={`/tour/${slug}`} target="_blank" rel="noreferrer">View on website ↗</a>}
+        </span>
       </header>
 
-      <section className="adm-card adm-form adm-grid">
-        <h2>Basics</h2>
-        <Field label="Title" error={errors.title} wide>
-          <input value={j.title} onChange={e => { set('title', e.target.value); if (isNew) set('slug', slugify(e.target.value)); }} />
-        </Field>
-        <Field label="Web address" hint={`/tour/${j.slug || '…'}`} error={errors.slug}>
-          <input value={j.slug} onChange={e => set('slug', e.target.value)} />
-        </Field>
-        <Field label="Theme label" hint="Shown on cards, e.g. Wellness, Helicopter safari" error={errors.themeLabel}>
-          <input value={j.themeLabel} onChange={e => set('themeLabel', e.target.value)} />
-        </Field>
-        <div className={`adm-field${errors.theme ? ' is-invalid' : ''}`}>
-          Filter themes <small>Which filter buttons on the home page show this journey</small>
-          <div className="adm-checks">
-            {THEMES.map(([id, label]) => (
-              <label key={id}><input type="checkbox" checked={j.theme.includes(id)} onChange={e => set('theme', e.target.checked ? [...j.theme, id] : j.theme.filter(t => t !== id))} />{label}</label>
-            ))}
-          </div>
-          {errors.theme && <span className="adm-error">{errors.theme}</span>}
-        </div>
-        <Field label="Duration" hint="e.g. 6 Nights / 7 Days" error={errors.duration}>
-          <input value={j.duration} onChange={e => set('duration', e.target.value)} />
-        </Field>
-        <Field label="Nights" hint="Used to calculate the SDF" error={errors.nights}>
-          <input type="number" min="1" max="60" value={j.nights} onChange={e => set('nights', e.target.value)} />
-        </Field>
-        <Field label="Concept" hint="One sentence under the title" error={errors.concept} wide>
-          <textarea rows={2} value={j.concept} onChange={e => set('concept', e.target.value)} />
-        </Field>
-        <Field label="Introduction" hint="Optional longer paragraph; the concept is used if empty" wide>
-          <textarea rows={3} value={j.intro || ''} onChange={e => set('intro', e.target.value)} />
-        </Field>
-        <Field label="Search description" hint="What Google and link previews show for this journey (about 150 characters). The concept is used if empty." wide>
-          <textarea rows={2} maxLength={300} value={j.metaDescription || ''} onChange={e => set('metaDescription', e.target.value)} placeholder={j.concept} />
-          <small>{(j.metaDescription || '').length} / 160 recommended</small>
-        </Field>
-        <Field label="Stays" hint="e.g. Amankora (Paro / Thimphu) & Six Senses (Punakha)" error={errors.stay} wide>
-          <input value={j.stay} onChange={e => set('stay', e.target.value)} />
-        </Field>
-        <label className="adm-switch adm-field--wide">
-          <input type="checkbox" checked={j.published !== false} onChange={e => set('published', e.target.checked)} />
-          <span>Show on website</span>
-        </label>
-      </section>
+      <div className="adm-steps" role="tablist" aria-label="Parts of the journey">
+        {STEPS.map(([id, label, keys], i) => (
+          <button type="button" role="tab" key={id} aria-selected={step === id}
+            className={`${step === id ? 'is-on' : ''}${keys.some(k => errors[k]) ? ' is-invalid' : ''}`} onClick={() => setStep(id)}>
+            <span>{i + 1}</span>{label}
+          </button>
+        ))}
+      </div>
 
-      <section className="adm-card adm-form">
-        <div className="adm-head--row adm-section-title">
-          <h2>Photos</h2>
-          <UploadButton type="image" label="Upload new photos" onUploaded={addImage} />
-        </div>
-        <Field label="Cover photo" error={errors.img} group>
-          <div className="adm-pics">
-            {images.map(src => (
-              <button type="button" key={src} className={`adm-pic${j.img === src ? ' is-on' : ''}`} onClick={() => set('img', src)} aria-pressed={j.img === src} title={src.split('/').pop()}>
-                <img src={src} alt="" loading="lazy" />
-              </button>
-            ))}
+      {step === 'basics' && (
+        <section className="adm-card adm-form adm-grid">
+          <Field label="Name of the journey" error={errors.title} wide>
+            <input value={j.title} onChange={e => { set('title', e.target.value); if (isNew) set('slug', slugify(e.target.value)); }} />
+          </Field>
+          <Field label="Short sentence" hint="Shown under the name" error={errors.concept} wide>
+            <textarea rows={2} value={j.concept} onChange={e => set('concept', e.target.value)} />
+          </Field>
+          <Field label="Length" hint="As shown on the website, e.g. 6 Nights / 7 Days" error={errors.duration}>
+            <input value={j.duration} onChange={e => set('duration', e.target.value)} />
+          </Field>
+          <Field label="Number of nights" hint="Used to work out the government fee (SDF)" error={errors.nights}>
+            <input type="number" min="1" max="60" value={j.nights} onChange={e => set('nights', e.target.value)} />
+          </Field>
+          <Field label="Where guests stay" hint="e.g. Amankora (Paro / Thimphu) & Six Senses (Punakha)" error={errors.stay} wide>
+            <input value={j.stay} onChange={e => set('stay', e.target.value)} />
+          </Field>
+          <Field label="Type of trip" hint="Shown on the card, e.g. Wellness" error={errors.themeLabel}>
+            <input value={j.themeLabel} onChange={e => set('themeLabel', e.target.value)} />
+          </Field>
+          <div className={`adm-field${errors.theme ? ' is-invalid' : ''}`}>
+            Show under these filter buttons <small>On the home page</small>
+            <div className="adm-checks">
+              {THEMES.map(([id, label]) => (
+                <label key={id}><input type="checkbox" checked={j.theme.includes(id)} onChange={e => set('theme', e.target.checked ? [...j.theme, id] : j.theme.filter(t => t !== id))} />{label}</label>
+              ))}
+            </div>
+            {errors.theme && <span className="adm-error">{errors.theme}</span>}
           </div>
-        </Field>
-        <Field group label="Gallery" hint="Click to add or remove; the order you pick is the order on the page" error={errors.gallery}>
-          <div className="adm-pics">
-            {images.map(src => {
-              const n = j.gallery.indexOf(src);
+          <details className="adm-more adm-field--wide" open={errors.slug ? true : undefined}>
+            <summary>More options</summary>
+            <Field label="Longer introduction" hint="Optional. The short sentence is used if this is empty">
+              <textarea rows={3} value={j.intro || ''} onChange={e => set('intro', e.target.value)} />
+            </Field>
+            <Field label="Text for Google" hint="Optional, about 150 characters. The short sentence is used if this is empty">
+              <textarea rows={2} maxLength={300} value={j.metaDescription || ''} onChange={e => set('metaDescription', e.target.value)} placeholder={j.concept} />
+            </Field>
+            <Field label="Web address" hint={`/tour/${j.slug || '…'}${isNew ? '' : '. Changing it breaks links people already have'}`} error={errors.slug}>
+              <input value={j.slug} onChange={e => set('slug', e.target.value)} />
+            </Field>
+          </details>
+        </section>
+      )}
+
+      {step === 'photos' && <Photos j={j} setJ={setJ} errors={errors} />}
+
+      {step === 'days' && (
+        <section className="adm-card adm-form">
+          <h2>Day by day</h2>
+          <p className="adm-note">Click a day to change it.</p>
+          {errors.days && <p className="adm-error">{errors.days}</p>}
+          <ol className="adm-daylist">
+            {j.days.map((d, i) => {
+              const isOpen = openDay === i;
+              const photo = j.gallery.length ? j.gallery[i % j.gallery.length] : '';
               return (
-                <button type="button" key={src} className={`adm-pic${n >= 0 ? ' is-on' : ''}`} onClick={() => toggleGallery(src)} aria-pressed={n >= 0} title={src.split('/').pop()}>
-                  <img src={src} alt="" loading="lazy" />{n >= 0 && <span>{n + 1}</span>}
-                </button>
+                <li key={i} className={`${isOpen ? 'is-open' : ''}${errors.days && (!d[0] || !d[1]) ? ' is-invalid' : ''}`}>
+                  <div className="adm-daylist__head">
+                    <button type="button" className="adm-daylist__open" onClick={() => setOpenDay(isOpen ? -1 : i)} aria-expanded={isOpen}>
+                      {photo ? <img src={photo} alt="" loading="lazy" /> : <span className="adm-daylist__nophoto" />}
+                      <span><small>Day {i + 1}{placeName(d[2]) && ` · ${placeName(d[2])}`}</small><strong>{d[0] || 'No title yet'}</strong></span>
+                    </button>
+                    <span className="adm-list__tools">
+                      <button type="button" className="adm-icon" onClick={() => moveDay(i, -1)} disabled={i === 0} aria-label={`Move day ${i + 1} up`}>↑</button>
+                      <button type="button" className="adm-icon" onClick={() => moveDay(i, 1)} disabled={i === j.days.length - 1} aria-label={`Move day ${i + 1} down`}>↓</button>
+                    </span>
+                  </div>
+                  {isOpen && (
+                    <div className="adm-daylist__body adm-grid">
+                      <Field label="Title"><input value={d[0]} onChange={e => setDay(i, 0, e.target.value)} /></Field>
+                      <Field label="Place">
+                        <select value={d[2] || ''} onChange={e => setDay(i, 2, e.target.value)}>
+                          <option value="">No place</option>
+                          {Object.entries(places).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
+                        </select>
+                      </Field>
+                      <Field label="What happens" wide><textarea rows={4} value={d[1]} onChange={e => setDay(i, 1, e.target.value)} /></Field>
+                      <p className="adm-field--wide adm-daylist__foot">
+                        <button type="button" className="adm-link" onClick={() => setStep('photos')}>Change photos</button>
+                        <button type="button" className="adm-link adm-link--danger" disabled={j.days.length === 1}
+                          onClick={() => { if (window.confirm(`Remove Day ${i + 1}${d[0] ? `, “${d[0]}”` : ''}?`)) { set('days', j.days.filter((_, n) => n !== i)); setOpenDay(-1); } }}>Remove this day</button>
+                      </p>
+                    </div>
+                  )}
+                </li>
               );
             })}
+          </ol>
+          <button type="button" className="adm-btn" onClick={() => { set('days', [...j.days, ['', '', '']]); setOpenDay(j.days.length); }}>+ Add a day</button>
+          <details className="adm-more" open={errors.start ? true : undefined}>
+            <summary>More options</summary>
+            <Field label="Starting point" hint="The first stop on the route, before Day 1" error={errors.start}>
+              <select value={j.start || ''} onChange={e => set('start', e.target.value)}>
+                <option value="">Automatic ({j.slug === 'tsirang-pure-farmstay' ? 'Thimphu' : 'Paro'})</option>
+                {Object.entries(places).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
+              </select>
+            </Field>
+            <p className="adm-note adm-note--empty">Is a place missing from the list? Add it under <Link to="/admin/places">Places</Link>.</p>
+          </details>
+        </section>
+      )}
+
+      {step === 'prices' && (
+        <section className="adm-card adm-form">
+          <h2>Prices</h2>
+          <p className="adm-note">Total = journey price + (price per night × nights) + government fee. Leave a price empty to show “quoted on request”.</p>
+          {errors.price && <p className="adm-error">{errors.price}</p>}
+          <label className="adm-switch adm-field">
+            <input type="checkbox" checked={!!j.liveExchange} onChange={e => set('liveExchange', e.target.checked)} />
+            <span>Work out the rupee prices for me, from the dollar prices at today’s rate</span>
+          </label>
+          <div className="adm-grid">
+            <Field label="Journey price (USD)" hint="Guide, transport and activities"><input type="number" min="0" value={j.baseUsd ?? ''} onChange={e => set('baseUsd', numOrNull(e.target.value))} /></Field>
+            {!j.liveExchange && <Field label="Journey price (INR)" hint="For Indian guests"><input type="number" min="0" value={j.baseInr ?? ''} onChange={e => set('baseInr', numOrNull(e.target.value))} /></Field>}
           </div>
-        </Field>
-      </section>
-
-      <section className="adm-card adm-form">
-        <h2>Prices</h2>
-        <p className="adm-note">Leave a price empty to show “quoted on request”. Tier prices are per night, on top of the base price.</p>
-        {errors.price && <p className="adm-error">{errors.price}</p>}
-        <div className="adm-grid">
-          <Field label="Base price (USD)"><input type="number" min="0" value={j.baseUsd ?? ''} onChange={e => set('baseUsd', numOrNull(e.target.value))} /></Field>
-          <Field label="Base price (INR)" hint={j.liveExchange ? 'Not used: converted from USD at the live rate' : ''}><input type="number" min="0" value={j.baseInr ?? ''} disabled={!!j.liveExchange} onChange={e => set('baseInr', numOrNull(e.target.value))} /></Field>
-        </div>
-        <label className="adm-switch">
-          <input type="checkbox" checked={!!j.liveExchange} onChange={e => set('liveExchange', e.target.checked)} />
-          <span>Convert from USD at the live rate for Indian guests (the INR prices are then ignored; if the rate cannot be fetched, the fallback rate under Site title &amp; settings is used)</span>
-        </label>
-        <table className="adm-table adm-table--edit">
-          <thead><tr><th>Tier id</th><th>Label</th><th>Note</th><th>USD / night</th><th>INR / night</th></tr></thead>
-          <tbody>
-            {j.tiers.map((t, i) => (
-              <tr key={i}>
-                <td><input value={t.id} onChange={e => setTier(i, 'id', e.target.value)} aria-label="Tier id" /></td>
-                <td><input value={t.label} onChange={e => setTier(i, 'label', e.target.value)} aria-label="Tier label" /></td>
-                <td><input value={t.note} onChange={e => setTier(i, 'note', e.target.value)} aria-label="Tier note" /></td>
-                <td><input type="number" min="0" value={t.usdPerNight ?? ''} onChange={e => setTier(i, 'usdPerNight', numOrNull(e.target.value))} aria-label="USD per night" /></td>
-                <td><input type="number" min="0" value={t.inrPerNight ?? ''} onChange={e => setTier(i, 'inrPerNight', numOrNull(e.target.value))} aria-label="INR per night" /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {errors.tiers && <p className="adm-error">{errors.tiers}</p>}
-        <div className="adm-grid">
-          <Field label="Stay chosen at first" hint="Which tier the price estimate starts on, and so which one the trip planner shows when a visitor requests this journey">
-            <select value={j.defaultTier || ''} onChange={e => set('defaultTier', e.target.value)}>
-              <option value="">The second tier (usual)</option>
-              {j.tiers.filter(t => t.id).map(t => <option key={t.id} value={t.id}>{t.label || t.id}</option>)}
-            </select>
-          </Field>
-        </div>
-      </section>
-
-      <section className="adm-card adm-form">
-        <h2>Day by day</h2>
-        {errors.days && <p className="adm-error">{errors.days}</p>}
-        <div className="adm-grid">
-          <Field label="Starting point" hint="The first stop on the route list, before Day 1" error={errors.start}>
-            <select value={j.start || ''} onChange={e => set('start', e.target.value)}>
-              <option value="">Automatic ({j.slug === 'tsirang-pure-farmstay' ? 'Thimphu' : 'Paro'})</option>
-              {Object.entries(places).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
-            </select>
-          </Field>
-        </div>
-        <p className="adm-note">Missing a place? Add it under <Link to="/admin/places">Places</Link>.</p>
-        <ol className="adm-days">
-          {j.days.map((d, i) => (
-            <li key={i}>
-              <div className="adm-days__head">
-                <strong>Day {i + 1}</strong>
-                <span>
-                  <button type="button" className="adm-icon" onClick={() => moveDay(i, -1)} disabled={i === 0} aria-label={`Move day ${i + 1} up`}>↑</button>
-                  <button type="button" className="adm-icon" onClick={() => moveDay(i, 1)} disabled={i === j.days.length - 1} aria-label={`Move day ${i + 1} down`}>↓</button>
-                  <button type="button" className="adm-link adm-link--danger" onClick={() => set('days', j.days.filter((_, n) => n !== i))} disabled={j.days.length === 1}>Remove</button>
-                </span>
-              </div>
+          {j.tiers.map((t, i) => (
+            <fieldset className="adm-sub" key={t.id || i}>
+              <legend>{t.label || `Stay ${i + 1}`}</legend>
               <div className="adm-grid">
-                <Field label="Title"><input value={d[0]} onChange={e => setDay(i, 0, e.target.value)} /></Field>
-                <Field label="Place" hint="Builds the route list">
-                  <select value={d[2] || ''} onChange={e => setDay(i, 2, e.target.value)}>
-                    <option value="">No place</option>
-                    {Object.entries(places).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
-                  </select>
-                </Field>
-                <Field label="Description" wide><textarea rows={3} value={d[1]} onChange={e => setDay(i, 1, e.target.value)} /></Field>
+                <Field label="Price per night (USD)"><input type="number" min="0" value={t.usdPerNight ?? ''} onChange={e => setTier(i, 'usdPerNight', numOrNull(e.target.value))} /></Field>
+                {!j.liveExchange && <Field label="Price per night (INR)"><input type="number" min="0" value={t.inrPerNight ?? ''} onChange={e => setTier(i, 'inrPerNight', numOrNull(e.target.value))} /></Field>}
               </div>
-            </li>
+            </fieldset>
           ))}
-        </ol>
-        <button type="button" className="adm-btn" onClick={() => set('days', [...j.days, ['', '', '']])}>Add a day</button>
-      </section>
+          {errors.tiers && <p className="adm-error">{errors.tiers}</p>}
+          <details className="adm-more" open={errors.tiers ? true : undefined}>
+            <summary>More options</summary>
+            <div className="adm-grid">
+              {j.tiers.map((t, i) => [
+                <Field key={`l${i}`} label={`Stay ${i + 1}: name`}><input value={t.label} onChange={e => setTier(i, 'label', e.target.value)} /></Field>,
+                <Field key={`n${i}`} label={`Stay ${i + 1}: small note`}><input value={t.note} onChange={e => setTier(i, 'note', e.target.value)} /></Field>
+              ])}
+              <Field label="Stay selected first" hint="On the journey page’s price box">
+                <select value={j.defaultTier || ''} onChange={e => set('defaultTier', e.target.value)}>
+                  <option value="">The second one (usual)</option>
+                  {j.tiers.filter(t => t.id).map(t => <option key={t.id} value={t.id}>{t.label || t.id}</option>)}
+                </select>
+              </Field>
+            </div>
+          </details>
+        </section>
+      )}
 
-      <Extras j={j} set={set} error={errors.extras} />
+      {step === 'extras' && <Extras j={j} set={set} error={errors.extras} />}
+
+      <div className="adm-stepnav">
+        {at > 0 && <button type="button" className="adm-btn" onClick={() => { setStep(STEPS[at - 1][0]); window.scrollTo(0, 0); }}>← {STEPS[at - 1][1]}</button>}
+        {at < STEPS.length - 1 && <button type="button" className="adm-btn" onClick={() => { setStep(STEPS[at + 1][0]); window.scrollTo(0, 0); }}>{STEPS[at + 1][1]} →</button>}
+      </div>
 
       <div className="adm-actions adm-sticky">
-        <button className="adm-btn adm-btn--primary" type="submit" disabled={busy}>{busy ? 'Saving…' : isNew ? 'Create journey' : 'Save journey'}</button>
-        <span className="adm-msg">{msg}</span>
+        <button className="adm-btn adm-btn--primary" type="submit" disabled={busy || (!dirty && !isNew)}>{busy ? 'Saving…' : isNew ? 'Create journey' : dirty ? 'Save journey' : 'Saved'}</button>
+        <span className={Object.keys(errors).length ? 'adm-error' : 'adm-msg'}>{msg && (!dirty || Object.keys(errors).length || !msg.startsWith('Saved')) ? msg : dirty ? 'You have unsaved changes.' : ''}</span>
         {!isNew && <button type="button" className="adm-btn adm-btn--danger" onClick={remove}>Delete journey</button>}
       </div>
     </form>

@@ -1104,6 +1104,17 @@ body.at-footer .side-tools { opacity: 0; pointer-events: none; }
 body:not(.is-loading) .thero__media img { transform: scale(1); }
 .thero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,15,12,.55) 0%, rgba(20,15,12,.05) 32%, rgba(20,15,12,.15) 55%, rgba(20,15,12,.82) 100%); }
 .thero__content { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(36px, 9vh, 96px); display: grid; gap: 14px; max-width: 1100px; }
+/* soft blur behind the words only: one strip per line of text, placed by
+   WordBlur in Tour.jsx. The rest of the photo stays sharp. */
+.thero__content { z-index: 1; }
+.thero__blur {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease) .25s;
+  background: rgba(20,15,12,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent), linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent), linear-gradient(90deg, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+body:not(.is-loading) .thero__blur { opacity: 1; }
 .thero__content > * { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
 body:not(.is-loading) .thero__content > * { opacity: 1; transform: none; }
 body:not(.is-loading) .thero__content > :nth-child(2) { transition-delay: .1s; }
@@ -1111,7 +1122,7 @@ body:not(.is-loading) .thero__content > :nth-child(3) { transition-delay: .2s; }
 body:not(.is-loading) .thero__content > :nth-child(4) { transition-delay: .3s; }
 .thero__back { justify-self: start; font-family: var(--sans); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.85); text-decoration: none; display: inline-flex; gap: 10px; align-items: center; }
 .thero__back:hover { color: #fff; }
-.thero h1 { margin: 0; font-family: var(--sans); font-weight: 200; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 7.4rem); line-height: .92; letter-spacing: .005em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.thero h1 { margin: 0; font-family: var(--sans); font-weight: 200; text-transform: uppercase; font-size: clamp(2.6rem, 7vw, 7.4rem); line-height: .92; letter-spacing: .005em; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
 .thero__concept { margin: 0; max-width: 640px; font-style: italic; font-size: clamp(1.15rem, 1.8vw, 1.6rem); line-height: 1.35; color: rgba(255,255,255,.9); }
 .thero__cue { position: absolute; right: var(--pad); bottom: clamp(36px, 9vh, 96px); font-family: var(--sans); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.75); writing-mode: vertical-rl; display: flex; align-items: center; gap: 14px; }
 .thero__cue::after { content: ''; width: 1px; height: 54px; background: rgba(255,255,255,.5); }
@@ -1405,6 +1416,7 @@ body.is-swapping .loader, body.is-swapping .pt { transition: none !important; }
 .ltable th { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; opacity: .7; }
 .lclause ul { margin: 8px 0 0 1.1em; list-style: disc; }
 .lclause ul li { margin: 4px 0; }
+.footer__cols .footer__map { color: #fff; font-style: italic; }
 .footer__biz { margin-top: 8px; font-size: .85rem; opacity: .8; }
 .footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
 

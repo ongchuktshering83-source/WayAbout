@@ -40,35 +40,67 @@ function Thumb({ item, src, type }) {
     : <img className="adm-thumbbox" src={s} alt="" loading="lazy" />;
 }
 
-/* modal grid of files of one type */
-export function MediaPicker({ type, value, onPick, onClose }) {
+/* which photos belong to the hotels section, so they can be kept apart */
+const inHotels = home => new Set((home.value.hotels?.items || []).flatMap(h => [h.img, ...(h.gallery || []).map(g => g.img)]).filter(Boolean));
+const GROUPS = [['travel', 'Travel photos'], ['hotels', 'Hotel photos'], ['all', 'All']];
+
+/* pop-up library. Pick one file (onPick), or several (onPickMany; `taken` are
+   already chosen, `max` is how many more fit) */
+export function MediaPicker({ type, value, onPick, onPickMany, onClose, title, group = 'all', taken = [], max = Infinity }) {
+  const many = !!onPickMany;
   const [list, setList] = useState(null);
+  const [hotels, setHotels] = useState(new Set());
+  const [show, setShow] = useState(group);
+  const [chosen, setChosen] = useState([]);
   const [q, setQ] = useState('');
   useEffect(() => { adminApi.media().then(all => setList(all.filter(m => m.type === type))).catch(() => setList([])); }, [type]);
+  useEffect(() => { if (type === 'image') adminApi.content('home').then(h => setHotels(inHotels(h))).catch(() => {}); }, [type]);
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
-  const shown = (list || []).filter(m => !q || m.src.toLowerCase().includes(q.toLowerCase()) || (m.alt || '').toLowerCase().includes(q.toLowerCase()));
+  const find = q.trim().toLowerCase();
+  // a search looks through everything, whichever group is open
+  const shown = (list || []).filter(m => (find
+    ? `${m.src} ${m.alt || ''}`.toLowerCase().includes(find)
+    : type !== 'image' || show === 'all' || (show === 'hotels') === hotels.has(m.src)));
+  const toggle = src => setChosen(c => (c.includes(src) ? c.filter(x => x !== src) : c.length < max ? [...c, src] : c));
+  const word = type === 'video' ? 'video' : 'photo';
   return (
-    <div className="adm-modal" role="dialog" aria-modal="true" aria-label={`Choose a ${type}`} onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="adm-modal" role="dialog" aria-modal="true" aria-label={title || `Choose a ${word}`} onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="adm-modal__box">
         <div className="adm-modal__head">
-          <h2>Choose a {type === 'video' ? 'video' : 'photo'}</h2>
-          <input className="adm-search" placeholder="Search by name or description" value={q} onChange={e => setQ(e.target.value)} />
-          <UploadButton type={type} label={`Upload a new ${type === 'video' ? 'video' : 'photo'}`} className="adm-btn adm-btn--primary"
-            onUploaded={m => { setList(l => [m, ...(l || [])]); onPick(m.src); }} />
-          <button type="button" className="adm-btn" onClick={onClose}>Close</button>
+          <h2>{title || `Choose a ${word}`}</h2>
+          <input className="adm-search" type="search" placeholder="Search, e.g. Punakha" aria-label="Search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') e.preventDefault(); }} />
+          <UploadButton type={type} label={`Upload new ${word}${many ? 's' : ''}`}
+            onUploaded={m => { setList(l => [m, ...(l || [])]); if (many) toggle(m.src); else onPick(m.src); }} />
+          <button type="button" className="adm-btn" onClick={onClose}>{many ? 'Cancel' : 'Close'}</button>
+          {type === 'image' && !find && (
+            <div className="adm-modal__groups">
+              {GROUPS.map(([k, l]) => <button type="button" key={k} className={`adm-chip${show === k ? ' is-on' : ''}`} aria-pressed={show === k} onClick={() => setShow(k)}>{l}</button>)}
+            </div>
+          )}
         </div>
-        {!list ? <p className="adm-empty">Loading…</p> : !shown.length ? <p className="adm-empty">Nothing here yet. Upload one with the button above.</p> : (
+        {!list ? <p className="adm-empty">Loading…</p> : !shown.length ? <p className="adm-empty">{find ? 'Nothing found. Try another word.' : 'Nothing here yet. Upload one with the button above.'}</p> : (
           <div className="adm-pics adm-pics--big">
-            {shown.map(m => (
-              <button type="button" key={m.src} className={`adm-pic${value === m.src ? ' is-on' : ''}`} onClick={() => onPick(m.src)} title={m.alt || fileName(m.src)}>
-                <Thumb item={m} />
-                <small>{fileName(m.src)}</small>
-              </button>
-            ))}
+            {shown.map(m => {
+              const n = chosen.indexOf(m.src), had = many && taken.includes(m.src);
+              const on = many ? n >= 0 : value === m.src;
+              return (
+                <button type="button" key={m.src} disabled={had} className={`adm-pic${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => (many ? toggle(m.src) : onPick(m.src))} title={m.alt || fileName(m.src)}>
+                  <Thumb item={m} />
+                  <small>{had ? 'Already added' : m.alt || fileName(m.src)}</small>
+                  {n >= 0 && <span>{n + 1}</span>}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {many && (
+          <div className="adm-modal__foot">
+            <span className="adm-msg">{max <= 0 ? 'This journey already has 12 photos, the most it can hold. Remove one first.' : chosen.length >= max ? `That is the most this journey can hold (12 photos).` : 'Click the photos you want, in the order you want them.'}</span>
+            <button type="button" className="adm-btn adm-btn--primary" disabled={!chosen.length} onClick={() => onPickMany(chosen)}>{chosen.length ? `Add ${chosen.length} photo${chosen.length > 1 ? 's' : ''}` : 'Add photos'}</button>
           </div>
         )}
       </div>

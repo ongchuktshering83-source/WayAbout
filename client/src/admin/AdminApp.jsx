@@ -17,6 +17,7 @@ import ContentEditor from './Content.jsx';
 import MediaLibrary from './Media.jsx';
 import Places from './Places.jsx';
 import Password from './Password.jsx';
+import Start from './Start.jsx';
 import './admin.css';
 
 const CONTENT_KEYS = ['home', 'tour', 'site', 'booking', 'emails'];
@@ -67,14 +68,27 @@ function Login({ onDone }) {
   );
 }
 
-/* sidebar: one group per part of the business */
+/* sidebar: the pages used most, then the rest folded away under "More" */
 const NAV = [
-  ['Inbox', [['enquiries', 'Enquiries'], ['bookings', 'Bookings'], ['emails', 'Emails sent'], ['subscribers', 'Newsletter subscribers']]],
-  ['Journeys', [['journeys', 'All journeys'], ['journeys/new', 'Add a journey', true], ['places', 'Places']]],
-  ['Website', [['content/home', 'Home page'], ['content/tour', 'Journey page text'], ['content/booking', 'Booking pages'], ['content/emails', 'Email templates'], ['footer', 'Footer'], ['media', 'Photos & videos'], ['content/site', 'Site title & settings']]],
-  ['Policy pages', [['pages/terms', 'Terms of service'], ['pages/privacy', 'Privacy policy'], ['pages/refunds', 'Refund policy']]],
-  ['Company', [['settings', 'Company details'], ['password', 'Admin password']]]
+  ['Guests', [['enquiries', 'Enquiries'], ['bookings', 'Bookings']]],
+  ['Website', [['journeys', 'Journeys'], ['hotels', 'Hotels'], ['guides', 'Guides'], ['content/home', 'Home page'], ['media', 'Photos & videos']]],
+  ['Company', [['settings', 'Contact & company'], ['bank', 'Bank details']]]
 ];
+const MORE = [
+  ['Emails', [['emails', 'Emails sent'], ['content/emails', 'Email wording'], ['subscribers', 'Newsletter list']]],
+  ['Wording', [['footer', 'Footer'], ['content/tour', 'Journey page labels'], ['content/booking', 'Booking pages'], ['places', 'Places on routes']]],
+  ['Policies', [['pages/terms', 'Terms of service'], ['pages/privacy', 'Privacy policy'], ['pages/refunds', 'Refund policy']]],
+  ['Settings', [['content/site', 'Google title, logo & fees'], ['password', 'Admin password']]]
+];
+
+function NavGroups({ groups }) {
+  return groups.map(([group, items]) => (
+    <div className="adm-nav__group" key={group}>
+      <p className="adm-nav__title">{group}</p>
+      {items.map(([to, label]) => <NavLink key={to} to={`/admin/${to}`}>{label}</NavLink>)}
+    </div>
+  ));
+}
 
 export default function AdminApp() {
   const [state, setState] = useState('checking');   // checking | out | in
@@ -94,6 +108,7 @@ export default function AdminApp() {
   if (state === 'checking') return null;
   if (state === 'out') return <Login onDone={() => setState('in')} />;
 
+  const inMore = MORE.some(([, items]) => items.some(([to]) => pathname.startsWith(`/admin/${to}`)));
   const logout = async () => { await adminApi.logout().catch(() => {}); setState('out'); };
 
   return (
@@ -101,16 +116,13 @@ export default function AdminApp() {
       <aside className="adm-side">
         <img src={logo} alt="Wayabout Bhutan" className="adm-side__logo" />
         <nav className="adm-nav" aria-label="Admin sections">
-          {NAV.map(([group, items]) => (
-            <div className="adm-nav__group" key={group}>
-              <p className="adm-nav__title">{group}</p>
-              {items.map(([to, label, end]) => (
-                // 'All journeys' stays lit while editing one, but not on 'Add a journey'
-                <NavLink key={to} to={`/admin/${to}`} end={!!end}
-                  className={({ isActive }) => (isActive && !(to === 'journeys' && pathname.endsWith('/new')) ? 'active' : '')}>{label}</NavLink>
-              ))}
-            </div>
-          ))}
+          <div className="adm-nav__group"><NavLink to="/admin" end>Start</NavLink></div>
+          <NavGroups groups={NAV} />
+          {/* stays open while one of its pages is showing */}
+          <details className="adm-nav__more" key={inMore ? 'in' : 'out'} open={inMore || undefined}>
+            <summary>More</summary>
+            <NavGroups groups={MORE} />
+          </details>
         </nav>
         <div className="adm-side__foot">
           <a href="/" target="_blank" rel="noreferrer">View website ↗</a>
@@ -119,7 +131,11 @@ export default function AdminApp() {
       </aside>
       <main className="adm-main">
         <Routes>
-          <Route index element={<Navigate to="enquiries" replace />} />
+          <Route index element={<Start />} />
+          {/* parts of bigger pages that get a page of their own */}
+          <Route path="hotels" element={<ContentEditor key="hotels" contentKey="home" part={['hotels']} title="Hotels" intro="The hotels section near the end of the home page. Click a hotel to change it." />} />
+          <Route path="guides" element={<ContentEditor key="guides" contentKey="home" part={['about', 'team']} title="Guides" intro="The people shown on the home page. Click a person to change them." />} />
+          <Route path="bank" element={<ContentEditor key="bank" contentKey="booking" part={['bank']} title="Bank details" intro="Shown to guests on the payment page, so they can pay by bank transfer. Please check the numbers twice." />} />
           <Route path="enquiries" element={<Enquiries />} />
           <Route path="bookings" element={<Bookings />} />
           <Route path="bookings/:ref" element={<Bookings />} />
@@ -135,7 +151,7 @@ export default function AdminApp() {
           <Route path="media" element={<MediaLibrary />} />
           <Route path="places" element={<Places />} />
           <Route path="password" element={<Password />} />
-          <Route path="*" element={<Navigate to="enquiries" replace />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </main>
     </div>

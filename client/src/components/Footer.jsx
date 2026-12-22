@@ -5,6 +5,7 @@ import { api } from '../lib/api.js';
 import SiteLink from './SiteLink.jsx';
 import Tbc from './Tbc.jsx';
 import { inline, mail, tel } from './RichText.jsx';
+import { mapLink } from '../lib/util.js';
 
 function Letters({ f, s }) {
   const [email, setEmail] = useState('');
@@ -72,7 +73,7 @@ function PhotoCredits({ credits, site }) {
 }
 
 export default function Footer() {
-  const { journeys, settings: s, footer: f = {}, site = {}, credits = {} } = useData();
+  const { journeys, settings: s, footer: f = {}, site = {}, credits = {}, home = {} } = useData();
   const columns = Array.isArray(f.columns) ? f.columns : [];
   return (
     <footer className="footer" data-theme="dark">
@@ -101,6 +102,7 @@ export default function Footer() {
             <Tbc value={s.legalName} label="registered company name" /><br />
             <Tbc value={s.address} label="business address" />
           </p>
+          {s.address && <a className="footer__map" href={mapLink(s)} target="_blank" rel="noopener noreferrer">{home.contact?.labels?.map || 'Open in Maps'} ↗</a>}
           <p className="footer__biz">
             Licence <Tbc value={s.licenceNumber} label="tour operator licence" /><br />
             {s.registrationNumber && <>GST No. {s.registrationNumber}<br /></>}
