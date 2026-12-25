@@ -182,6 +182,16 @@ export const SCHEMAS = {
         }),
         buttons: group('Buttons', { back: text('Back'), next: text('Next'), send: text('Send'), sending: text('While sending') }, { columns: 4 })
       }),
+      affiliations: group('11b. Affiliations', {
+        show: bool('Show this section on the website'),
+        title: area('Heading', { rows: 2, hint: '*words* in italics' }),
+        intro: area('Introduction', { rows: 2 }),
+        items: list('Logos', group('', {
+          name: text('Name', { hint: 'Shown under the logo' }),
+          logo: image('Logo', { logo: true, hint: 'A PNG with a see-through or white background looks best' }),
+          link: text('Website', { hint: 'Optional. Full address, starting with https://' })
+        }), { add: 'Add a logo', itemLabel: 'Logo', titleKey: 'name' })
+      }, { note: 'Placed between the trip planner and Contact.' }),
       contact: group('12. Contact', {
         show: bool('Show this section on the website', { hint: 'Also adds Contact to the menu and points the envelope icon here' }),
         eyebrow: text('Small heading'),

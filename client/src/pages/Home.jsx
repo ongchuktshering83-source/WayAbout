@@ -17,6 +17,7 @@ import { SideTools } from '../components/Chrome.jsx';
 import Select from '../components/Select.jsx';
 import Tbc from '../components/Tbc.jsx';
 import Hotels from '../components/Hotels.jsx';
+import Affiliations from '../components/Affiliations.jsx';
 
 /* words that light up one by one as you scroll */
 function Words({ text, glow }) {
@@ -901,6 +902,9 @@ export default function Home() {
             />
           </div>
         </section>
+
+        {/* ============ 11b. AFFILIATIONS ============ */}
+        {h.affiliations && <Affiliations t={h.affiliations} />}
 
         {/* ============ 12. CONTACT ============ */}
         {h.contact?.show && <Contact c={h.contact} s={settings || {}} />}

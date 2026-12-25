@@ -226,6 +226,8 @@ body.admin-body a { color: var(--coffee); }
 /* photo / video field */
 .adm-mediafield { display: flex; gap: 14px; align-items: center; }
 .adm-thumbbox { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; background: var(--beige); display: grid; place-items: center; flex-shrink: 0; }
+.adm-mediafield--logo img.adm-thumbbox, .adm-pics--logos .adm-pic img.adm-thumbbox { object-fit: contain; padding: 6px; background: #fff; }
+.adm-mediafield--logo img.adm-thumbbox { border: 1px solid var(--sand); }
 .adm-thumbbox--empty { color: var(--latte); font-size: 13px; border: 1px dashed var(--sand); background: #fff; }
 .adm-mediafield__side { display: grid; gap: 8px; min-width: 0; }
 .adm-mediafield__name { font-size: 13px; color: var(--mocha); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -379,6 +381,7 @@ body.admin-body .adm-side__foot a, body.admin-body .adm-side__foot .adm-link { c
 /* long lists: one line per item, click to open */
 .adm-fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; font: inherit; font-size: 15px; text-align: left; color: var(--espresso); background: none; border: 0; border-radius: 6px; padding: 0; cursor: pointer; }
 .adm-fold img { width: 56px; height: 40px; object-fit: cover; border-radius: 5px; background: var(--beige); flex: none; }
+.adm-fold img.is-logo { height: 48px; padding: 4px; object-fit: contain; background: #fff; }
 .adm-fold > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .adm-fold > i { font-style: normal; color: var(--latte); font-size: 13px; flex: none; }
 .adm-list__items > li.is-folded { padding-bottom: 0; }

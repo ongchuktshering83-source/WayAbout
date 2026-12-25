@@ -71,7 +71,7 @@ function Login({ onDone }) {
 /* sidebar: the pages used most, then the rest folded away under "More" */
 const NAV = [
   ['Guests', [['enquiries', 'Enquiries'], ['bookings', 'Bookings']]],
-  ['Website', [['journeys', 'Journeys'], ['hotels', 'Hotels'], ['guides', 'Guides'], ['content/home', 'Home page'], ['media', 'Photos & videos']]],
+  ['Website', [['journeys', 'Journeys'], ['hotels', 'Hotels'], ['guides', 'Guides'], ['affiliations', 'Affiliations'], ['content/home', 'Home page'], ['media', 'Photos & videos']]],
   ['Company', [['settings', 'Contact & company'], ['bank', 'Bank details']]]
 ];
 const MORE = [
@@ -135,6 +135,7 @@ export default function AdminApp() {
           {/* parts of bigger pages that get a page of their own */}
           <Route path="hotels" element={<ContentEditor key="hotels" contentKey="home" part={['hotels']} title="Hotels" intro="The hotels section near the end of the home page. Click a hotel to change it." />} />
           <Route path="guides" element={<ContentEditor key="guides" contentKey="home" part={['about', 'team']} title="Guides" intro="The people shown on the home page. Click a person to change them." />} />
+          <Route path="affiliations" element={<ContentEditor key="affiliations" contentKey="home" part={['affiliations']} title="Affiliations" intro="The logos shown just above Contact on the home page. Click a logo to change it." />} />
           <Route path="bank" element={<ContentEditor key="bank" contentKey="booking" part={['bank']} title="Bank details" intro="Shown to guests on the payment page, so they can pay by bank transfer. Please check the numbers twice." />} />
           <Route path="enquiries" element={<Enquiries />} />
           <Route path="bookings" element={<Bookings />} />

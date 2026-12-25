@@ -48,7 +48,7 @@ function Leaf({ node, value, onChange, ctx }) {
       );
     case 'image':
     case 'video':
-      return <Label node={node} as="div"><MediaField type={node.type} value={value} onChange={onChange} /></Label>;
+      return <Label node={node} as="div"><MediaField type={node.type} logo={node.logo} value={value} onChange={onChange} /></Label>;
     case 'journey':
       return (
         <Label node={node}>
@@ -109,7 +109,7 @@ function ListField({ node, value, onChange, ctx }) {
               <div className="adm-days__head">
                 {node.item.inline ? <strong>{i + 1}</strong> : (
                   <button type="button" className="adm-fold" aria-expanded={openItem === i} onClick={() => setOpenItem(openItem === i ? -1 : i)}>
-                    {(item?.img || item?.photo) && <img src={item.img || item.photo} alt="" loading="lazy" />}
+                    {(item?.img || item?.photo || item?.logo) && <img className={item.logo ? 'is-logo' : undefined} src={item.img || item.photo || item.logo} alt="" loading="lazy" />}
                     <span>
                       {itemTitle(node, item, i) !== numbered(node, i) && <small>{numbered(node, i)}</small>}
                       <b>{itemTitle(node, item, i)}</b>

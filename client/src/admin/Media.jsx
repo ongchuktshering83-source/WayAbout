@@ -40,31 +40,33 @@ function Thumb({ item, src, type }) {
     : <img className="adm-thumbbox" src={s} alt="" loading="lazy" />;
 }
 
-/* which photos belong to the hotels section, so they can be kept apart */
+/* which photos belong to the hotels section and which are logos, so they can be kept apart */
 const inHotels = home => new Set((home.value.hotels?.items || []).flatMap(h => [h.img, ...(h.gallery || []).map(g => g.img)]).filter(Boolean));
-const GROUPS = [['travel', 'Travel photos'], ['hotels', 'Hotel photos'], ['all', 'All']];
+const inLogos = home => new Set((home.value.affiliations?.items || []).map(a => a.logo).filter(Boolean));
+const GROUPS = [['travel', 'Travel photos'], ['hotels', 'Hotel photos'], ['logos', 'Logos'], ['all', 'All']];
 
 /* pop-up library. Pick one file (onPick), or several (onPickMany; `taken` are
    already chosen, `max` is how many more fit) */
 export function MediaPicker({ type, value, onPick, onPickMany, onClose, title, group = 'all', taken = [], max = Infinity }) {
   const many = !!onPickMany;
   const [list, setList] = useState(null);
-  const [hotels, setHotels] = useState(new Set());
+  const [groups, setGroups] = useState({ hotels: new Set(), logos: new Set() });
   const [show, setShow] = useState(group);
   const [chosen, setChosen] = useState([]);
   const [q, setQ] = useState('');
   useEffect(() => { adminApi.media().then(all => setList(all.filter(m => m.type === type))).catch(() => setList([])); }, [type]);
-  useEffect(() => { if (type === 'image') adminApi.content('home').then(h => setHotels(inHotels(h))).catch(() => {}); }, [type]);
+  useEffect(() => { if (type === 'image') adminApi.content('home').then(h => setGroups({ hotels: inHotels(h), logos: inLogos(h) })).catch(() => {}); }, [type]);
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
   const find = q.trim().toLowerCase();
+  const groupOf = src => (groups.logos.has(src) ? 'logos' : groups.hotels.has(src) ? 'hotels' : 'travel');
   // a search looks through everything, whichever group is open
   const shown = (list || []).filter(m => (find
     ? `${m.src} ${m.alt || ''}`.toLowerCase().includes(find)
-    : type !== 'image' || show === 'all' || (show === 'hotels') === hotels.has(m.src)));
+    : type !== 'image' || show === 'all' || show === groupOf(m.src)));
   const toggle = src => setChosen(c => (c.includes(src) ? c.filter(x => x !== src) : c.length < max ? [...c, src] : c));
   const word = type === 'video' ? 'video' : 'photo';
   return (
@@ -83,7 +85,7 @@ export function MediaPicker({ type, value, onPick, onPickMany, onClose, title, g
           )}
         </div>
         {!list ? <p className="adm-empty">Loading…</p> : !shown.length ? <p className="adm-empty">{find ? 'Nothing found. Try another word.' : 'Nothing here yet. Upload one with the button above.'}</p> : (
-          <div className="adm-pics adm-pics--big">
+          <div className={`adm-pics adm-pics--big${show === 'logos' && !find ? ' adm-pics--logos' : ''}`}>
             {shown.map(m => {
               const n = chosen.indexOf(m.src), had = many && taken.includes(m.src);
               const on = many ? n >= 0 : value === m.src;
@@ -109,10 +111,10 @@ export function MediaPicker({ type, value, onPick, onPickMany, onClose, title, g
 }
 
 /* a photo or video field: preview, choose, clear */
-export function MediaField({ type, value, onChange }) {
+export function MediaField({ type, logo, value, onChange }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="adm-mediafield">
+    <div className={`adm-mediafield${logo ? ' adm-mediafield--logo' : ''}`}>
       <Thumb src={value} type={type} />
       <div className="adm-mediafield__side">
         <span className="adm-mediafield__name">{value ? fileName(value) : `No ${type === 'video' ? 'video' : 'photo'} chosen`}</span>
@@ -121,7 +123,7 @@ export function MediaField({ type, value, onChange }) {
           {value && <button type="button" className="adm-link adm-link--danger" onClick={() => onChange('')}>Remove</button>}
         </span>
       </div>
-      {open && <MediaPicker type={type} value={value} onPick={src => { onChange(src); setOpen(false); }} onClose={() => setOpen(false)} />}
+      {open && <MediaPicker type={type} group={logo ? 'logos' : 'all'} title={logo ? 'Choose a logo' : undefined} value={value} onPick={src => { onChange(src); setOpen(false); }} onClose={() => setOpen(false)} />}
     </div>
   );
 }

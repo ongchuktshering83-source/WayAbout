@@ -576,6 +576,36 @@ body.at-footer .side-tools { opacity: 0; pointer-events: none; }
 .planner.is-done .planner__nav, .planner.is-done .planner__bar, .planner.is-done .planner__steps { display: none; }
 
 /* =========================================================
+   AFFILIATIONS (home page, before Contact)
+   heading and a line of text, then the logos between fine lines
+   ========================================================= */
+.affil {
+  background: #FFFDFA; padding: clamp(80px, 13vh, 144px) var(--pad);
+  padding-inline: max(var(--pad), calc((100% - 1640px) / 2));
+}
+.affil__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 60px; margin-bottom: clamp(36px, 6vh, 64px); }
+.affil__head .title { margin: 0; }
+.affil__head .title em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; color: var(--mocha); }
+.affil__intro { margin: 0; max-width: 440px; font-size: 1.12em; line-height: 1.5; color: var(--coffee); }
+/* every cell draws its top and left line; the outer left ones fall outside and are clipped */
+.affil__grid { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; overflow: hidden; border-block: 1px solid var(--sand); }
+.affil__grid li { margin: -1px 0 0 -1px; border: solid var(--sand); border-width: 1px 0 0 1px; }
+.affil__tile { display: flex; flex-direction: column; align-items: center; height: 100%; padding: clamp(32px, 3vw, 52px) clamp(12px, 1.4vw, 26px) clamp(28px, 2.4vw, 40px); text-align: center; text-decoration: none; }
+.affil__logo { display: flex; justify-content: center; width: 100%; height: clamp(116px, 9.4vw, 164px); }
+.affil__logo img { width: 100%; height: 100%; max-width: 216px; object-fit: contain; transition: transform .7s var(--ease); }
+.affil__name { margin-top: clamp(20px, 1.8vw, 30px); font-size: 1.02rem; line-height: 1.3; color: var(--coffee); text-wrap: balance; }
+a.affil__tile .affil__name { text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .3s; }
+a.affil__tile:hover .affil__name, a.affil__tile:focus-visible .affil__name { text-decoration-color: currentColor; }
+@media (hover: hover) { .affil__tile:hover img { transform: scale(1.05); } }
+@media (max-width: 1100px) { .affil__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .affil__grid { grid-template-columns: repeat(2, 1fr); } .affil__tile { padding: 28px 10px 24px; } .affil__logo { height: 108px; } .affil__logo img { max-width: 132px; } }
+/* the logos arrive one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .affil__grid .affil__tile { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(.12s + var(--i) * 90ms); }
+  .affil__grid.in .affil__tile { opacity: 1; transform: none; }
+}
+
+/* =========================================================
    CONTACT (home page, last section)
    heading + details on the left, the form on the right
    ========================================================= */

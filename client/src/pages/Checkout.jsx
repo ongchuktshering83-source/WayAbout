@@ -208,7 +208,7 @@ export default function Checkout() {
             </label>
             {msg && <p className="bkfield__error" role="alert">{msg}</p>}
             <button className="pill pill--solid" type="submit" disabled={busy}>{busy ? 'Reserving…' : t.submit || 'Continue to payment'} <span className="arrow">↗</span></button>
-            <p className="bksecure"><span aria-hidden="true">🔒</span> Passport numbers are encrypted as soon as they reach us. Nothing is charged on this page.</p>
+            <p className="bksecure">Passport numbers are encrypted as soon as they reach us. Nothing is charged on this page.</p>
           </div>
         </form>
 

@@ -322,7 +322,7 @@ export function Vault() {
               <Slot b={b} i={i} kind="photo" label={t.photo || 'Passport-size photo'} onChange={setB} />
             </article>
           ))}
-          <p className="bksecure reveal"><span aria-hidden="true">🔒</span> {t.security}</p>
+          <p className="bksecure reveal">{t.security}</p>
           <p className="bkback"><SiteLink to="/dashboard">← All your bookings</SiteLink></p>
         </section>
       )}

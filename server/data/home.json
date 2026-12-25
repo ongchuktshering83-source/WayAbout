@@ -568,6 +568,43 @@
       "sending": "Sending…"
     }
   },
+  "affiliations": {
+    "show": true,
+    "title": "Our *affiliations*",
+    "intro": "The associations, airlines and travel names Wayabout Bhutan is affiliated with.",
+    "items": [
+      {
+        "name": "Association of Bhutanese Tour Operators",
+        "logo": "/assets/img/affiliation-abto.webp",
+        "link": ""
+      },
+      {
+        "name": "Guide Association of Bhutan",
+        "logo": "/assets/img/affiliation-gab.webp",
+        "link": ""
+      },
+      {
+        "name": "Hotel & Restaurant Association of Bhutan",
+        "logo": "/assets/img/affiliation-hrab.webp",
+        "link": ""
+      },
+      {
+        "name": "Drukair, Royal Bhutan Airlines",
+        "logo": "/assets/img/affiliation-drukair.webp",
+        "link": ""
+      },
+      {
+        "name": "Bhutan Airlines",
+        "logo": "/assets/img/affiliation-bhutan-airlines.webp",
+        "link": ""
+      },
+      {
+        "name": "Lonely Planet",
+        "logo": "/assets/img/affiliation-lonely-planet.webp",
+        "link": ""
+      }
+    ]
+  },
   "contact": {
     "show": true,
     "eyebrow": "Contact",
