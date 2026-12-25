@@ -188,7 +188,7 @@ export const SCHEMAS = {
         intro: area('Introduction', { rows: 2 }),
         items: list('Logos', group('', {
           name: text('Name', { hint: 'Shown under the logo' }),
-          logo: image('Logo', { logo: true, hint: 'A PNG with a see-through or white background looks best' }),
+          logo: image('Logo', { logo: true, hint: 'An SVG file is sharpest. A PNG with a see-through or white background also works' }),
           link: text('Website', { hint: 'Optional. Full address, starting with https://' })
         }), { add: 'Add a logo', itemLabel: 'Logo', titleKey: 'name' })
       }, { note: 'Placed between the trip planner and Contact.' }),
